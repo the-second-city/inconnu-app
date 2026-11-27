@@ -7,11 +7,21 @@
 	// Temporary playground: a command card for the docs, showing a Discord command's options
 	// and telling required ones from optional ones. Not linked from anywhere.
 
+	/** What an option takes, in plain words rather than Discord's type names. */
+	type Kind =
+		| { kind: 'text' }
+		| { kind: 'number'; min: number; max: number }
+		| { kind: 'choice'; choices: string[] }
+		| { kind: 'member' }
+		| { kind: 'character' };
+
 	/** One option of a slash command. */
 	interface Opt {
 		name: string;
 		required: boolean;
 		description: string;
+		takes: Kind;
+		default?: string;
 	}
 
 	/** A slash command and its options, required first. */
@@ -22,54 +32,101 @@
 	}
 
 	/** An option, as the bot's `@option` declares it. */
-	const opt = (name: string, required: boolean, description: string): Opt => ({
-		name,
-		required,
-		description
-	});
+	const opt = (
+		name: string,
+		required: boolean,
+		description: string,
+		takes: Kind,
+		fallback?: string
+	): Opt => ({ name, required, description, takes, default: fallback });
+
+	const TEXT: Kind = { kind: 'text' };
+	const MEMBER: Kind = { kind: 'member' };
+	const CHARACTER: Kind = { kind: 'character' };
+	const number = (min: number, max: number): Kind => ({ kind: 'number', min, max });
+	const choice = (...choices: string[]): Kind => ({ kind: 'choice', choices });
 
 	// From the bot's src/interface/gameplay.py and src/inconnu/options.py, in Discord's order
-	// (required first)
+	// (required first). Choices are their labels in Discord; a run of numbers is one "0–5" chip
 	const COMMANDS: Command[] = [
 		{
 			name: 'roll',
 			description: 'Roll the dice!',
 			options: [
-				opt('pool', true, "May be Attribute+Skill or a raw number. Can surge by adding '+ Surge'"),
-				opt('hunger', true, "The character's Hunger level"),
-				opt('difficulty', true, 'The target number of successes required'),
-				opt('comment', false, 'A comment to display with the roll'),
-				opt('character', false, 'The character to use'),
-				opt('player', false, "The character's owner (Storyteller only)"),
+				opt(
+					'pool',
+					true,
+					"May be Attribute+Skill or a raw number. Can surge by adding '+ Surge'",
+					TEXT
+				),
+				opt('hunger', true, "The character's Hunger level", choice('Use Current', '0–5')),
+				opt('difficulty', true, 'The target number of successes required', number(0, 10)),
+				opt('comment', false, 'A comment to display with the roll', TEXT),
+				opt('character', false, 'The character to use', CHARACTER),
+				opt('player', false, "The character's owner (Storyteller only)", MEMBER),
 				opt(
 					'impairment_category',
 					false,
-					"Change the roll's Impairment category, or ignore Impairment"
+					"Change the roll's Impairment category, or ignore Impairment",
+					choice('Ignore', 'Physical', 'Mental')
 				),
-				opt('dice', false, 'Show or hide the dice from others')
+				opt('dice', false, 'Show or hide the dice from others', choice('Show', 'Hide'), 'Show')
 			]
 		},
 		{
 			name: 'rouse',
 			description: 'Perform a Rouse Check.',
 			options: [
-				opt('count', false, 'The number of Rouse checks to make'),
-				opt('reroll', false, 'Whether to re-roll failures'),
-				opt('purpose', false, 'The reason for the check'),
-				opt('character', false, 'The character to Rouse')
+				opt('count', false, 'The number of Rouse checks to make', number(1, 5), '1'),
+				opt('reroll', false, 'Whether to re-roll failures', choice('Yes', 'No'), 'No'),
+				opt('purpose', false, 'The reason for the check', TEXT),
+				opt('character', false, 'The character to Rouse', CHARACTER)
 			]
 		},
 		{
 			name: 'frenzy',
 			description: 'Perform a frenzy check.',
 			options: [
-				opt('difficulty', true, 'The frenzy difficulty'),
-				opt('penalty', false, 'A dice penalty to apply to the roll'),
-				opt('bonus', false, 'A dice bonus to apply to the roll'),
-				opt('character', false, 'The frenzying character')
+				opt('difficulty', true, 'The frenzy difficulty', number(1, 10)),
+				opt(
+					'penalty',
+					false,
+					'A dice penalty to apply to the roll',
+					choice('Brujah Fury', 'Malkavian Terror')
+				),
+				opt(
+					'bonus',
+					false,
+					'A dice bonus to apply to the roll',
+					choice(
+						'Cold Dead Hunger',
+						'Gentle Mind',
+						'Jewel in the Garden',
+						'The Dream',
+						'The Heart of Darkness',
+						'1–7'
+					)
+				),
+				opt('character', false, 'The frenzying character', CHARACTER)
 			]
 		}
 	];
+
+	/** What an option takes, as its type line names it. */
+	const kindLabel = (takes: Kind): string => {
+		switch (takes.kind) {
+			case 'text':
+				return 'Text';
+			case 'number':
+				return `Number, ${takes.min}–${takes.max}`;
+			case 'choice':
+				return 'One of';
+			case 'member':
+				return 'Server member';
+			case 'character':
+				return 'Character name';
+		}
+	};
 
 	let selected = $state(0);
 	const command = $derived(COMMANDS[selected]);
@@ -111,12 +168,29 @@
 			/>{/if}{part}{/each}{/snippet}
 
 {#snippet cells(o: Opt)}
-	<span class="mark" data-required={o.required || undefined} aria-hidden="true"></span>
-	<span class="pill" data-required={o.required || undefined}
-		>{@render name(o.name)}<span class="sr-only">{o.required ? ' (required)' : ' (optional)'}</span
-		></span
-	>
-	<span class="description">{o.description}</span>
+	<span class="name-cell">
+		<span class="mark" data-required={o.required || undefined} aria-hidden="true"></span>
+		<span class="pill" data-required={o.required || undefined}
+			>{@render name(o.name)}<span class="sr-only"
+				>{o.required ? ' (required)' : ' (optional)'}</span
+			></span
+		>
+	</span>
+	<span class="details">
+		<span class="description">{o.description}</span>
+		<span class="takes">
+			<span class="kind">{kindLabel(o.takes)}</span>
+			{#if o.takes.kind === 'choice'}
+				{#each o.takes.choices as c (c)}<span
+						class="choice"
+						data-default={c === o.default || undefined}>{c}</span
+					>{/each}
+			{/if}
+			{#if o.default && o.takes.kind !== 'choice'}
+				<span class="default">default {o.default}</span>
+			{/if}
+		</span>
+	</span>
 {/snippet}
 
 <svelte:head><title>Command syntax (dev)</title></svelte:head>
@@ -147,13 +221,17 @@
 		</div>
 		<div class="command-card not-prose">
 			<div class="command-head">
-				<span class="command-name"><span class="slash">/</span>{command.name}</span>
+				<span class="command-name"
+					><span class="slash">/</span><span class="word">{command.name}</span></span
+				>
 				<span class="command-description">{command.description}</span>
 			</div>
 			<div class="rule" aria-hidden="true"></div>
 			<ul class="command-options" id="command-options">
 				<li class="sizer" aria-hidden="true">
-					<span class="pill">{@render name(longest)}</span>
+					<span class="name-cell"
+						><span class="mark"></span><span class="pill">{@render name(longest)}</span></span
+					>
 				</li>
 				{#each required as o (o.name)}
 					<li>{@render cells(o)}</li>
@@ -235,20 +313,32 @@
 		font-weight: 700;
 		line-height: 1.1;
 		letter-spacing: -0.01em;
-		background: linear-gradient(
-			to bottom,
-			oklch(78% 0.13 22deg) 0%,
-			var(--blood-bright) 60%,
-			var(--blood) 100%
-		);
-		-webkit-background-clip: text;
-		background-clip: text;
-		color: transparent;
 		filter: drop-shadow(0 0 14px color-mix(in oklab, var(--blood) 55%, transparent));
 
+		/* Each part clips its own gradient: WebKit doesn't paint a parent's clipped
+		   background into a child's text */
+		& > span {
+			-webkit-background-clip: text;
+			background-clip: text;
+			color: transparent;
+		}
+		& .word {
+			background-image: linear-gradient(
+				to bottom,
+				oklch(78% 0.13 22deg) 0%,
+				var(--blood-bright) 60%,
+				var(--blood) 100%
+			);
+		}
+		/* Dimmer, without opacity, which WebKit would also lose */
 		& .slash {
 			margin-right: 0.08em;
-			opacity: 0.7;
+			background-image: linear-gradient(
+				to bottom,
+				oklch(62% 0.16 22deg) 0%,
+				var(--blood) 60%,
+				var(--blood-dark) 100%
+			);
 		}
 	}
 
@@ -277,7 +367,7 @@
 	   reason) and the descriptions line up */
 	.command-options {
 		display: grid;
-		grid-template-columns: auto minmax(0, max-content) 1fr;
+		grid-template-columns: minmax(0, max-content) 1fr;
 		column-gap: 0.75rem;
 		/* Inside the frame's inner hairline, so a hovered row's wash doesn't cover it */
 		margin-inline: 5px;
@@ -331,9 +421,14 @@
 		padding-block: 0;
 		overflow: hidden;
 		visibility: hidden;
-		& .pill {
-			grid-column: 2;
-		}
+	}
+
+	/* The mark beside the pill, centered on its first line; the cell's baseline is the pill's */
+	.name-cell {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		min-width: 0;
 	}
 
 	/* A blood bead for required options, a hollow bone diamond for optional ones */
@@ -341,7 +436,7 @@
 		--size: 0.55rem;
 		width: var(--size);
 		height: var(--size);
-		align-self: center;
+		flex-shrink: 0;
 		mask: var(--diamond) center / contain no-repeat;
 		background: var(--color-surface-300);
 		transition:
@@ -398,6 +493,44 @@
 	.description {
 		color: var(--color-surface-200);
 		line-height: 1.4;
+	}
+
+	.details {
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+	}
+
+	/* What the option takes: a small line under the description */
+	.takes {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.25rem 0.35rem;
+		font-size: 0.8rem;
+		line-height: 1.3;
+		color: var(--color-surface-200);
+	}
+	.kind {
+		font-style: italic;
+	}
+	.choice {
+		padding: 0 0.35rem;
+		border-radius: 0.2rem;
+		color: var(--color-surface-100);
+		box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-surface-400) 45%, transparent);
+
+		&[data-default]::after {
+			content: ' · default';
+			color: var(--color-surface-300);
+			font-style: italic;
+		}
+	}
+	.default {
+		font-style: italic;
+		&::before {
+			content: '· ';
+		}
 	}
 
 	/* An ornate divider: fading rules, diamond-tipped, around the label */
@@ -495,21 +628,18 @@
 			margin-inline: 1rem;
 		}
 		.command-options {
-			grid-template-columns: auto 1fr;
+			grid-template-columns: 1fr;
 			& li {
 				row-gap: 0.15rem;
 				padding-inline: calc(1rem - 5px);
 			}
 		}
-		.mark {
-			grid-row: 1;
-		}
 		.pill {
-			grid-column: 2;
 			max-width: none;
 		}
-		.description {
-			grid-column: 2;
+		/* Under the pill, past the mark */
+		.details {
+			padding-left: calc(0.55rem + 0.75rem);
 		}
 	}
 </style>
