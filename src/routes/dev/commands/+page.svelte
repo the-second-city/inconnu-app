@@ -145,12 +145,18 @@
 	// Each row starts a beat after the one before it (the last first, on closing)
 	const STAGGER = 35;
 
+	// Rows animate only when the toggle opens or closes them. Changing the command swaps the
+	// whole list at once, since rows animating out alongside the next command's rows coming
+	// in jumped around (and in WebKit, left a row behind)
+	let toggling = false;
+
 	/** A row unfolding: its height opens as it fades in and drops into place. */
 	const unfold = (node: Element, { delay }: { delay: number }): TransitionConfig => {
-		const open = slide(node, { duration, easing: cubicOut });
+		const time = toggling ? duration : 0;
+		const open = slide(node, { duration: time, easing: cubicOut });
 		return {
-			delay: duration ? delay : 0,
-			duration,
+			delay: time ? delay : 0,
+			duration: time,
 			easing: cubicOut,
 			css: (t, u) => {
 				// Fade in over the last two thirds, once there's room to see it
@@ -207,6 +213,7 @@
 					class="btn btn-sm {selected === i ? 'preset-filled-primary-500' : 'preset-tonal'}"
 					onclick={() => {
 						selected = i;
+						toggling = false;
 						expanded = false;
 					}}>/{c.name}</button
 				>
@@ -233,19 +240,22 @@
 						><span class="mark"></span><span class="pill">{@render name(longest)}</span></span
 					>
 				</li>
-				{#each required as o (o.name)}
-					<li>{@render cells(o)}</li>
-				{/each}
-				{#if showOptional}
-					{#each optional as o, i (o.name)}
-						<li
-							in:unfold|global={{ delay: i * STAGGER }}
-							out:unfold|global={{ delay: (optional.length - 1 - i) * STAGGER }}
-						>
-							{@render cells(o)}
-						</li>
+				<!-- A new command's rows are new rows, not the last command's reused -->
+				{#key command}
+					{#each required as o (o.name)}
+						<li>{@render cells(o)}</li>
 					{/each}
-				{/if}
+					{#if showOptional}
+						{#each optional as o, i (o.name)}
+							<li
+								in:unfold|global={{ delay: i * STAGGER }}
+								out:unfold|global={{ delay: (optional.length - 1 - i) * STAGGER }}
+							>
+								{@render cells(o)}
+							</li>
+						{/each}
+					{/if}
+				{/key}
 			</ul>
 			{#if required.length && optional.length}
 				<button
@@ -253,7 +263,10 @@
 					class="toggle"
 					aria-expanded={expanded}
 					aria-controls="command-options"
-					onclick={() => (expanded = !expanded)}
+					onclick={() => {
+						toggling = true;
+						expanded = !expanded;
+					}}
 				>
 					<span class="toggle-label">
 						<ChevronDown size={14} aria-hidden="true" class="chevron" />
