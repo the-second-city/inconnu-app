@@ -111,12 +111,12 @@
 			/>{/if}{part}{/each}{/snippet}
 
 {#snippet cells(o: Opt)}
-	<span class="pill" data-required={o.required || undefined}>{@render name(o.name)}</span>
+	<span class="mark" data-required={o.required || undefined} aria-hidden="true"></span>
+	<span class="pill" data-required={o.required || undefined}
+		>{@render name(o.name)}<span class="sr-only">{o.required ? ' (required)' : ' (optional)'}</span
+		></span
+	>
 	<span class="description">{o.description}</span>
-{/snippet}
-
-{#snippet row(o: Opt)}
-	<li>{@render cells(o)}</li>
 {/snippet}
 
 <svelte:head><title>Command syntax (dev)</title></svelte:head>
@@ -148,14 +148,15 @@
 		<div class="command-card not-prose">
 			<div class="command-head">
 				<span class="command-name"><span class="slash">/</span>{command.name}</span>
-				<span class="text-surface-200 text-sm">{command.description}</span>
+				<span class="command-description">{command.description}</span>
 			</div>
+			<div class="rule" aria-hidden="true"></div>
 			<ul class="command-options" id="command-options">
 				<li class="sizer" aria-hidden="true">
 					<span class="pill">{@render name(longest)}</span>
 				</li>
 				{#each required as o (o.name)}
-					{@render row(o)}
+					<li>{@render cells(o)}</li>
 				{/each}
 				{#if showOptional}
 					{#each optional as o, i (o.name)}
@@ -176,9 +177,11 @@
 					aria-controls="command-options"
 					onclick={() => (expanded = !expanded)}
 				>
-					<ChevronDown size={16} aria-hidden="true" class="chevron" />
-					{expanded ? 'Hide' : 'Show'} optional parameters
-					{#if !expanded}<span class="count">{optional.length}</span>{/if}
+					<span class="toggle-label">
+						<ChevronDown size={14} aria-hidden="true" class="chevron" />
+						{expanded ? 'Hide' : 'Show'} optional parameters
+						{#if !expanded}<span class="count">{optional.length}</span>{/if}
+					</span>
 				</button>
 			{/if}
 		</div>
@@ -189,11 +192,31 @@
 </div>
 
 <style>
+	/* The double-hairline panel of the sheet's cards, with blood pooling behind the command */
 	.command-card {
+		--diamond: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M4 0 8 4 4 8 0 4z'/%3E%3C/svg%3E");
+		position: relative;
 		margin-top: 0.5rem;
-		border: 1px solid var(--color-surface-700);
-		border-radius: 0.5rem;
-		background: color-mix(in oklab, var(--color-surface-950) 60%, transparent);
+		border: 1px solid color-mix(in oklab, var(--color-surface-400) 70%, transparent);
+		border-radius: 0.375rem;
+		background:
+			radial-gradient(
+				ellipse 60% 120% at 0% 0%,
+				color-mix(in oklab, var(--blood) 30%, transparent),
+				transparent 70%
+			),
+			linear-gradient(
+				to bottom,
+				color-mix(in oklab, var(--blood-dark) 14%, transparent),
+				transparent 45%
+			),
+			color-mix(in oklab, var(--color-surface-950) 78%, transparent);
+		box-shadow:
+			inset 0 0 0 3px color-mix(in oklab, var(--color-surface-950) 60%, transparent),
+			inset 0 0 0 4px color-mix(in oklab, var(--color-surface-500) 45%, transparent),
+			inset 0 1px 24px oklch(0% 0 0 / 0.35),
+			0 10px 30px -14px oklch(0% 0 0 / 0.9),
+			0 0 40px -20px color-mix(in oklab, var(--blood) 60%, transparent);
 		overflow: hidden;
 	}
 
@@ -201,46 +224,103 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
-		gap: 0.25rem 1rem;
-		padding: 0.6rem 0.9rem;
-		background: linear-gradient(
-			to right,
-			color-mix(in oklab, var(--color-primary-500) 14%, var(--color-surface-900)),
-			var(--color-surface-900) 70%
-		);
-		border-bottom: 1px solid var(--color-surface-700);
+		gap: 0.15rem 1rem;
+		padding: 1rem 1.25rem 0.6rem;
 	}
 
+	/* Blood-gradient lettering, like the landing page's title */
 	.command-name {
 		font-family: var(--font-mono);
-		font-size: 1.35rem;
+		font-size: 1.6rem;
 		font-weight: 700;
-		line-height: 1.2;
-		color: var(--color-primary-300);
-		text-shadow: 0 0 14px color-mix(in oklab, var(--blood) 45%, transparent);
+		line-height: 1.1;
+		letter-spacing: -0.01em;
+		background: linear-gradient(
+			to bottom,
+			oklch(78% 0.13 22deg) 0%,
+			var(--blood-bright) 60%,
+			var(--blood) 100%
+		);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+		filter: drop-shadow(0 0 14px color-mix(in oklab, var(--blood) 55%, transparent));
 
 		& .slash {
-			color: var(--color-primary-500);
-			margin-right: 0.05em;
+			margin-right: 0.08em;
+			opacity: 0.7;
 		}
+	}
+
+	.command-description {
+		color: var(--color-surface-200);
+		font-style: italic;
+	}
+
+	/* A hairline fading from a blood diamond at the left */
+	.rule {
+		--gem: 8px;
+		height: var(--gem);
+		margin: 0 1.25rem 0.25rem;
+		background: linear-gradient(
+			to right,
+			var(--blood-bright) var(--gem),
+			color-mix(in oklab, var(--blood-bright) 70%, transparent) var(--gem),
+			transparent
+		);
+		mask:
+			var(--diamond) left center / var(--gem) var(--gem) no-repeat,
+			linear-gradient(black, black) center / 100% 1px no-repeat;
 	}
 
 	/* One grid for every row, so the name column is as wide as its longest name (within
 	   reason) and the descriptions line up */
 	.command-options {
 		display: grid;
-		grid-template-columns: minmax(0, max-content) 1fr;
+		grid-template-columns: auto minmax(0, max-content) 1fr;
 		column-gap: 0.75rem;
+		/* Inside the frame's inner hairline, so a hovered row's wash doesn't cover it */
+		margin-inline: 5px;
+		padding-bottom: 0.4rem;
 
 		& li {
+			position: relative;
 			display: grid;
 			grid-column: 1 / -1;
 			grid-template-columns: subgrid;
 			align-items: baseline;
-			padding: 0.4rem 0.75rem;
-			border-bottom: 1px solid var(--color-surface-800);
-			&:last-child {
-				border-bottom: none;
+			padding: 0.45rem calc(1.25rem - 5px);
+			transition: background-color 200ms;
+
+			/* Hairlines between rows, fading at both ends */
+			& + li:not(.sizer + li)::before {
+				content: '';
+				position: absolute;
+				top: 0;
+				inset-inline: calc(1.25rem - 5px);
+				height: 1px;
+				background: linear-gradient(
+					to right,
+					transparent,
+					color-mix(in oklab, var(--color-surface-500) 45%, transparent) 20%,
+					color-mix(in oklab, var(--color-surface-500) 45%, transparent) 80%,
+					transparent
+				);
+			}
+
+			/* A crimson wash from the left on hover */
+			&:not(.sizer):hover {
+				background: linear-gradient(
+					to right,
+					color-mix(in oklab, var(--blood) 16%, transparent),
+					transparent 70%
+				);
+				& .mark[data-required] {
+					filter: drop-shadow(0 0 6px var(--blood-bright));
+				}
+				& .mark:not([data-required]) {
+					background: var(--color-surface-100);
+				}
 			}
 		}
 	}
@@ -249,67 +329,69 @@
 	.command-options li.sizer {
 		height: 0;
 		padding-block: 0;
-		border: none;
 		overflow: hidden;
 		visibility: hidden;
+		& .pill {
+			grid-column: 2;
+		}
 	}
 
-	.toggle {
-		display: flex;
-		align-items: center;
-		gap: 0.4rem;
-		width: 100%;
-		padding: 0.45rem 0.75rem;
-		border-top: 1px solid var(--color-surface-700);
-		background: color-mix(in oklab, var(--color-surface-900) 70%, transparent);
-		color: var(--color-surface-200);
-		font-size: 0.9rem;
-		text-align: left;
+	/* A blood bead for required options, a hollow bone diamond for optional ones */
+	.mark {
+		--size: 0.55rem;
+		width: var(--size);
+		height: var(--size);
+		align-self: center;
+		mask: var(--diamond) center / contain no-repeat;
+		background: var(--color-surface-300);
 		transition:
-			color 150ms,
-			background-color 150ms;
+			filter 200ms,
+			background-color 200ms;
 
-		&:hover {
-			color: var(--color-surface-50);
-			background: var(--color-surface-900);
+		/* Hollow: the outline of the diamond */
+		&:not([data-required]) {
+			mask:
+				var(--diamond) center / contain no-repeat exclude,
+				var(--diamond) center / 45% 45% no-repeat;
+			mask-composite: exclude;
 		}
-		&:focus-visible {
-			outline: 2px solid var(--color-primary-500);
-			outline-offset: -2px;
-		}
-		& :global(.chevron) {
-			transition: rotate 200ms;
-		}
-		&[aria-expanded='true'] :global(.chevron) {
-			rotate: 180deg;
-		}
-		& .count {
-			padding: 0 0.4rem;
-			border-radius: 999px;
-			font-size: 0.75rem;
-			line-height: 1.4;
-			background: color-mix(in oklab, var(--color-surface-400) 22%, transparent);
-			color: var(--color-surface-100);
+
+		&[data-required] {
+			background: radial-gradient(
+				circle at 35% 30%,
+				oklch(80% 0.12 22deg),
+				var(--blood-bright) 45%,
+				var(--blood-dark)
+			);
+			filter: drop-shadow(0 0 3px color-mix(in oklab, var(--blood-bright) 70%, transparent));
 		}
 	}
 
 	.pill {
 		justify-self: start;
 		max-width: 11rem;
-		padding: 0.05rem 0.4rem;
+		padding: 0.1rem 0.45rem;
 		border-radius: 0.25rem;
 		font-family: var(--font-mono);
 		font-size: 0.85rem;
 		line-height: 1.4;
 		/* Ash for optional options */
 		color: var(--color-surface-100);
-		background: color-mix(in oklab, var(--color-surface-400) 22%, transparent);
-		box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-surface-300) 45%, transparent);
+		background: color-mix(in oklab, var(--color-surface-400) 18%, transparent);
+		box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-surface-300) 40%, transparent);
 
+		/* Blood for required ones, lit from above */
 		&[data-required] {
-			color: var(--color-primary-100);
-			background: color-mix(in oklab, var(--color-primary-500) 16%, transparent);
-			box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-primary-500) 40%, transparent);
+			color: oklch(92% 0.04 22deg);
+			background: linear-gradient(
+				to bottom,
+				color-mix(in oklab, var(--blood-bright) 45%, transparent),
+				color-mix(in oklab, var(--blood-dark) 70%, transparent)
+			);
+			box-shadow:
+				inset 0 1px 0 color-mix(in oklab, oklch(85% 0.1 22deg) 35%, transparent),
+				inset 0 0 0 1px color-mix(in oklab, var(--blood-bright) 55%, transparent),
+				0 0 10px -3px color-mix(in oklab, var(--blood) 80%, transparent);
 		}
 	}
 
@@ -318,16 +400,116 @@
 		line-height: 1.4;
 	}
 
-	/* Phones: the name over its description */
-	@media (max-width: 40rem) {
-		.command-options {
-			grid-template-columns: 1fr;
-			& li {
-				row-gap: 0.15rem;
+	/* An ornate divider: fading rules, diamond-tipped, around the label */
+	.toggle {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		width: 100%;
+		padding: 0.5rem 1.25rem 0.75rem;
+		color: var(--color-surface-200);
+		transition: color 200ms;
+
+		&::before,
+		&::after {
+			--gem: 7px;
+			content: '';
+			flex: 1;
+			height: var(--gem);
+			background: linear-gradient(
+				to var(--dir),
+				transparent,
+				color-mix(in oklab, var(--color-surface-400) 60%, transparent) calc(100% - var(--gem)),
+				var(--color-surface-300) calc(100% - var(--gem))
+			);
+			mask:
+				var(--diamond) var(--gem-x) center / var(--gem) var(--gem) no-repeat,
+				linear-gradient(black, black) center / 100% 1px no-repeat;
+			transition: background 200ms;
+		}
+		&::before {
+			--dir: right;
+			--gem-x: right;
+		}
+		&::after {
+			--dir: left;
+			--gem-x: left;
+		}
+
+		&:hover {
+			color: var(--color-surface-50);
+			&::before,
+			&::after {
+				background: linear-gradient(
+					to var(--dir),
+					transparent,
+					color-mix(in oklab, var(--blood-bright) 70%, transparent) calc(100% - var(--gem)),
+					var(--blood-bright) calc(100% - var(--gem))
+				);
 			}
 		}
+		&:focus-visible {
+			outline: 2px solid var(--color-primary-500);
+			outline-offset: -4px;
+			border-radius: 0.375rem;
+		}
+		& :global(.chevron) {
+			transition: rotate 250ms;
+		}
+		&[aria-expanded='true'] :global(.chevron) {
+			rotate: 180deg;
+		}
+	}
+
+	.toggle-label {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-family: var(--font-display);
+		font-size: 0.75rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		white-space: nowrap;
+
+		& .count {
+			min-width: 1.3rem;
+			padding: 0 0.35rem;
+			border-radius: 999px;
+			font-family: var(--font-body);
+			font-size: 0.75rem;
+			letter-spacing: 0;
+			line-height: 1.5;
+			text-align: center;
+			background: color-mix(in oklab, var(--color-surface-400) 25%, transparent);
+			color: var(--color-surface-50);
+		}
+	}
+
+	/* Phones: the name over its description, beside the mark */
+	@media (max-width: 40rem) {
+		.command-head,
+		.toggle {
+			padding-inline: 1rem;
+		}
+		.rule {
+			margin-inline: 1rem;
+		}
+		.command-options {
+			grid-template-columns: auto 1fr;
+			& li {
+				row-gap: 0.15rem;
+				padding-inline: calc(1rem - 5px);
+			}
+		}
+		.mark {
+			grid-row: 1;
+		}
 		.pill {
+			grid-column: 2;
 			max-width: none;
+		}
+		.description {
+			grid-column: 2;
 		}
 	}
 </style>
