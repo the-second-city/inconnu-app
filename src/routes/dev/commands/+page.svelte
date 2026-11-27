@@ -283,23 +283,20 @@
 </div>
 
 <style>
-	/* The double-hairline panel of the sheet's cards, with blood pooling behind the command */
+	/* The double-hairline panel of the sheet's cards */
 	.command-card {
 		--diamond: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M4 0 8 4 4 8 0 4z'/%3E%3C/svg%3E");
 		position: relative;
 		margin-top: 0.5rem;
 		border: 1px solid color-mix(in oklab, var(--color-surface-400) 70%, transparent);
 		border-radius: 0.375rem;
+		/* Blood across the top, behind the heading, fading out just below it */
 		background:
-			radial-gradient(
-				ellipse 60% 120% at 0% 0%,
-				color-mix(in oklab, var(--blood) 30%, transparent),
-				transparent 70%
-			),
 			linear-gradient(
 				to bottom,
-				color-mix(in oklab, var(--blood-dark) 14%, transparent),
-				transparent 45%
+				color-mix(in oklab, var(--blood) 42%, transparent) 0,
+				color-mix(in oklab, var(--blood) 22%, transparent) 3.5rem,
+				transparent 6.5rem
 			),
 			color-mix(in oklab, var(--color-surface-950) 78%, transparent);
 		box-shadow:
@@ -338,9 +335,9 @@
 		& .word {
 			background-image: linear-gradient(
 				to bottom,
-				oklch(78% 0.13 22deg) 0%,
-				var(--blood-bright) 60%,
-				var(--blood) 100%
+				oklch(93% 0.05 22deg) 0%,
+				oklch(80% 0.13 22deg) 50%,
+				oklch(68% 0.19 24deg) 100%
 			);
 		}
 		/* Dimmer, without opacity, which WebKit would also lose */
@@ -348,9 +345,8 @@
 			margin-right: 0.08em;
 			background-image: linear-gradient(
 				to bottom,
-				oklch(62% 0.16 22deg) 0%,
-				var(--blood) 60%,
-				var(--blood-dark) 100%
+				oklch(72% 0.16 22deg) 0%,
+				oklch(62% 0.2 24deg) 100%
 			);
 		}
 	}
