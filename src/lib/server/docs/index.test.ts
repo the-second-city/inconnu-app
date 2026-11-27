@@ -39,7 +39,8 @@ const bundle = (version = 'v1'): DocsBundle => ({
 			markdown: `# Quickstart\n\nVersion ${version}. Back [home](../../README.md).\n`
 		}
 	],
-	redirects: { 'old/page': 'guides/quickstart' }
+	redirects: { 'old/page': 'guides/quickstart' },
+	commands: []
 });
 
 /** A response from the bot's /docs endpoint. */

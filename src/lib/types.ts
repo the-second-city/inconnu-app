@@ -365,4 +365,62 @@ export interface DocsBundle {
 	nav: DocsNavSection[];
 	pages: DocsPage[];
 	redirects: Record<string, string>; // Old path -> new path, with optional #anchor
+	commands: SlashCommand[]; // The bot's slash commands, by name, without the admin commands
+}
+
+// The bot's slash commands, as py-cord sends them to Discord, plus each option's default
+
+/** A choice an option offers: `name` is what Discord shows, `value` what the bot gets. */
+export interface CommandChoice {
+	name: string;
+	value: string | number;
+}
+
+/**
+ * Discord's types for an option that takes a value: 3 text, 4 integer, 5 boolean, 6 user,
+ * 7 channel, 8 role, 9 user or role, 10 number, 11 attachment.
+ */
+export type CommandOptionType = 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11;
+
+/** An option of a command or subcommand. */
+export interface CommandOption {
+	name: string;
+	description: string;
+	type: CommandOptionType;
+	required: boolean;
+	choices: CommandChoice[];
+	autocomplete: boolean;
+	// The bot's default when it's left out, or null. Discord doesn't take defaults, so the bot
+	// adds them. Some are internal values (`spc`'s '0' is "no"), not meant to be shown
+	default: string | number | boolean | null;
+	min_value?: number; // Numbers only, when set
+	max_value?: number;
+	min_length?: number; // Text only, when set
+	max_length?: number;
+}
+
+/** A subcommand: `/character display`'s `display`. */
+export interface Subcommand {
+	name: string;
+	description: string;
+	type: 1;
+	options: CommandOption[];
+}
+
+/** A group of subcommands: `/experience remove`'s `remove`. */
+export interface SubcommandGroup {
+	name: string;
+	description: string;
+	type: 2;
+	options: Subcommand[];
+}
+
+/**
+ * A top-level slash command. Its options are either all options or all subcommands and
+ * groups (Discord doesn't mix them).
+ */
+export interface SlashCommand {
+	name: string;
+	description: string;
+	options: (CommandOption | Subcommand | SubcommandGroup)[];
 }
