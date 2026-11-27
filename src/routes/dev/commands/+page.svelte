@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { SlashCommand } from '$lib/types';
-	import CommandCard from './CommandCard.svelte';
-	import { runnableCommands } from './commands';
+	import CommandCard from '$lib/components/docs/CommandCard.svelte';
+	import { runnableCommands } from '$lib/docs/commands';
 	import exported from './commands.json';
 
 	// Temporary playground: a command card for the docs, showing a Discord command's options

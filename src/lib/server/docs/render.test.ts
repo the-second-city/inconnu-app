@@ -1,7 +1,8 @@
 import { expect, test } from 'vitest';
 
+import type { RunnableCommand } from '$lib/docs/commands';
 import type { DocsPage } from '$lib/types';
-import { docsHref, renderPage, type LinkedPage } from './render';
+import { docsHref, pageCommands, renderPage, type LinkedPage } from './render';
 
 // The pages a rendered page can link to, keyed by source file
 const PAGES = new Map<string, LinkedPage>([
@@ -150,4 +151,80 @@ test('details blocks survive sanitizing', () => {
 test('tables go in a panel that can scroll sideways', () => {
 	const html = render('| Option | Notes |\n| --- | --- |\n| `name` | Short |');
 	expect(html).toMatch(/<div class="docs-table"><table>[\s\S]*<\/table><\/div>/);
+});
+
+// The commands a page's command blocks can show, by full name
+const COMMANDS = new Map<string, RunnableCommand>([
+	[
+		'character display',
+		{
+			name: 'character display',
+			description: "Display a character's trackers.",
+			options: [
+				{
+					name: 'player',
+					description: "The character's owner <Storyteller only>",
+					type: 6,
+					required: false,
+					choices: [],
+					autocomplete: false,
+					default: null
+				}
+			]
+		}
+	]
+]);
+
+/** Render Markdown with the test commands, as the page at `file`. */
+const renderWithCommands = (markdown: string, file = 'command-reference/characters.md') =>
+	renderPage({ path: '', file, title: 'Test', description: null, markdown }, PAGES, COMMANDS);
+
+/** A `command` code block naming `name`. */
+const block = (name: string): string => '```command\n' + name + '\n```';
+
+test('a command block is the command card, rendered in place to hydrate', () => {
+	const html = renderWithCommands(`${block('/character display')}\n\nShows a character.`);
+	expect(html).toMatch(/^<div data-command="character display" data-anchor="character-display">/);
+	expect(html).toContain("Display a character's trackers.");
+	// The bot's text is escaped, though the card goes in after sanitizing
+	expect(html).toContain('&lt;Storyteller only>');
+	// Svelte's hydration markers survive
+	expect(html).toContain('<!--[-->');
+});
+
+test("the card's name is an h2 with the anchor its heading would have", () => {
+	const html = renderWithCommands(`## Intro\n\n${block('/character display')}`);
+	expect(html).toMatch(/<h2 id="character-display" class="command-name[^"]*">/);
+	expect(html).not.toContain('<pre>');
+});
+
+test('a command block may leave out the slash', () => {
+	expect(renderWithCommands(block('character display'))).toContain(
+		'data-anchor="character-display"'
+	);
+});
+
+test('anchors after a card count it, as GitHub would its heading', () => {
+	const html = renderWithCommands(`${block('/character display')}\n\n## /character display`);
+	expect(html).toContain('<h2 id="character-display-1">');
+});
+
+test.each([
+	['no command', block('/character gone')],
+	['another language', '```\n/character display\n```']
+])('a code block naming %s stays code', (_, markdown) => {
+	const html = renderWithCommands(markdown);
+	expect(html).not.toContain('data-command');
+	expect(html).toContain('<pre>');
+});
+
+test('a command heading stays a heading', () => {
+	const html = renderWithCommands('## /character display');
+	expect(html).toContain('<h2 id="character-display">');
+	expect(html).not.toContain('data-command');
+});
+
+test("pageCommands lists the commands a page's cards show", () => {
+	const html = renderWithCommands(`${block('/character display')}\n\nText`);
+	expect(Object.keys(pageCommands(html, COMMANDS))).toEqual(['character display']);
 });

@@ -11,7 +11,13 @@ const DOCS: Docs = {
 	pages: new Map([
 		[
 			'quickstart',
-			{ path: 'quickstart', title: 'Quickstart', description: null, html: '<p>Hi</p>' }
+			{
+				path: 'quickstart',
+				title: 'Quickstart',
+				description: null,
+				html: '<p>Hi</p>',
+				commands: {}
+			}
 		]
 	]),
 	redirects: { 'old/page': 'quickstart#rolling' }

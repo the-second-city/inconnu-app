@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { hydrate, unmount } from 'svelte';
+	import type { Attachment } from 'svelte/attachments';
 	import { afterNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import type { PageData } from './$types';
@@ -6,12 +8,31 @@
 	import { DOCS_CARD_CLASSES } from '$lib/constants/docsStyles';
 	import Meta from '$lib/components/layout/Meta.svelte';
 	import DocsNav from '$lib/components/docs/DocsNav.svelte';
+	import CommandCard from '$lib/components/docs/CommandCard.svelte';
+	import type { RunnableCommand } from '$lib/docs/commands';
 
 	let { data }: { data: PageData } = $props();
 
 	const title = $derived(
 		data.page.path === '' ? 'Docs | Inconnu' : `${data.page.title} — Docs | Inconnu`
 	);
+
+	/**
+	 * Brings the page's command cards to life: the server rendered them into its HTML, and
+	 * each hydrates in place, so nothing moves as they do.
+	 */
+	const commandCards =
+		(commands: Record<string, RunnableCommand>): Attachment<HTMLElement> =>
+		(article) => {
+			const cards = [...article.querySelectorAll<HTMLElement>('[data-command]')].flatMap(
+				(target) => {
+					const command = commands[target.dataset.command ?? ''];
+					const anchor = target.dataset.anchor;
+					return command ? [hydrate(CommandCard, { target, props: { command, anchor } })] : [];
+				}
+			);
+			return () => cards.forEach((card) => unmount(card));
+		};
 
 	let contentsOpen = $state(false);
 	afterNavigate(() => {
@@ -45,7 +66,12 @@
 		</details>
 		<!-- Safe: rendered from the bot's docs and sanitized by DOMPurify on the server -->
 		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-		<article class="docs prose max-w-none">{@html data.page.html}</article>
+		<!-- Keyed, so a new page's cards hydrate in a new article, after its HTML is in -->
+		{#key data.page.html}
+			<article class="docs prose max-w-none" {@attach commandCards(data.page.commands)}>
+				{@html data.page.html}
+			</article>
+		{/key}
 
 		{#if data.previous || data.next}
 			<nav aria-label="Previous and next pages" class="grid gap-4 pt-4 sm:grid-cols-2">

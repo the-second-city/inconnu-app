@@ -1,18 +1,21 @@
 <script lang="ts">
-	import { ChevronDown } from '@lucide/svelte';
+	import ChevronDown from '@lucide/svelte/icons/chevron-down';
 	import { slide, type TransitionConfig } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import type { CommandOption } from '$lib/types';
-	import { takes, type RunnableCommand } from './commands';
+	import { takes, type RunnableCommand } from '$lib/docs/commands';
 
 	// A command card for the docs: a Discord command's options, required ones first, with the
 	// optional ones folded away until asked for
 
 	interface CommandCardProps {
 		command: RunnableCommand;
+		// The id of the page heading the card stands for: its name becomes an h2 with it, so
+		// links to the heading and the page's outline still find it
+		anchor?: string;
 	}
-	let { command }: CommandCardProps = $props();
+	let { command, anchor }: CommandCardProps = $props();
 
 	const required = $derived(command.options.filter((o) => o.required));
 	const optional = $derived(command.options.filter((o) => !o.required));
@@ -60,7 +63,9 @@
 	/** A name split after its underscores, so it can wrap there and nowhere else. */
 	const nameParts = (name: string): string[] => name.split(/(?<=_)/);
 
-	const listId = $props.id();
+	// From the name, not $props.id(): docs pages render each card on its own and hydrate it
+	// later, which a page's running count of IDs wouldn't survive
+	const listId = $derived(`command-options-${command.name.replaceAll(' ', '-')}`);
 </script>
 
 {#snippet name(text: string)}{#each nameParts(text) as part, i (i)}{#if i}<wbr
@@ -92,8 +97,8 @@
 
 <div class="command-card not-prose">
 	<div class="command-head">
-		<span class="command-name"
-			><span class="slash">/</span><span class="word">{command.name}</span></span
+		<svelte:element this={anchor ? 'h2' : 'span'} id={anchor} class="command-name"
+			><span class="slash">/</span><span class="word">{command.name}</span></svelte:element
 		>
 		<span class="command-description">{command.description}</span>
 	</div>
@@ -148,7 +153,8 @@
 	.command-card {
 		--diamond: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M4 0 8 4 4 8 0 4z'/%3E%3C/svg%3E");
 		position: relative;
-		margin-top: 0.5rem;
+		/* It opens a section, in its heading's place */
+		margin-block: 2rem 1.25rem;
 		border: 1px solid color-mix(in oklab, var(--color-surface-400) 70%, transparent);
 		border-radius: 0.375rem;
 		/* Blood across the top, behind the heading, fading out just below it */
@@ -179,6 +185,9 @@
 
 	/* Blood-gradient lettering, like the landing page's title */
 	.command-name {
+		margin: 0;
+		/* A link to the heading shows the whole card, not just its name */
+		scroll-margin-top: 2.25rem;
 		font-family: var(--font-mono);
 		font-size: 1.6rem;
 		font-weight: 700;

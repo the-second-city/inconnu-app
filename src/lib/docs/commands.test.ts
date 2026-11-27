@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { CommandChoice, CommandOption, SlashCommand } from '$lib/types';
-import { runnableCommands, takes } from './commands';
+import { runnableCommands, takes } from '$lib/docs/commands';
 
 /** An optional option, with whatever the test sets. */
 const option = (fields: Partial<CommandOption>): CommandOption => ({

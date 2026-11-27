@@ -1,8 +1,11 @@
 import { Marked, type Token, type Tokens } from 'marked';
 import GithubSlugger from 'github-slugger';
 import DOMPurify from 'isomorphic-dompurify';
+import { render } from 'svelte/server';
 
 import { DOCS_CARD_CLASSES } from '$lib/constants/docsStyles';
+import CommandCard from '$lib/components/docs/CommandCard.svelte';
+import type { RunnableCommand } from '$lib/docs/commands';
 import type { DocsPage } from '$lib/types';
 
 /** What a page needs to know about the pages it links to. */
@@ -47,14 +50,35 @@ const resolveFile = (fromFile: string, target: string): string => {
 const escapeAttr = (value: string): string =>
 	value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
+/** A command card's placeholder, which the card fills once the page is sanitized. */
+const COMMAND_PLACEHOLDER = /<div data-command="([^"]*)" data-anchor="([^"]*)"><\/div>/g;
+
+/** The commands a rendered page's cards show, by name, which the page hydrates them with. */
+export const pageCommands = (
+	html: string,
+	commands: Map<string, RunnableCommand>
+): Record<string, RunnableCommand> =>
+	Object.fromEntries(
+		[...html.matchAll(/data-command="([^"]*)"/g)].flatMap(([, name]) => {
+			const command = commands.get(name);
+			return command ? [[name, command]] : [];
+		})
+	);
+
 /**
  * Render a docs page to sanitized HTML.
  *
  * Relative links are resolved against the page's source file: links to other
  * pages become /docs routes, and assets load through /docs/assets. Headings get
- * GitHub-style anchors, which the bot's help links point to.
+ * GitHub-style anchors, which the bot's help links point to. A `command` code block naming a
+ * command that runs (`/character display`) is that command's card, rendered here and hydrated by
+ * the page. Its name is an h2, with the anchor a `## /character display` heading would have.
  */
-export const renderPage = (page: DocsPage, pagesByFile: Map<string, LinkedPage>): string => {
+export const renderPage = (
+	page: DocsPage,
+	pagesByFile: Map<string, LinkedPage>,
+	commands: Map<string, RunnableCommand> = new Map()
+): string => {
 	const slugger = new GithubSlugger();
 
 	/** The docs page a relative link points to, if any. */
@@ -86,6 +110,15 @@ export const renderPage = (page: DocsPage, pagesByFile: Map<string, LinkedPage>)
 			heading({ tokens, depth }) {
 				const id = slugger.slug(plainText(tokens));
 				return `<h${depth} id="${id}">${this.parser.parseInline(tokens)}</h${depth}>\n`;
+			},
+			code({ text, lang }) {
+				const name = text.trim().replace(/^\//, '').replace(/\s+/g, ' ');
+				if (lang?.trim() !== 'command' || !commands.has(name)) {
+					return false;
+				}
+				// Slugged as its heading would be, so later anchors count it
+				const id = slugger.slug(`/${name}`);
+				return `<div data-command="${escapeAttr(name)}" data-anchor="${id}"></div>\n`;
 			},
 			link({ href, title, tokens }) {
 				const resolved = resolveHref(href);
@@ -147,5 +180,17 @@ export const renderPage = (page: DocsPage, pagesByFile: Map<string, LinkedPage>)
 	const html = (marked.parse(page.markdown, { async: false }) as string)
 		.replaceAll('<table>', '<div class="docs-table"><table>')
 		.replaceAll('</table>', '</table></div>');
-	return DOMPurify.sanitize(html, { ADD_ATTR: ['target'] });
+	// The cards go in after sanitizing, which would strip the comments Svelte hydrates by.
+	// They're the app's own markup, with the bot's text escaped
+	return DOMPurify.sanitize(html, { ADD_ATTR: ['target'] }).replace(
+		COMMAND_PLACEHOLDER,
+		(placeholder, name: string, anchor: string) => {
+			const command = commands.get(name);
+			if (!command) {
+				return placeholder;
+			}
+			const { body } = render(CommandCard, { props: { command, anchor } });
+			return `<div data-command="${escapeAttr(name)}" data-anchor="${anchor}">${body}</div>`;
+		}
+	);
 };
