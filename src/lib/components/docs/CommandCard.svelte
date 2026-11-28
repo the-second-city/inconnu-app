@@ -13,11 +13,11 @@
 		command: RunnableCommand;
 		// The card's id in the page: its name becomes a heading with it, so links and the
 		// page's outline find it
-		anchor?: string;
+		anchor: string;
 		// That heading's level, one below the section it's in
-		level?: number;
+		level: number;
 	}
-	let { command, anchor, level = 2 }: CommandCardProps = $props();
+	let { command, anchor, level }: CommandCardProps = $props();
 
 	const required = $derived(command.options.filter((o) => o.required));
 	const optional = $derived(command.options.filter((o) => !o.required));
@@ -99,7 +99,7 @@
 
 <div class="command-card not-prose">
 	<div class="command-head">
-		<svelte:element this={anchor ? `h${level}` : 'span'} id={anchor} class="command-name"
+		<svelte:element this={`h${level}`} id={anchor} class="command-name"
 			><span class="slash">/</span><span class="word">{command.name}</span></svelte:element
 		>
 		<span class="command-description">{command.description}</span>
