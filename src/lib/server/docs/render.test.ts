@@ -176,7 +176,7 @@ const COMMANDS = new Map<string, RunnableCommand>([
 ]);
 
 /** Render Markdown with the test commands, as the page at `file`. */
-const renderWithCommands = (markdown: string, file = 'command-reference/characters.md') =>
+const renderWithCommands = (markdown: string, file = 'command-reference/characters.md'): string =>
 	renderPage({ path: '', file, title: 'Test', description: null, markdown }, PAGES, COMMANDS);
 
 /** A `command` code block naming `name`. */
