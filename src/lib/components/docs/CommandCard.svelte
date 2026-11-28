@@ -65,9 +65,10 @@
 	/** A name split after its underscores, so it can wrap there and nowhere else. */
 	const nameParts = (name: string): string[] => name.split(/(?<=_)/);
 
-	// From the name, not $props.id(): docs pages render each card on its own and hydrate it
-	// later, which a page's running count of IDs wouldn't survive
-	const listId = $derived(`command-options-${command.name.replaceAll(' ', '-')}`);
+	// From the anchor (unique in the page, as two cards of one command get -1), not
+	// $props.id(): docs pages render each card on its own and hydrate it later, which a page's
+	// running count of IDs wouldn't survive
+	const listId = $derived(`command-options-${anchor}`);
 </script>
 
 {#snippet name(text: string)}{#each nameParts(text) as part, i (i)}{#if i}<wbr

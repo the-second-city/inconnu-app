@@ -216,6 +216,9 @@ test('cards in one section are siblings', () => {
 		`## Basics\n\n${block('/character display')}\n\n${block('/character display')}`
 	);
 	expect(html.match(/<h3 id="character-display(-1)?" class="command-name/g)).toHaveLength(2);
+	// Each card's options list has its own id
+	expect(html).toContain('id="command-options-character-display"');
+	expect(html).toContain('id="command-options-character-display-1"');
 });
 
 test('a command block may leave out the slash', () => {
