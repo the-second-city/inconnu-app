@@ -1,8 +1,12 @@
 import { Marked, type Token, type Tokens } from 'marked';
 import GithubSlugger from 'github-slugger';
 import DOMPurify from 'isomorphic-dompurify';
+import { render } from 'svelte/server';
 
 import { DOCS_CARD_CLASSES } from '$lib/constants/docsStyles';
+import CommandCard from '$lib/components/docs/CommandCard.svelte';
+import type { RunnableCommand } from '$lib/docs/commands';
+import { exampleHtml, parseExample, type CommandExample } from '$lib/docs/examples';
 import type { DocsPage } from '$lib/types';
 
 /** What a page needs to know about the pages it links to. */
@@ -47,15 +51,52 @@ const resolveFile = (fromFile: string, target: string): string => {
 const escapeAttr = (value: string): string =>
 	value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
+/** The commands a rendered page's cards show, by name, which the page hydrates them with. */
+export const pageCommands = (
+	html: string,
+	commands: Map<string, RunnableCommand>
+): Record<string, RunnableCommand> =>
+	Object.fromEntries(
+		[...html.matchAll(/data-command="([^"]*)"/g)].flatMap(([, name]) => {
+			const command = commands.get(name);
+			return command ? [[name, command]] : [];
+		})
+	);
+
 /**
  * Render a docs page to sanitized HTML.
  *
  * Relative links are resolved against the page's source file: links to other
  * pages become /docs routes, and assets load through /docs/assets. Headings get
- * GitHub-style anchors, which the bot's help links point to.
+ * GitHub-style anchors, which the bot's help links point to. A `command` code block naming a
+ * command that runs (`/character display`) is that command's card, rendered here and hydrated by
+ * the page. Its name is a heading one level below the section it's in (cards in one section are
+ * siblings), with the anchor a `/character display` heading would have.
+ * An `example` code block of commands as typed (`/roll pool:wits+awareness`), one per line, is
+ * drawn as Discord fills them in; one with a line that doesn't read as a command stays code.
  */
-export const renderPage = (page: DocsPage, pagesByFile: Map<string, LinkedPage>): string => {
+export const renderPage = (
+	page: DocsPage,
+	pagesByFile: Map<string, LinkedPage>,
+	commands: Map<string, RunnableCommand> = new Map()
+): string => {
 	const slugger = new GithubSlugger();
+	// The level of the last section's heading, which a command card goes one below. Only the
+	// page's own headings start sections, not one in a callout or quote
+	let sectionDepth = 1;
+	let sections = new Set<Token>();
+	const examples: CommandExample[] = [];
+	// Placeholders for the cards and examples, filled in once the page is sanitized. They carry
+	// a nonce, so the docs' own HTML can't pass for one (sanitizing keeps data attributes)
+	const nonce = crypto.randomUUID();
+	const commandPlaceholder = new RegExp(
+		`<div data-command-card="([^"]*)" data-anchor="([^"]*)" data-level="(\\d)" data-nonce="${nonce}"></div>`,
+		'g'
+	);
+	const examplePlaceholder = new RegExp(
+		`<div data-example="(\\d+)" data-nonce="${nonce}"></div>`,
+		'g'
+	);
 
 	/** The docs page a relative link points to, if any. */
 	const linkedPage = (href: string): { page: LinkedPage; anchor?: string } | null => {
@@ -83,9 +124,37 @@ export const renderPage = (page: DocsPage, pagesByFile: Map<string, LinkedPage>)
 
 	const marked: Marked = new Marked({
 		renderer: {
-			heading({ tokens, depth }) {
+			heading(heading) {
+				const { tokens, depth } = heading;
 				const id = slugger.slug(plainText(tokens));
+				if (sections.has(heading)) {
+					sectionDepth = depth;
+				}
 				return `<h${depth} id="${id}">${this.parser.parseInline(tokens)}</h${depth}>\n`;
+			},
+			code({ text, lang }) {
+				if (lang?.trim() === 'example') {
+					// One example per line; a line that isn't one leaves the block as code
+					const lines = text.split('\n').filter((line) => line.trim());
+					const parsed = lines.map((line) => parseExample(line, commands));
+					if (!parsed.length || parsed.some((example) => !example)) {
+						return false;
+					}
+					return parsed
+						.map((example) => {
+							examples.push(example as CommandExample);
+							return `<div data-example="${examples.length - 1}" data-nonce="${nonce}"></div>\n`;
+						})
+						.join('');
+				}
+				const name = text.trim().replace(/^\//, '').replace(/\s+/g, ' ');
+				if (lang?.trim() !== 'command' || !commands.has(name)) {
+					return false;
+				}
+				// Slugged as its heading would be, so later anchors count it
+				const id = slugger.slug(`/${name}`);
+				const level = Math.min(sectionDepth + 1, 6);
+				return `<div data-command-card="${escapeAttr(name)}" data-anchor="${id}" data-level="${level}" data-nonce="${nonce}"></div>\n`;
 			},
 			link({ href, title, tokens }) {
 				const resolved = resolveHref(href);
@@ -144,8 +213,28 @@ export const renderPage = (page: DocsPage, pagesByFile: Map<string, LinkedPage>)
 	});
 
 	// Tables go in a panel that scrolls sideways when they're too wide for the screen
-	const html = (marked.parse(page.markdown, { async: false }) as string)
+	const blocks = marked.lexer(page.markdown);
+	sections = new Set(blocks.filter((token) => token.type === 'heading'));
+	const html = marked
+		.parser(blocks)
 		.replaceAll('<table>', '<div class="docs-table"><table>')
 		.replaceAll('</table>', '</table></div>');
-	return DOMPurify.sanitize(html, { ADD_ATTR: ['target'] });
+	// The cards and examples go in after sanitizing, which would strip the comments Svelte
+	// hydrates by. They're the app's own markup, with the bot's text escaped
+	// The page hydrates cards by `data-command`, and examples copy by `data-copy`, so the docs'
+	// own HTML may not carry them
+	return DOMPurify.sanitize(html, {
+		ADD_ATTR: ['target'],
+		FORBID_ATTR: ['data-command', 'data-copy']
+	})
+		.replace(examplePlaceholder, (_, index: string) => exampleHtml(examples[Number(index)]))
+		.replace(commandPlaceholder, (placeholder, name: string, anchor: string, level: string) => {
+			const command = commands.get(name);
+			if (!command) {
+				return placeholder;
+			}
+			const props = { command, anchor, level: Number(level) };
+			const { body } = render(CommandCard, { props });
+			return `<div data-command="${escapeAttr(name)}" data-anchor="${anchor}" data-level="${level}">${body}</div>`;
+		});
 };

@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { hydrate, unmount, untrack } from 'svelte';
+	import type { Attachment } from 'svelte/attachments';
 	import { afterNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import type { PageData } from './$types';
@@ -6,12 +8,35 @@
 	import { DOCS_CARD_CLASSES } from '$lib/constants/docsStyles';
 	import Meta from '$lib/components/layout/Meta.svelte';
 	import DocsNav from '$lib/components/docs/DocsNav.svelte';
+	import CommandCard from '$lib/components/docs/CommandCard.svelte';
+	import type { RunnableCommand } from '$lib/docs/commands';
+	import { copyExamples } from '$lib/docs/examples';
 
 	let { data }: { data: PageData } = $props();
 
 	const title = $derived(
 		data.page.path === '' ? 'Docs | Inconnu' : `${data.page.title} — Docs | Inconnu`
 	);
+
+	/**
+	 * Brings the page's command cards to life: the server rendered them into its HTML, and
+	 * each hydrates in place, so nothing moves as they do.
+	 */
+	const commandCards =
+		(commands: Record<string, RunnableCommand>): Attachment<HTMLElement> =>
+		(article) => {
+			const cards = [...article.querySelectorAll<HTMLElement>('[data-command]')].flatMap(
+				(target) => {
+					const command = commands[target.dataset.command ?? ''];
+					const anchor = target.dataset.anchor ?? '';
+					const level = Number(target.dataset.level);
+					return command
+						? [hydrate(CommandCard, { target, props: { command, anchor, level } })]
+						: [];
+				}
+			);
+			return () => cards.forEach((card) => unmount(card));
+		};
 
 	let contentsOpen = $state(false);
 	afterNavigate(() => {
@@ -43,9 +68,21 @@
 				<DocsNav nav={data.nav} current={data.page.path} storageKey="docs-nav-contents" />
 			</div>
 		</details>
-		<!-- Safe: rendered from the bot's docs and sanitized by DOMPurify on the server -->
-		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-		<article class="docs prose max-w-none">{@html data.page.html}</article>
+		<!-- Keyed, so a new page's cards hydrate in a new article, after its HTML is in. The
+		     cards' commands are untracked: a load that brings the same HTML brings a new but
+		     equal object, and rehydrating would unmount the cards, then find nothing to hydrate -->
+		{#key data.page.html}
+			<article
+				class="docs prose max-w-none"
+				{@attach commandCards(untrack(() => data.page.commands))}
+				{@attach copyExamples}
+			>
+				<!-- Safe: rendered from the bot's docs and sanitized by DOMPurify on the server; the
+				     command cards and examples go in after, as the app's own markup with the text escaped -->
+				<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+				{@html data.page.html}
+			</article>
+		{/key}
 
 		{#if data.previous || data.next}
 			<nav aria-label="Previous and next pages" class="grid gap-4 pt-4 sm:grid-cols-2">

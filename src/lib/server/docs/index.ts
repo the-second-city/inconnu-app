@@ -2,7 +2,8 @@ import { API_KEY, INCONNU_API_URL } from '$env/static/private';
 import { getErrorDetail } from '$lib';
 import { fetchApi } from '$lib/server/api';
 import type { DocsBundle, DocsNavItem, DocsNavSection } from '$lib/types';
-import { renderPage } from './render';
+import { runnableCommands, type RunnableCommand } from '$lib/docs/commands';
+import { pageCommands, renderPage } from './render';
 
 export { docsHref } from './render';
 
@@ -11,6 +12,7 @@ export interface RenderedDocsPage {
 	title: string;
 	description: string | null;
 	html: string;
+	commands: Record<string, RunnableCommand>; // Those its command cards show, by name
 }
 
 export interface Docs {
@@ -33,16 +35,22 @@ const build = (bundle: DocsBundle): Docs => {
 	const pagesByFile = new Map(
 		bundle.pages.map((page) => [page.file, { path: page.path, title: page.title }])
 	);
+	// A bot older than the command cards sends none, and its pages' command blocks stay code
+	const commands = new Map(runnableCommands(bundle.commands ?? []).map((c) => [c.name, c]));
 	const pages = new Map(
-		bundle.pages.map((page) => [
-			page.path,
-			{
-				path: page.path,
-				title: page.title,
-				description: page.description,
-				html: renderPage(page, pagesByFile)
-			}
-		])
+		bundle.pages.map((page) => {
+			const html = renderPage(page, pagesByFile, commands);
+			return [
+				page.path,
+				{
+					path: page.path,
+					title: page.title,
+					description: page.description,
+					html,
+					commands: pageCommands(html, commands)
+				}
+			];
+		})
 	);
 	return { version: bundle.version, nav: bundle.nav, pages, redirects: bundle.redirects };
 };
