@@ -81,8 +81,10 @@ export const renderPage = (
 	commands: Map<string, RunnableCommand> = new Map()
 ): string => {
 	const slugger = new GithubSlugger();
-	// The level of the last heading, which a command card goes one below
+	// The level of the last section's heading, which a command card goes one below. Only the
+	// page's own headings start sections, not one in a callout or quote
 	let sectionDepth = 1;
+	let sections = new Set<Token>();
 	const examples: CommandExample[] = [];
 	// Placeholders for the cards and examples, filled in once the page is sanitized. They carry
 	// a nonce, so the docs' own HTML can't pass for one (sanitizing keeps data attributes)
@@ -122,9 +124,12 @@ export const renderPage = (
 
 	const marked: Marked = new Marked({
 		renderer: {
-			heading({ tokens, depth }) {
+			heading(heading) {
+				const { tokens, depth } = heading;
 				const id = slugger.slug(plainText(tokens));
-				sectionDepth = depth;
+				if (sections.has(heading)) {
+					sectionDepth = depth;
+				}
 				return `<h${depth} id="${id}">${this.parser.parseInline(tokens)}</h${depth}>\n`;
 			},
 			code({ text, lang }) {
@@ -208,7 +213,10 @@ export const renderPage = (
 	});
 
 	// Tables go in a panel that scrolls sideways when they're too wide for the screen
-	const html = (marked.parse(page.markdown, { async: false }) as string)
+	const blocks = marked.lexer(page.markdown);
+	sections = new Set(blocks.filter((token) => token.type === 'heading'));
+	const html = marked
+		.parser(blocks)
 		.replaceAll('<table>', '<div class="docs-table"><table>')
 		.replaceAll('</table>', '</table></div>');
 	// The cards and examples go in after sanitizing, which would strip the comments Svelte

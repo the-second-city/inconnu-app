@@ -307,3 +307,11 @@ test.each([
 	expect(html).not.toContain(attribute);
 	expect(pageCommands(html, COMMANDS)).toEqual({});
 });
+
+test.each([
+	['a callout', '> [!TIP]\n> #### Note\n>\n> Text.'],
+	['a quote', '> #### Note']
+])("a heading in %s doesn't start a section for the cards after it", (_, quote) => {
+	const html = renderWithCommands(`## Basics\n\n${quote}\n\n${block('/character display')}`);
+	expect(html).toMatch(/<h3 id="character-display" class="command-name/);
+});
