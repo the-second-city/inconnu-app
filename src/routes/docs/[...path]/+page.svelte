@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { hydrate, unmount } from 'svelte';
+	import { hydrate, unmount, untrack } from 'svelte';
 	import type { Attachment } from 'svelte/attachments';
 	import { afterNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
@@ -68,11 +68,13 @@
 				<DocsNav nav={data.nav} current={data.page.path} storageKey="docs-nav-contents" />
 			</div>
 		</details>
-		<!-- Keyed, so a new page's cards hydrate in a new article, after its HTML is in -->
+		<!-- Keyed, so a new page's cards hydrate in a new article, after its HTML is in. The
+		     cards' commands are untracked: a load that brings the same HTML brings a new but
+		     equal object, and rehydrating would unmount the cards, then find nothing to hydrate -->
 		{#key data.page.html}
 			<article
 				class="docs prose max-w-none"
-				{@attach commandCards(data.page.commands)}
+				{@attach commandCards(untrack(() => data.page.commands))}
 				{@attach copyExamples}
 			>
 				<!-- Safe: rendered from the bot's docs and sanitized by DOMPurify on the server -->
