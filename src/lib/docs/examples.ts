@@ -28,11 +28,12 @@ const PLACEHOLDER = /(<[^<>]+>|\[[^[\]]+\])/;
 export const valueParts = (value: string): ValuePart[] =>
 	value
 		.split(PLACEHOLDER)
-		.filter(Boolean)
-		.map((text) => ({
+		// Split by a capturing pattern, the odd pieces are the placeholders it matched
+		.map((text, i): ValuePart => ({
 			text,
-			placeholder: text.startsWith('<') ? 'required' : text.startsWith('[') ? 'optional' : null
-		}));
+			placeholder: i % 2 === 0 ? null : text.startsWith('<') ? 'required' : 'optional'
+		}))
+		.filter((part) => part.text);
 
 const escapeRegExp = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 

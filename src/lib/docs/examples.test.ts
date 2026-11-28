@@ -85,3 +85,17 @@ test('exampleHtml draws a pill per option, escaped, and copies the line', () => 
 		'data-copy="/macro create name:&lt;NAME&gt; comment:&quot;a&quot; &amp; &lt;b&gt;"'
 	);
 });
+
+test.each([['<5'], ['[draft'], ['a > b'], ['x]']])(
+	'valueParts keeps %s, an unclosed bracket, as text',
+	(value) => {
+		expect(valueParts(value)).toEqual([{ text: value, placeholder: null }]);
+	}
+);
+
+test('valueParts finds a placeholder beside an unclosed bracket', () => {
+	expect(valueParts('<A>[b')).toEqual([
+		{ text: '<A>', placeholder: 'required' },
+		{ text: '[b', placeholder: null }
+	]);
+});
