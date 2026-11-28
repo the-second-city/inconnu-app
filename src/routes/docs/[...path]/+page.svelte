@@ -77,7 +77,8 @@
 				{@attach commandCards(untrack(() => data.page.commands))}
 				{@attach copyExamples}
 			>
-				<!-- Safe: rendered from the bot's docs and sanitized by DOMPurify on the server -->
+				<!-- Safe: rendered from the bot's docs and sanitized by DOMPurify on the server; the
+				     command cards and examples go in after, as the app's own markup with the text escaped -->
 				<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 				{@html data.page.html}
 			</article>

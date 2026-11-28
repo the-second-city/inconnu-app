@@ -51,13 +51,6 @@ const resolveFile = (fromFile: string, target: string): string => {
 const escapeAttr = (value: string): string =>
 	value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-/** A command card's placeholder, which the card fills once the page is sanitized. */
-const COMMAND_PLACEHOLDER =
-	/<div data-command="([^"]*)" data-anchor="([^"]*)" data-level="(\d)"><\/div>/g;
-
-/** An example's placeholder, by its index in the page's examples. */
-const EXAMPLE_PLACEHOLDER = /<div data-example="(\d+)"><\/div>/g;
-
 /** The commands a rendered page's cards show, by name, which the page hydrates them with. */
 export const pageCommands = (
 	html: string,
@@ -91,6 +84,17 @@ export const renderPage = (
 	// The level of the last heading, which a command card goes one below
 	let sectionDepth = 1;
 	const examples: CommandExample[] = [];
+	// Placeholders for the cards and examples, filled in once the page is sanitized. They carry
+	// a nonce, so the docs' own HTML can't pass for one (sanitizing keeps data attributes)
+	const nonce = crypto.randomUUID();
+	const commandPlaceholder = new RegExp(
+		`<div data-command="([^"]*)" data-anchor="([^"]*)" data-level="(\\d)" data-nonce="${nonce}"></div>`,
+		'g'
+	);
+	const examplePlaceholder = new RegExp(
+		`<div data-example="(\\d+)" data-nonce="${nonce}"></div>`,
+		'g'
+	);
 
 	/** The docs page a relative link points to, if any. */
 	const linkedPage = (href: string): { page: LinkedPage; anchor?: string } | null => {
@@ -134,7 +138,7 @@ export const renderPage = (
 					return parsed
 						.map((example) => {
 							examples.push(example as CommandExample);
-							return `<div data-example="${examples.length - 1}"></div>\n`;
+							return `<div data-example="${examples.length - 1}" data-nonce="${nonce}"></div>\n`;
 						})
 						.join('');
 				}
@@ -145,7 +149,7 @@ export const renderPage = (
 				// Slugged as its heading would be, so later anchors count it
 				const id = slugger.slug(`/${name}`);
 				const level = Math.min(sectionDepth + 1, 6);
-				return `<div data-command="${escapeAttr(name)}" data-anchor="${id}" data-level="${level}"></div>\n`;
+				return `<div data-command="${escapeAttr(name)}" data-anchor="${id}" data-level="${level}" data-nonce="${nonce}"></div>\n`;
 			},
 			link({ href, title, tokens }) {
 				const resolved = resolveHref(href);
@@ -210,8 +214,8 @@ export const renderPage = (
 	// The cards and examples go in after sanitizing, which would strip the comments Svelte
 	// hydrates by. They're the app's own markup, with the bot's text escaped
 	return DOMPurify.sanitize(html, { ADD_ATTR: ['target'] })
-		.replace(EXAMPLE_PLACEHOLDER, (_, index: string) => exampleHtml(examples[Number(index)]))
-		.replace(COMMAND_PLACEHOLDER, (placeholder, name: string, anchor: string, level: string) => {
+		.replace(examplePlaceholder, (_, index: string) => exampleHtml(examples[Number(index)]))
+		.replace(commandPlaceholder, (placeholder, name: string, anchor: string, level: string) => {
 			const command = commands.get(name);
 			if (!command) {
 				return placeholder;
