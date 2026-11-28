@@ -267,3 +267,18 @@ test("an example that doesn't read as a command stays code", () => {
 	expect(html).toContain('<pre>');
 	expect(html).not.toContain('command-example');
 });
+
+test('an example block of several lines is an example per line', () => {
+	const html = renderWithCommands(
+		'```example\n/character display player:a\n\n/character display player:b\n```'
+	);
+	expect(html.match(/class="command-example /g)).toHaveLength(2);
+	expect(html).toContain('data-copy="/character display player:a"');
+	expect(html).toContain('data-copy="/character display player:b"');
+});
+
+test("an example block with a line that isn't a command stays code", () => {
+	const html = renderWithCommands('```example\n/character display\nthen this\n```');
+	expect(html).toContain('<pre>');
+	expect(html).not.toContain('command-example');
+});

@@ -58,7 +58,8 @@ test.each([
 	['no slash', 'macro create name:hunt'],
 	['no such command', '/macro rename name:hunt'],
 	['text before the first option', '/macro create hunt pool:x'],
-	['options on a command without any', '/bookmarks newest']
+	['options on a command without any', '/bookmarks newest'],
+	['a second line', '/vm syntax:hunt\n/vm syntax:feed']
 ])("parseExample doesn't read a line with %s", (_, text) => {
 	expect(parseExample(text, COMMANDS)).toBeNull();
 });

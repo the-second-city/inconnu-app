@@ -79,8 +79,8 @@ export const pageCommands = (
  * command that runs (`/character display`) is that command's card, rendered here and hydrated by
  * the page. Its name is a heading one level below the section it's in (cards in one section are
  * siblings), with the anchor a `/character display` heading would have.
- * An `example` code block holding a command as typed (`/roll pool:wits+awareness`) is drawn as
- * Discord fills it in; one that doesn't read as one of the commands stays code.
+ * An `example` code block of commands as typed (`/roll pool:wits+awareness`), one per line, is
+ * drawn as Discord fills them in; one with a line that doesn't read as a command stays code.
  */
 export const renderPage = (
 	page: DocsPage,
@@ -125,12 +125,18 @@ export const renderPage = (
 			},
 			code({ text, lang }) {
 				if (lang?.trim() === 'example') {
-					const example = parseExample(text, commands);
-					if (!example) {
+					// One example per line; a line that isn't one leaves the block as code
+					const lines = text.split('\n').filter((line) => line.trim());
+					const parsed = lines.map((line) => parseExample(line, commands));
+					if (!parsed.length || parsed.some((example) => !example)) {
 						return false;
 					}
-					examples.push(example);
-					return `<div data-example="${examples.length - 1}"></div>\n`;
+					return parsed
+						.map((example) => {
+							examples.push(example as CommandExample);
+							return `<div data-example="${examples.length - 1}"></div>\n`;
+						})
+						.join('');
 				}
 				const name = text.trim().replace(/^\//, '').replace(/\s+/g, ' ');
 				if (lang?.trim() !== 'command' || !commands.has(name)) {

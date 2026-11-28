@@ -40,14 +40,14 @@ const escapeRegExp = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/
  * Read an example command against the bot's commands: the command (the longest name the
  * line starts with), then each `option:value`. An option's value runs until the next of the
  * command's own option names, so values may hold spaces (`comment:Nadea hunts mortuaries`).
- * Null when the line names no command, or has text that isn't an option.
+ * Null when the line names no command, has text that isn't an option, or is several lines.
  */
 export const parseExample = (
 	text: string,
 	commands: Map<string, RunnableCommand>
 ): CommandExample | null => {
-	const line = text.trim().replace(/\s+/g, ' ');
-	if (!line.startsWith('/')) return null;
+	const line = text.trim().replace(/[^\S\n]+/g, ' ');
+	if (!line.startsWith('/') || line.includes('\n')) return null;
 
 	const words = line.slice(1).split(' ');
 	let command: RunnableCommand | undefined;
