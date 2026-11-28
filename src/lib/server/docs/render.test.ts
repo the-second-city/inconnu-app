@@ -288,10 +288,22 @@ test("an example block with a line that isn't a command stays code", () => {
 
 test.each([
 	['an example', '<div data-example="3"></div>'],
-	['a command card', '<div data-command="character display" data-anchor="x" data-level="2"></div>']
+	[
+		'a command card',
+		'<div data-command-card="character display" data-anchor="x" data-level="2"></div>'
+	]
 ])("the docs' own HTML can't pass for %s's placeholder", (_, markdown) => {
 	const html = renderWithCommands(`${markdown}\n\n\`\`\`example\n/character display\n\`\`\``);
 	expect(html).toContain(markdown);
 	expect(html.match(/command-example /g)).toHaveLength(1);
 	expect(html).not.toContain('command-name');
+});
+
+test.each([
+	['a command card', '<div data-command="character display"></div>', 'data-command'],
+	['a copy button', '<button data-copy="/character display">Copy</button>', 'data-copy']
+])("the docs' own HTML can't pass for %s in the browser", (_, markdown, attribute) => {
+	const html = renderWithCommands(markdown);
+	expect(html).not.toContain(attribute);
+	expect(pageCommands(html, COMMANDS)).toEqual({});
 });

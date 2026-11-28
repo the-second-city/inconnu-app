@@ -88,7 +88,7 @@ export const renderPage = (
 	// a nonce, so the docs' own HTML can't pass for one (sanitizing keeps data attributes)
 	const nonce = crypto.randomUUID();
 	const commandPlaceholder = new RegExp(
-		`<div data-command="([^"]*)" data-anchor="([^"]*)" data-level="(\\d)" data-nonce="${nonce}"></div>`,
+		`<div data-command-card="([^"]*)" data-anchor="([^"]*)" data-level="(\\d)" data-nonce="${nonce}"></div>`,
 		'g'
 	);
 	const examplePlaceholder = new RegExp(
@@ -149,7 +149,7 @@ export const renderPage = (
 				// Slugged as its heading would be, so later anchors count it
 				const id = slugger.slug(`/${name}`);
 				const level = Math.min(sectionDepth + 1, 6);
-				return `<div data-command="${escapeAttr(name)}" data-anchor="${id}" data-level="${level}" data-nonce="${nonce}"></div>\n`;
+				return `<div data-command-card="${escapeAttr(name)}" data-anchor="${id}" data-level="${level}" data-nonce="${nonce}"></div>\n`;
 			},
 			link({ href, title, tokens }) {
 				const resolved = resolveHref(href);
@@ -213,7 +213,12 @@ export const renderPage = (
 		.replaceAll('</table>', '</table></div>');
 	// The cards and examples go in after sanitizing, which would strip the comments Svelte
 	// hydrates by. They're the app's own markup, with the bot's text escaped
-	return DOMPurify.sanitize(html, { ADD_ATTR: ['target'] })
+	// The page hydrates cards by `data-command`, and examples copy by `data-copy`, so the docs'
+	// own HTML may not carry them
+	return DOMPurify.sanitize(html, {
+		ADD_ATTR: ['target'],
+		FORBID_ATTR: ['data-command', 'data-copy']
+	})
 		.replace(examplePlaceholder, (_, index: string) => exampleHtml(examples[Number(index)]))
 		.replace(commandPlaceholder, (placeholder, name: string, anchor: string, level: string) => {
 			const command = commands.get(name);
