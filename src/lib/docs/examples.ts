@@ -118,7 +118,12 @@ export const copyExamples: Attachment<HTMLElement> = (root) => {
 	const onclick = async (event: MouseEvent) => {
 		const button = (event.target as Element).closest<HTMLElement>('button[data-copy]');
 		if (!button || !root.contains(button)) return;
-		await navigator.clipboard.writeText(button.dataset.copy ?? '');
+		// No clipboard outside secure contexts (http but localhost), or refused: no check mark
+		try {
+			await navigator.clipboard.writeText(button.dataset.copy ?? '');
+		} catch {
+			return;
+		}
 		button.dataset.copied = '';
 		button.setAttribute('aria-label', 'Copied');
 		clearTimeout(timers.get(button));
