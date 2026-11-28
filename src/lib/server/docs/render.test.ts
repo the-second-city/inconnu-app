@@ -228,3 +228,22 @@ test("pageCommands lists the commands a page's cards show", () => {
 	const html = renderWithCommands(`${block('/character display')}\n\nText`);
 	expect(Object.keys(pageCommands(html, COMMANDS))).toEqual(['character display']);
 });
+
+test('an example block is drawn as pills', () => {
+	const html = renderWithCommands('```example\n/character display player:@Nadea <b>\n```');
+	expect(html).toContain('<div class="command-example not-prose">');
+	expect(html).toContain('<span class="pill-name">player</span>');
+	expect(html).toContain('data-copy="/character display player:@Nadea &lt;b&gt;"');
+	expect(html).not.toContain('<pre>');
+});
+
+test('an example inside a tip is drawn too', () => {
+	const html = renderWithCommands('> [!TIP]\n> Try:\n>\n> ```example\n> /character display\n> ```');
+	expect(html).toMatch(/<div class="docs-alert[\s\S]*command-example/);
+});
+
+test("an example that doesn't read as a command stays code", () => {
+	const html = renderWithCommands('```example\n/character gone player:x\n```');
+	expect(html).toContain('<pre>');
+	expect(html).not.toContain('command-example');
+});

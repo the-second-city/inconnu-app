@@ -1,439 +1,5 @@
 [
 	{
-		"name": "roll",
-		"description": "Roll the dice!",
-		"options": [
-			{
-				"name": "pool",
-				"description": "May be Attribute+Skill or a raw number. Can surge by adding '+ Surge'",
-				"type": 3,
-				"required": true,
-				"choices": [],
-				"autocomplete": false,
-				"default": null
-			},
-			{
-				"name": "hunger",
-				"description": "The character's Hunger level",
-				"type": 3,
-				"required": true,
-				"choices": [
-					{
-						"name": "Use Current (or 0 for Mortals)",
-						"value": "current_hunger"
-					},
-					{
-						"name": "0",
-						"value": "0"
-					},
-					{
-						"name": "1",
-						"value": "1"
-					},
-					{
-						"name": "2",
-						"value": "2"
-					},
-					{
-						"name": "3",
-						"value": "3"
-					},
-					{
-						"name": "4",
-						"value": "4"
-					},
-					{
-						"name": "5",
-						"value": "5"
-					}
-				],
-				"autocomplete": false,
-				"default": null
-			},
-			{
-				"name": "difficulty",
-				"description": "The target number of successes required",
-				"type": 4,
-				"required": true,
-				"choices": [
-					{
-						"name": "0",
-						"value": 0
-					},
-					{
-						"name": "1",
-						"value": 1
-					},
-					{
-						"name": "2",
-						"value": 2
-					},
-					{
-						"name": "3",
-						"value": 3
-					},
-					{
-						"name": "4",
-						"value": 4
-					},
-					{
-						"name": "5",
-						"value": 5
-					},
-					{
-						"name": "6",
-						"value": 6
-					},
-					{
-						"name": "7",
-						"value": 7
-					},
-					{
-						"name": "8",
-						"value": 8
-					},
-					{
-						"name": "9",
-						"value": 9
-					},
-					{
-						"name": "10",
-						"value": 10
-					}
-				],
-				"autocomplete": false,
-				"default": null
-			},
-			{
-				"name": "comment",
-				"description": "A comment to display with the roll",
-				"type": 3,
-				"required": false,
-				"choices": [],
-				"autocomplete": false,
-				"default": null
-			},
-			{
-				"name": "character",
-				"description": "The character to use",
-				"type": 3,
-				"required": false,
-				"choices": [],
-				"autocomplete": true,
-				"default": null
-			},
-			{
-				"name": "player",
-				"description": "The character's owner (Storyteller only)",
-				"type": 6,
-				"required": false,
-				"choices": [],
-				"autocomplete": false,
-				"default": null
-			},
-			{
-				"name": "impairment_category",
-				"description": "Change the roll's Impairment category, or ignore Impairment",
-				"type": 3,
-				"required": false,
-				"choices": [
-					{
-						"name": "Ignore",
-						"value": "ignore"
-					},
-					{
-						"name": "Physical",
-						"value": "physical"
-					},
-					{
-						"name": "Mental/Social",
-						"value": "mental"
-					}
-				],
-				"autocomplete": false,
-				"default": null
-			},
-			{
-				"name": "dice",
-				"description": "Show or hide the dice from others",
-				"type": 3,
-				"required": false,
-				"choices": [
-					{
-						"name": "Show",
-						"value": "show"
-					},
-					{
-						"name": "Hide",
-						"value": "hide"
-					}
-				],
-				"autocomplete": false,
-				"default": "show"
-			}
-		],
-		"nsfw": false,
-		"integration_types": [0],
-		"contexts": [2, 1, 0]
-	},
-	{
-		"name": "rouse",
-		"description": "Perform a Rouse Check.",
-		"options": [
-			{
-				"name": "count",
-				"description": "The number of Rouse checks to make",
-				"type": 4,
-				"required": false,
-				"choices": [
-					{
-						"name": "1",
-						"value": 1
-					},
-					{
-						"name": "2",
-						"value": 2
-					},
-					{
-						"name": "3",
-						"value": 3
-					},
-					{
-						"name": "4",
-						"value": 4
-					},
-					{
-						"name": "5",
-						"value": 5
-					}
-				],
-				"autocomplete": false,
-				"default": 1
-			},
-			{
-				"name": "reroll",
-				"description": "Whether to re-roll failures",
-				"type": 4,
-				"required": false,
-				"choices": [
-					{
-						"name": "Yes",
-						"value": 1
-					},
-					{
-						"name": "No",
-						"value": 0
-					}
-				],
-				"autocomplete": false,
-				"default": null
-			},
-			{
-				"name": "purpose",
-				"description": "The reason for the check",
-				"type": 3,
-				"required": false,
-				"choices": [],
-				"autocomplete": false,
-				"default": null
-			},
-			{
-				"name": "character",
-				"description": "The character to Rouse",
-				"type": 3,
-				"required": false,
-				"choices": [],
-				"autocomplete": true,
-				"default": null
-			}
-		],
-		"nsfw": false,
-		"integration_types": [0],
-		"contexts": [0]
-	},
-	{
-		"name": "frenzy",
-		"description": "Perform a frenzy check.",
-		"options": [
-			{
-				"name": "difficulty",
-				"description": "The frenzy difficulty",
-				"type": 4,
-				"required": true,
-				"choices": [
-					{
-						"name": "1",
-						"value": 1
-					},
-					{
-						"name": "2",
-						"value": 2
-					},
-					{
-						"name": "3",
-						"value": 3
-					},
-					{
-						"name": "4",
-						"value": 4
-					},
-					{
-						"name": "5",
-						"value": 5
-					},
-					{
-						"name": "6",
-						"value": 6
-					},
-					{
-						"name": "7",
-						"value": 7
-					},
-					{
-						"name": "8",
-						"value": 8
-					},
-					{
-						"name": "9",
-						"value": 9
-					},
-					{
-						"name": "10",
-						"value": 10
-					}
-				],
-				"autocomplete": false,
-				"default": null
-			},
-			{
-				"name": "penalty",
-				"description": "A dice penalty to apply to the roll",
-				"type": 3,
-				"required": false,
-				"choices": [
-					{
-						"name": "Brujah Fury",
-						"value": "brujah"
-					},
-					{
-						"name": "Malkavian Terror",
-						"value": "malkavian"
-					}
-				],
-				"autocomplete": false,
-				"default": null
-			},
-			{
-				"name": "bonus",
-				"description": "A dice bonus to apply to the roll",
-				"type": 3,
-				"required": false,
-				"choices": [
-					{
-						"name": "Cold Dead Hunger",
-						"value": "cold_dead_hunger"
-					},
-					{
-						"name": "Gentle Mind",
-						"value": "gentle_mind"
-					},
-					{
-						"name": "Jewel in the Garden",
-						"value": "jewel_in_the_garden"
-					},
-					{
-						"name": "The Dream",
-						"value": "the_dream"
-					},
-					{
-						"name": "The Heart of Darkness",
-						"value": "the_heart_of_darkness"
-					},
-					{
-						"name": "1",
-						"value": "1"
-					},
-					{
-						"name": "2",
-						"value": "2"
-					},
-					{
-						"name": "3",
-						"value": "3"
-					},
-					{
-						"name": "4",
-						"value": "4"
-					},
-					{
-						"name": "5",
-						"value": "5"
-					},
-					{
-						"name": "6",
-						"value": "6"
-					},
-					{
-						"name": "7",
-						"value": "7"
-					}
-				],
-				"autocomplete": false,
-				"default": null
-			},
-			{
-				"name": "character",
-				"description": "The frenzying character",
-				"type": 3,
-				"required": false,
-				"choices": [],
-				"autocomplete": true,
-				"default": null
-			}
-		],
-		"nsfw": false,
-		"integration_types": [0],
-		"contexts": [0]
-	},
-	{
-		"name": "stain",
-		"description": "Apply or remove Stains from a character.",
-		"options": [
-			{
-				"name": "delta",
-				"description": "How many stains to add/subtract",
-				"type": 4,
-				"required": true,
-				"choices": [],
-				"autocomplete": false,
-				"min_value": -10,
-				"max_value": 10,
-				"default": null
-			},
-			{
-				"name": "character",
-				"description": "The character to stain",
-				"type": 3,
-				"required": false,
-				"choices": [],
-				"autocomplete": true,
-				"default": null
-			},
-			{
-				"name": "player",
-				"description": "The character's owner (Storyteller only)",
-				"type": 6,
-				"required": false,
-				"choices": [],
-				"autocomplete": false,
-				"default": null
-			}
-		],
-		"nsfw": false,
-		"integration_types": [0],
-		"contexts": [0]
-	},
-	{
 		"name": "character",
 		"description": "Character commands.",
 		"options": [
@@ -1050,9 +616,92 @@
 				"nsfw": false
 			}
 		],
-		"nsfw": false,
-		"integration_types": [0],
-		"contexts": [0]
+		"nsfw": false
+	},
+	{
+		"name": "disciplines",
+		"description": "Character Disciplines.",
+		"options": [
+			{
+				"name": "add",
+				"description": "Add Disciplines to a character. Can add multiple at a time.",
+				"options": [
+					{
+						"name": "disciplines",
+						"description": "The Disciplines to add. Ex: Potence=3; Auspex=2",
+						"type": 3,
+						"required": true,
+						"choices": [],
+						"autocomplete": false,
+						"default": null
+					},
+					{
+						"name": "character",
+						"description": "The character to modify",
+						"type": 3,
+						"required": false,
+						"choices": [],
+						"autocomplete": true,
+						"default": null
+					}
+				],
+				"type": 1,
+				"nsfw": false
+			},
+			{
+				"name": "remove",
+				"description": "Remove Disciplines from a character. Can remove multiple at a time.",
+				"options": [
+					{
+						"name": "disciplines",
+						"description": "The Disciplines to remove. Ex: Potence; Auspex",
+						"type": 3,
+						"required": true,
+						"choices": [],
+						"autocomplete": false,
+						"default": null
+					},
+					{
+						"name": "character",
+						"description": "The character to modify",
+						"type": 3,
+						"required": false,
+						"choices": [],
+						"autocomplete": true,
+						"default": null
+					}
+				],
+				"type": 1,
+				"nsfw": false
+			},
+			{
+				"name": "update",
+				"description": "Update one or more Disciplines. Disciplines must already exist (use /disciplines add).",
+				"options": [
+					{
+						"name": "disciplines",
+						"description": "The Disciplines to update. Ex: Potence=5",
+						"type": 3,
+						"required": true,
+						"choices": [],
+						"autocomplete": false,
+						"default": null
+					},
+					{
+						"name": "character",
+						"description": "The character to modify",
+						"type": 3,
+						"required": false,
+						"choices": [],
+						"autocomplete": true,
+						"default": null
+					}
+				],
+				"type": 1,
+				"nsfw": false
+			}
+		],
+		"nsfw": false
 	},
 	{
 		"name": "macro",
@@ -1064,7 +713,7 @@
 				"options": [
 					{
 						"name": "name",
-						"description": "The macro's name",
+						"description": "The macro's name: letters and underscores, up to 50 characters",
 						"type": 3,
 						"required": true,
 						"choices": [],
@@ -1073,7 +722,7 @@
 					},
 					{
 						"name": "pool",
-						"description": "The dice pool",
+						"description": "The dice pool, as in /roll. May be 0 if the macro makes Rouse checks",
 						"type": 3,
 						"required": true,
 						"choices": [],
@@ -1162,7 +811,7 @@
 					},
 					{
 						"name": "staining",
-						"description": "Whether the Rouse check can stain",
+						"description": "Whether the Rouse checks can give an Oblivion Stain",
 						"type": 3,
 						"required": false,
 						"choices": [
@@ -1198,7 +847,7 @@
 					},
 					{
 						"name": "comment",
-						"description": "A comment to display with the roll",
+						"description": "A comment to display with the roll, up to 300 characters",
 						"type": 3,
 						"required": false,
 						"choices": [],
@@ -1297,8 +946,593 @@
 				"nsfw": false
 			}
 		],
-		"nsfw": false,
-		"integration_types": [0],
-		"contexts": [0]
+		"nsfw": false
+	},
+	{
+		"name": "powers",
+		"description": "Character powers.",
+		"options": [
+			{
+				"name": "add",
+				"description": "Add powers to a character's Disciplines. Can add multiple at a time.",
+				"options": [
+					{
+						"name": "powers",
+						"description": "The powers to add. Ex: Auspex=Premonition, Heightened Senses",
+						"type": 3,
+						"required": true,
+						"choices": [],
+						"autocomplete": false,
+						"default": null
+					},
+					{
+						"name": "character",
+						"description": "The character to modify",
+						"type": 3,
+						"required": false,
+						"choices": [],
+						"autocomplete": true,
+						"default": null
+					}
+				],
+				"type": 1,
+				"nsfw": false
+			},
+			{
+				"name": "remove",
+				"description": "Remove powers from a character's Disciplines. Can remove multiple at a time.",
+				"options": [
+					{
+						"name": "powers",
+						"description": "The powers to remove. Ex: Auspex=Premonition",
+						"type": 3,
+						"required": true,
+						"choices": [],
+						"autocomplete": false,
+						"default": null
+					},
+					{
+						"name": "character",
+						"description": "The character to modify",
+						"type": 3,
+						"required": false,
+						"choices": [],
+						"autocomplete": true,
+						"default": null
+					}
+				],
+				"type": 1,
+				"nsfw": false
+			}
+		],
+		"nsfw": false
+	},
+	{
+		"name": "roll",
+		"description": "Roll the dice!",
+		"options": [
+			{
+				"name": "pool",
+				"description": "May be Attribute+Skill or a raw number. Can surge by adding '+ Surge'",
+				"type": 3,
+				"required": true,
+				"choices": [],
+				"autocomplete": false,
+				"default": null
+			},
+			{
+				"name": "hunger",
+				"description": "The character's Hunger level",
+				"type": 3,
+				"required": true,
+				"choices": [
+					{
+						"name": "Use Current (or 0 for Mortals)",
+						"value": "current_hunger"
+					},
+					{
+						"name": "0",
+						"value": "0"
+					},
+					{
+						"name": "1",
+						"value": "1"
+					},
+					{
+						"name": "2",
+						"value": "2"
+					},
+					{
+						"name": "3",
+						"value": "3"
+					},
+					{
+						"name": "4",
+						"value": "4"
+					},
+					{
+						"name": "5",
+						"value": "5"
+					}
+				],
+				"autocomplete": false,
+				"default": null
+			},
+			{
+				"name": "difficulty",
+				"description": "The target number of successes required",
+				"type": 4,
+				"required": true,
+				"choices": [
+					{
+						"name": "0",
+						"value": 0
+					},
+					{
+						"name": "1",
+						"value": 1
+					},
+					{
+						"name": "2",
+						"value": 2
+					},
+					{
+						"name": "3",
+						"value": 3
+					},
+					{
+						"name": "4",
+						"value": 4
+					},
+					{
+						"name": "5",
+						"value": 5
+					},
+					{
+						"name": "6",
+						"value": 6
+					},
+					{
+						"name": "7",
+						"value": 7
+					},
+					{
+						"name": "8",
+						"value": 8
+					},
+					{
+						"name": "9",
+						"value": 9
+					},
+					{
+						"name": "10",
+						"value": 10
+					}
+				],
+				"autocomplete": false,
+				"default": null
+			},
+			{
+				"name": "comment",
+				"description": "A comment to display with the roll",
+				"type": 3,
+				"required": false,
+				"choices": [],
+				"autocomplete": false,
+				"default": null
+			},
+			{
+				"name": "character",
+				"description": "The character to use",
+				"type": 3,
+				"required": false,
+				"choices": [],
+				"autocomplete": true,
+				"default": null
+			},
+			{
+				"name": "player",
+				"description": "The character's owner (Storyteller only)",
+				"type": 6,
+				"required": false,
+				"choices": [],
+				"autocomplete": false,
+				"default": null
+			},
+			{
+				"name": "impairment_category",
+				"description": "Change the roll's Impairment category, or ignore Impairment",
+				"type": 3,
+				"required": false,
+				"choices": [
+					{
+						"name": "Ignore",
+						"value": "ignore"
+					},
+					{
+						"name": "Physical",
+						"value": "physical"
+					},
+					{
+						"name": "Mental/Social",
+						"value": "mental"
+					}
+				],
+				"autocomplete": false,
+				"default": null
+			},
+			{
+				"name": "dice",
+				"description": "Show or hide the dice from others",
+				"type": 3,
+				"required": false,
+				"choices": [
+					{
+						"name": "Show",
+						"value": "show"
+					},
+					{
+						"name": "Hide",
+						"value": "hide"
+					}
+				],
+				"autocomplete": false,
+				"default": "show"
+			}
+		],
+		"nsfw": false
+	},
+	{
+		"name": "specialties",
+		"description": "Character specialties.",
+		"options": [
+			{
+				"name": "add",
+				"description": "Add specialties to a character. Can add multiple at a time.",
+				"options": [
+					{
+						"name": "specialties",
+						"description": "The specialties to add. Ex: Performance=Piano, Singing; Brawl=Kindred",
+						"type": 3,
+						"required": true,
+						"choices": [],
+						"autocomplete": false,
+						"default": null
+					},
+					{
+						"name": "character",
+						"description": "The character to modify",
+						"type": 3,
+						"required": false,
+						"choices": [],
+						"autocomplete": true,
+						"default": null
+					}
+				],
+				"type": 1,
+				"nsfw": false
+			},
+			{
+				"name": "remove",
+				"description": "Remove specialties from a character. Can remove multiple at a time.",
+				"options": [
+					{
+						"name": "specialties",
+						"description": "The specialties to remove. Ex: Brawl=Kindred, Kine; Performance=Piano",
+						"type": 3,
+						"required": true,
+						"choices": [],
+						"autocomplete": false,
+						"default": null
+					},
+					{
+						"name": "character",
+						"description": "The character to modify",
+						"type": 3,
+						"required": false,
+						"choices": [],
+						"autocomplete": true,
+						"default": null
+					}
+				],
+				"type": 1,
+				"nsfw": false
+			}
+		],
+		"nsfw": false
+	},
+	{
+		"name": "traits",
+		"description": "Character Traits commands.",
+		"options": [
+			{
+				"name": "add",
+				"description": "Add one or more Traits to a character. To update, use /traits update.",
+				"options": [
+					{
+						"name": "traits",
+						"description": "The traits to add. Ex: Oblivion=4; Blood Sorcery=2",
+						"type": 3,
+						"required": true,
+						"choices": [],
+						"autocomplete": false,
+						"default": null
+					},
+					{
+						"name": "character",
+						"description": "The character to modify",
+						"type": 3,
+						"required": false,
+						"choices": [],
+						"autocomplete": true,
+						"default": null
+					}
+				],
+				"type": 1,
+				"nsfw": false
+			},
+			{
+				"name": "list",
+				"description": "Display a character's Traits.",
+				"options": [
+					{
+						"name": "character",
+						"description": "The character to display",
+						"type": 3,
+						"required": false,
+						"choices": [],
+						"autocomplete": true,
+						"default": null
+					},
+					{
+						"name": "player",
+						"description": "The character's owner (Storyteller only)",
+						"type": 6,
+						"required": false,
+						"choices": [],
+						"autocomplete": false,
+						"default": null
+					}
+				],
+				"type": 1,
+				"nsfw": false
+			},
+			{
+				"name": "update",
+				"description": "Update one or more Traits. Traits must already exist (use /traits add).",
+				"options": [
+					{
+						"name": "traits",
+						"description": "The traits to update. Ex: Oblivion=4; Blood Sorcery=2",
+						"type": 3,
+						"required": true,
+						"choices": [],
+						"autocomplete": false,
+						"default": null
+					},
+					{
+						"name": "character",
+						"description": "The character to modify",
+						"type": 3,
+						"required": false,
+						"choices": [],
+						"autocomplete": true,
+						"default": null
+					}
+				],
+				"type": 1,
+				"nsfw": false
+			},
+			{
+				"name": "rename",
+				"description": "Rename a Trait, keeping its rating and specialties.",
+				"options": [
+					{
+						"name": "trait",
+						"description": "The trait to rename.",
+						"type": 3,
+						"required": true,
+						"choices": [],
+						"autocomplete": false,
+						"default": null
+					},
+					{
+						"name": "new_name",
+						"description": "The trait's new name.",
+						"type": 3,
+						"required": true,
+						"choices": [],
+						"autocomplete": false,
+						"default": null
+					},
+					{
+						"name": "character",
+						"description": "The character to modify",
+						"type": 3,
+						"required": false,
+						"choices": [],
+						"autocomplete": true,
+						"default": null
+					}
+				],
+				"type": 1,
+				"nsfw": false
+			},
+			{
+				"name": "delete",
+				"description": "Remove Traits from a character.",
+				"options": [
+					{
+						"name": "traits",
+						"description": "The traits to delete. Ex: Oblivion; Blood Sorcery",
+						"type": 3,
+						"required": true,
+						"choices": [],
+						"autocomplete": false,
+						"default": null
+					},
+					{
+						"name": "character",
+						"description": "The character to modify",
+						"type": 3,
+						"required": false,
+						"choices": [],
+						"autocomplete": true,
+						"default": null
+					}
+				],
+				"type": 1,
+				"nsfw": false
+			}
+		],
+		"nsfw": false
+	},
+	{
+		"name": "vm",
+		"description": "Roll a macro. You may modify the pool, Hunger, and Difficulty on the fly.",
+		"options": [
+			{
+				"name": "syntax",
+				"description": "The macro to roll, plus Hunger and Difficulty",
+				"type": 3,
+				"required": true,
+				"choices": [],
+				"autocomplete": false,
+				"default": null
+			},
+			{
+				"name": "character",
+				"description": "The character to use",
+				"type": 3,
+				"required": false,
+				"choices": [],
+				"autocomplete": true,
+				"default": null
+			},
+			{
+				"name": "impairment_category",
+				"description": "Change the roll's Impairment category, or ignore Impairment",
+				"type": 3,
+				"required": false,
+				"choices": [
+					{
+						"name": "Ignore",
+						"value": "ignore"
+					},
+					{
+						"name": "Physical",
+						"value": "physical"
+					},
+					{
+						"name": "Mental/Social",
+						"value": "mental"
+					}
+				],
+				"autocomplete": false,
+				"default": null
+			},
+			{
+				"name": "dice",
+				"description": "Show or hide the dice from others",
+				"type": 3,
+				"required": false,
+				"choices": [
+					{
+						"name": "Show",
+						"value": "show"
+					},
+					{
+						"name": "Hide",
+						"value": "hide"
+					}
+				],
+				"autocomplete": false,
+				"default": "show"
+			}
+		],
+		"nsfw": false
+	},
+	{
+		"name": "vr",
+		"description": "Roll the dice using Thirst syntax. Syntax: POOL HUNGER DIFFICULTY.",
+		"options": [
+			{
+				"name": "syntax",
+				"description": "The roll syntax: POOL HUNGER DIFFICULTY",
+				"type": 3,
+				"required": true,
+				"choices": [],
+				"autocomplete": false,
+				"default": null
+			},
+			{
+				"name": "comment",
+				"description": "A description of the roll",
+				"type": 3,
+				"required": false,
+				"choices": [],
+				"autocomplete": false,
+				"default": null
+			},
+			{
+				"name": "character",
+				"description": "The character to use",
+				"type": 3,
+				"required": false,
+				"choices": [],
+				"autocomplete": true,
+				"default": null
+			},
+			{
+				"name": "player",
+				"description": "The character's owner (Storyteller only)",
+				"type": 6,
+				"required": false,
+				"choices": [],
+				"autocomplete": false,
+				"default": null
+			},
+			{
+				"name": "impairment_category",
+				"description": "Change the roll's Impairment category, or ignore Impairment",
+				"type": 3,
+				"required": false,
+				"choices": [
+					{
+						"name": "Ignore",
+						"value": "ignore"
+					},
+					{
+						"name": "Physical",
+						"value": "physical"
+					},
+					{
+						"name": "Mental/Social",
+						"value": "mental"
+					}
+				],
+				"autocomplete": false,
+				"default": null
+			},
+			{
+				"name": "dice",
+				"description": "Show or hide the dice from others",
+				"type": 3,
+				"required": false,
+				"choices": [
+					{
+						"name": "Show",
+						"value": "show"
+					},
+					{
+						"name": "Hide",
+						"value": "hide"
+					}
+				],
+				"autocomplete": false,
+				"default": "show"
+			}
+		],
+		"nsfw": false
 	}
 ]

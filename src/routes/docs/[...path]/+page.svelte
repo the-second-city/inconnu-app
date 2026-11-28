@@ -10,6 +10,7 @@
 	import DocsNav from '$lib/components/docs/DocsNav.svelte';
 	import CommandCard from '$lib/components/docs/CommandCard.svelte';
 	import type { RunnableCommand } from '$lib/docs/commands';
+	import { copyExamples } from '$lib/docs/examples';
 
 	let { data }: { data: PageData } = $props();
 
@@ -64,11 +65,15 @@
 				<DocsNav nav={data.nav} current={data.page.path} storageKey="docs-nav-contents" />
 			</div>
 		</details>
-		<!-- Safe: rendered from the bot's docs and sanitized by DOMPurify on the server -->
-		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 		<!-- Keyed, so a new page's cards hydrate in a new article, after its HTML is in -->
 		{#key data.page.html}
-			<article class="docs prose max-w-none" {@attach commandCards(data.page.commands)}>
+			<article
+				class="docs prose max-w-none"
+				{@attach commandCards(data.page.commands)}
+				{@attach copyExamples}
+			>
+				<!-- Safe: rendered from the bot's docs and sanitized by DOMPurify on the server -->
+				<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 				{@html data.page.html}
 			</article>
 		{/key}

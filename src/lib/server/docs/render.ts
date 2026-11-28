@@ -6,6 +6,7 @@ import { render } from 'svelte/server';
 import { DOCS_CARD_CLASSES } from '$lib/constants/docsStyles';
 import CommandCard from '$lib/components/docs/CommandCard.svelte';
 import type { RunnableCommand } from '$lib/docs/commands';
+import { exampleHtml, parseExample, type CommandExample } from '$lib/docs/examples';
 import type { DocsPage } from '$lib/types';
 
 /** What a page needs to know about the pages it links to. */
@@ -53,6 +54,9 @@ const escapeAttr = (value: string): string =>
 /** A command card's placeholder, which the card fills once the page is sanitized. */
 const COMMAND_PLACEHOLDER = /<div data-command="([^"]*)" data-anchor="([^"]*)"><\/div>/g;
 
+/** An example's placeholder, by its index in the page's examples. */
+const EXAMPLE_PLACEHOLDER = /<div data-example="(\d+)"><\/div>/g;
+
 /** The commands a rendered page's cards show, by name, which the page hydrates them with. */
 export const pageCommands = (
 	html: string,
@@ -73,6 +77,8 @@ export const pageCommands = (
  * GitHub-style anchors, which the bot's help links point to. A `command` code block naming a
  * command that runs (`/character display`) is that command's card, rendered here and hydrated by
  * the page. Its name is an h2, with the anchor a `## /character display` heading would have.
+ * An `example` code block holding a command as typed (`/roll pool:wits+awareness`) is drawn as
+ * Discord fills it in; one that doesn't read as one of the commands stays code.
  */
 export const renderPage = (
 	page: DocsPage,
@@ -80,6 +86,7 @@ export const renderPage = (
 	commands: Map<string, RunnableCommand> = new Map()
 ): string => {
 	const slugger = new GithubSlugger();
+	const examples: CommandExample[] = [];
 
 	/** The docs page a relative link points to, if any. */
 	const linkedPage = (href: string): { page: LinkedPage; anchor?: string } | null => {
@@ -112,6 +119,14 @@ export const renderPage = (
 				return `<h${depth} id="${id}">${this.parser.parseInline(tokens)}</h${depth}>\n`;
 			},
 			code({ text, lang }) {
+				if (lang?.trim() === 'example') {
+					const example = parseExample(text, commands);
+					if (!example) {
+						return false;
+					}
+					examples.push(example);
+					return `<div data-example="${examples.length - 1}"></div>\n`;
+				}
 				const name = text.trim().replace(/^\//, '').replace(/\s+/g, ' ');
 				if (lang?.trim() !== 'command' || !commands.has(name)) {
 					return false;
@@ -180,17 +195,16 @@ export const renderPage = (
 	const html = (marked.parse(page.markdown, { async: false }) as string)
 		.replaceAll('<table>', '<div class="docs-table"><table>')
 		.replaceAll('</table>', '</table></div>');
-	// The cards go in after sanitizing, which would strip the comments Svelte hydrates by.
-	// They're the app's own markup, with the bot's text escaped
-	return DOMPurify.sanitize(html, { ADD_ATTR: ['target'] }).replace(
-		COMMAND_PLACEHOLDER,
-		(placeholder, name: string, anchor: string) => {
+	// The cards and examples go in after sanitizing, which would strip the comments Svelte
+	// hydrates by. They're the app's own markup, with the bot's text escaped
+	return DOMPurify.sanitize(html, { ADD_ATTR: ['target'] })
+		.replace(EXAMPLE_PLACEHOLDER, (_, index: string) => exampleHtml(examples[Number(index)]))
+		.replace(COMMAND_PLACEHOLDER, (placeholder, name: string, anchor: string) => {
 			const command = commands.get(name);
 			if (!command) {
 				return placeholder;
 			}
 			const { body } = render(CommandCard, { props: { command, anchor } });
 			return `<div data-command="${escapeAttr(name)}" data-anchor="${anchor}">${body}</div>`;
-		}
-	);
+		});
 };
