@@ -11,11 +11,13 @@
 
 	interface CommandCardProps {
 		command: RunnableCommand;
-		// The id of the page heading the card stands for: its name becomes an h2 with it, so
-		// links to the heading and the page's outline still find it
+		// The card's id in the page: its name becomes a heading with it, so links and the
+		// page's outline find it
 		anchor?: string;
+		// That heading's level, one below the section it's in
+		level?: number;
 	}
-	let { command, anchor }: CommandCardProps = $props();
+	let { command, anchor, level = 2 }: CommandCardProps = $props();
 
 	const required = $derived(command.options.filter((o) => o.required));
 	const optional = $derived(command.options.filter((o) => !o.required));
@@ -97,7 +99,7 @@
 
 <div class="command-card not-prose">
 	<div class="command-head">
-		<svelte:element this={anchor ? 'h2' : 'span'} id={anchor} class="command-name"
+		<svelte:element this={anchor ? `h${level}` : 'span'} id={anchor} class="command-name"
 			><span class="slash">/</span><span class="word">{command.name}</span></svelte:element
 		>
 		<span class="command-description">{command.description}</span>

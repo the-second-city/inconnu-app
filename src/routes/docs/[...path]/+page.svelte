@@ -28,8 +28,11 @@
 			const cards = [...article.querySelectorAll<HTMLElement>('[data-command]')].flatMap(
 				(target) => {
 					const command = commands[target.dataset.command ?? ''];
-					const anchor = target.dataset.anchor;
-					return command ? [hydrate(CommandCard, { target, props: { command, anchor } })] : [];
+					const { anchor } = target.dataset;
+					const level = Number(target.dataset.level);
+					return command
+						? [hydrate(CommandCard, { target, props: { command, anchor, level } })]
+						: [];
 				}
 			);
 			return () => cards.forEach((card) => unmount(card));

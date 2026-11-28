@@ -52,7 +52,8 @@ const escapeAttr = (value: string): string =>
 	value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 /** A command card's placeholder, which the card fills once the page is sanitized. */
-const COMMAND_PLACEHOLDER = /<div data-command="([^"]*)" data-anchor="([^"]*)"><\/div>/g;
+const COMMAND_PLACEHOLDER =
+	/<div data-command="([^"]*)" data-anchor="([^"]*)" data-level="(\d)"><\/div>/g;
 
 /** An example's placeholder, by its index in the page's examples. */
 const EXAMPLE_PLACEHOLDER = /<div data-example="(\d+)"><\/div>/g;
@@ -76,7 +77,8 @@ export const pageCommands = (
  * pages become /docs routes, and assets load through /docs/assets. Headings get
  * GitHub-style anchors, which the bot's help links point to. A `command` code block naming a
  * command that runs (`/character display`) is that command's card, rendered here and hydrated by
- * the page. Its name is an h2, with the anchor a `## /character display` heading would have.
+ * the page. Its name is a heading one level below the section it's in (cards in one section are
+ * siblings), with the anchor a `/character display` heading would have.
  * An `example` code block holding a command as typed (`/roll pool:wits+awareness`) is drawn as
  * Discord fills it in; one that doesn't read as one of the commands stays code.
  */
@@ -86,6 +88,8 @@ export const renderPage = (
 	commands: Map<string, RunnableCommand> = new Map()
 ): string => {
 	const slugger = new GithubSlugger();
+	// The level of the last heading, which a command card goes one below
+	let sectionDepth = 1;
 	const examples: CommandExample[] = [];
 
 	/** The docs page a relative link points to, if any. */
@@ -116,6 +120,7 @@ export const renderPage = (
 		renderer: {
 			heading({ tokens, depth }) {
 				const id = slugger.slug(plainText(tokens));
+				sectionDepth = depth;
 				return `<h${depth} id="${id}">${this.parser.parseInline(tokens)}</h${depth}>\n`;
 			},
 			code({ text, lang }) {
@@ -133,7 +138,8 @@ export const renderPage = (
 				}
 				// Slugged as its heading would be, so later anchors count it
 				const id = slugger.slug(`/${name}`);
-				return `<div data-command="${escapeAttr(name)}" data-anchor="${id}"></div>\n`;
+				const level = Math.min(sectionDepth + 1, 6);
+				return `<div data-command="${escapeAttr(name)}" data-anchor="${id}" data-level="${level}"></div>\n`;
 			},
 			link({ href, title, tokens }) {
 				const resolved = resolveHref(href);
@@ -199,12 +205,13 @@ export const renderPage = (
 	// hydrates by. They're the app's own markup, with the bot's text escaped
 	return DOMPurify.sanitize(html, { ADD_ATTR: ['target'] })
 		.replace(EXAMPLE_PLACEHOLDER, (_, index: string) => exampleHtml(examples[Number(index)]))
-		.replace(COMMAND_PLACEHOLDER, (placeholder, name: string, anchor: string) => {
+		.replace(COMMAND_PLACEHOLDER, (placeholder, name: string, anchor: string, level: string) => {
 			const command = commands.get(name);
 			if (!command) {
 				return placeholder;
 			}
-			const { body } = render(CommandCard, { props: { command, anchor } });
-			return `<div data-command="${escapeAttr(name)}" data-anchor="${anchor}">${body}</div>`;
+			const props = { command, anchor, level: Number(level) };
+			const { body } = render(CommandCard, { props });
+			return `<div data-command="${escapeAttr(name)}" data-anchor="${anchor}" data-level="${level}">${body}</div>`;
 		});
 };

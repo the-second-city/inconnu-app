@@ -184,7 +184,9 @@ const block = (name: string): string => '```command\n' + name + '\n```';
 
 test('a command block is the command card, rendered in place to hydrate', () => {
 	const html = renderWithCommands(`${block('/character display')}\n\nShows a character.`);
-	expect(html).toMatch(/^<div data-command="character display" data-anchor="character-display">/);
+	expect(html).toMatch(
+		/^<div data-command="character display" data-anchor="character-display" data-level="2">/
+	);
 	expect(html).toContain("Display a character's trackers.");
 	// The bot's text is escaped, though the card goes in after sanitizing
 	expect(html).toContain('&lt;Storyteller only>');
@@ -192,10 +194,28 @@ test('a command block is the command card, rendered in place to hydrate', () => 
 	expect(html).toContain('<!--[-->');
 });
 
-test("the card's name is an h2 with the anchor its heading would have", () => {
-	const html = renderWithCommands(`## Intro\n\n${block('/character display')}`);
+test("the card's name is a heading with the anchor its heading would have", () => {
+	const html = renderWithCommands(`# Intro\n\n${block('/character display')}`);
 	expect(html).toMatch(/<h2 id="character-display" class="command-name[^"]*">/);
 	expect(html).not.toContain('<pre>');
+});
+
+test.each([
+	['before any section', '', 2],
+	['in an h1', '# Characters\n\n', 2],
+	['in an h2', '## Basics\n\n', 3],
+	['in an h3, after an h2', '## Basics\n\n### More\n\n', 4],
+	['in an h6', '###### Deep\n\n', 6]
+])('a card %s is a heading one level below it', (_, before, level) => {
+	const html = renderWithCommands(`${before}${block('/character display')}`);
+	expect(html).toMatch(new RegExp(`<h${level} id="character-display" class="command-name`));
+});
+
+test('cards in one section are siblings', () => {
+	const html = renderWithCommands(
+		`## Basics\n\n${block('/character display')}\n\n${block('/character display')}`
+	);
+	expect(html.match(/<h3 id="character-display(-1)?" class="command-name/g)).toHaveLength(2);
 });
 
 test('a command block may leave out the slash', () => {
