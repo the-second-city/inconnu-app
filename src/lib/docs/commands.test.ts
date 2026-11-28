@@ -101,3 +101,16 @@ test.each([
 ])('takes shows the default of %s', (_, given, shown) => {
 	expect(takes(given).default).toBe(shown);
 });
+
+test("takes marks a default choice whose value's type differs", () => {
+	const choices = [
+		{ name: 'One', value: 1 },
+		{ name: 'Two', value: '2' }
+	];
+	expect(takes(option({ choices, default: '1' })).chips.map((c) => c.default)).toEqual([
+		true,
+		false
+	]);
+	expect(takes(option({ choices, default: 2 })).chips.map((c) => c.default)).toEqual([false, true]);
+	expect(takes(option({ choices: numbers(0, 5), default: '3' })).default).toBe('3');
+});

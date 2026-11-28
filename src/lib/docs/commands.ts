@@ -109,7 +109,9 @@ export const takes = (option: CommandOption): Takes => {
 	const { type, choices, default: fallback } = option;
 
 	if (choices.length) {
-		const chosen = choices.find((c) => c.value === fallback);
+		// By text, in case the default comes as '1' for a choice of 1, or the other way round
+		const chosen =
+			fallback === null ? undefined : choices.find((c) => String(c.value) === String(fallback));
 		const runs = group(choices);
 		// Nothing but one run of numbers: a number, not a list of them
 		if (runs.length === 1 && runs[0].length > 1) {
