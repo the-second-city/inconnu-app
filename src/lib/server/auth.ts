@@ -1,15 +1,60 @@
 import { getRequestEvent } from '$app/server';
 import { env } from '$env/dynamic/private';
-import { betterAuth } from 'better-auth';
+import { betterAuth, type BetterAuthPlugin, type Session, type User } from 'better-auth';
+import { createAuthMiddleware } from 'better-auth/api';
+import { setSessionCookie } from 'better-auth/cookies';
 import { sveltekitCookies } from 'better-auth/svelte-kit';
 
 /** Where Better Auth's routes live. Auth.js's path, so Discord's redirect URI
  * (`/auth/callback/discord`) still matches. The client uses it too (`$lib/authClient`). */
 export const AUTH_BASE_PATH = '/auth';
 
+const DAY = 24 * 60 * 60; // Seconds
+
+/** How long a session lasts without a visit (Auth.js's default, which the app had). */
+export const SESSION_EXPIRES_IN = 30 * DAY;
+
+/** How often a visit pushes the session's expiry back, at most. */
+export const SESSION_UPDATE_AGE = DAY;
+
+/**
+ * Keeps a session going while it's used: once a day at most, reading it moves its expiry to
+ * `expiresIn` from now. Better Auth doesn't, without a database: its stateless refresh re-signs
+ * the cookie but keeps the expiry set at sign-in, so the session would end then, used or not.
+ * Before `sveltekitCookies`, which passes the new cookies to the browser.
+ */
+const slidingSession = (): BetterAuthPlugin => ({
+	id: 'sliding-session',
+	hooks: {
+		after: [
+			{
+				matcher: (ctx) => ctx.path === '/get-session',
+				handler: createAuthMiddleware(async (ctx) => {
+					const found = ctx.context.returned as { session?: Session; user?: User } | null;
+					if (!found?.session || !found.user) return;
+
+					const { expiresIn, updateAge } = ctx.context.sessionConfig;
+					const now = Date.now();
+					const remaining = new Date(found.session.expiresAt).getTime() - now;
+					if (remaining > (expiresIn - updateAge) * 1000) return;
+
+					await setSessionCookie(ctx, {
+						session: {
+							...found.session,
+							expiresAt: new Date(now + expiresIn * 1000),
+							updatedAt: new Date(now)
+						},
+						user: found.user
+					});
+				})
+			}
+		]
+	}
+});
+
 /**
  * Better Auth, stateless: there's no database, so the session lives in an encrypted cookie
- * that refreshes itself while in use (7 days without a visit signs out). Better Auth keeps users
+ * that lasts while in use (`slidingSession`; 30 days without a visit signs out). Better Auth keeps users
  * in memory during sign-in, and nothing reads them afterward.
  *
  * Its user ID is its own, so the Discord ID rides along as `discordId`, mapped from the profile.
@@ -19,6 +64,7 @@ export const AUTH_BASE_PATH = '/auth';
 export const auth = betterAuth({
 	basePath: AUTH_BASE_PATH,
 	secret: env.BETTER_AUTH_SECRET || env.AUTH_SECRET,
+	session: { expiresIn: SESSION_EXPIRES_IN, updateAge: SESSION_UPDATE_AGE },
 	baseURL: env.BETTER_AUTH_URL || undefined,
 	socialProviders: {
 		discord: {
@@ -51,8 +97,9 @@ export const auth = betterAuth({
 	// The default, set so tests check it too: Better Auth skips the origin and callback URL
 	// checks when it sees a test runner
 	advanced: { disableOriginCheck: false },
-	// Last, so cookies set by auth.api calls (the session's refresh) reach the browser
-	plugins: [sveltekitCookies(getRequestEvent)]
+	// `sveltekitCookies` last, so cookies set by auth.api calls (the session's refresh) reach the
+	// browser
+	plugins: [slidingSession(), sveltekitCookies(getRequestEvent)]
 });
 
 /** The signed-in viewer, as the app reads it (`locals.auth()`, `page.data.session`). */

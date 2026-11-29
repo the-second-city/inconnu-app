@@ -1,4 +1,4 @@
-import { expect, test, vi } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 
 vi.mock('$app/server', () => ({ getRequestEvent: () => undefined }));
 vi.mock('$env/dynamic/private', () => ({
@@ -11,6 +11,72 @@ vi.mock('$env/dynamic/private', () => ({
 }));
 
 const { auth, toAppSession } = await import('./auth');
+
+afterEach(() => {
+	vi.useRealTimers();
+	vi.unstubAllGlobals();
+});
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** A browser's cookies: what it has, and what a response's `Set-Cookie` headers change. */
+class CookieJar {
+	private cookies = new Map<string, string>();
+
+	/** Applies a response's cookies (an empty value or `Max-Age=0` removes one). */
+	take(response: Response): void {
+		for (const cookie of response.headers.getSetCookie()) {
+			const [pair, ...attributes] = cookie.split(';');
+			const [name, ...value] = pair.split('=');
+			const removed = attributes.some((a) => a.trim().toLowerCase() === 'max-age=0');
+			if (removed || value.join('=') === '') this.cookies.delete(name.trim());
+			else this.cookies.set(name.trim(), value.join('='));
+		}
+	}
+
+	/** The `Cookie` header to send. */
+	get header(): string {
+		return [...this.cookies].map(([name, value]) => `${name}=${value}`).join('; ');
+	}
+}
+
+/** Signs in through Discord (stubbed) as Discord user 222, returning the browser's cookies. */
+const signIn = async (): Promise<CookieJar> => {
+	vi.stubGlobal(
+		'fetch',
+		vi.fn(async (input: RequestInfo | URL) => {
+			const url = String(input instanceof Request ? input.url : input);
+			const body = url.includes('/oauth2/token')
+				? { access_token: 'token', token_type: 'Bearer', expires_in: 604800 }
+				: { id: '222', username: 'nadia', global_name: 'Nadia', avatar: null, discriminator: '0' };
+			return Response.json(body);
+		})
+	);
+	const jar = new CookieJar();
+	const start = await auth.handler(
+		post('/sign-in/social', { provider: 'discord', callbackURL: '/characters' })
+	);
+	jar.take(start);
+	const state = new URL((await start.json()).url).searchParams.get('state');
+
+	const callback = await auth.handler(
+		new Request(`http://localhost:5173/auth/callback/discord?code=abc&state=${state}`, {
+			headers: { Cookie: jar.header }
+		})
+	);
+	expect(callback.headers.get('Location')).toBe('/characters');
+	jar.take(callback);
+	return jar;
+};
+
+/** Visits the site with the browser's cookies, keeping what it sets; the session, or null. */
+const visit = async (jar: CookieJar) => {
+	const response = await auth.handler(
+		new Request('http://localhost:5173/auth/get-session', { headers: { Cookie: jar.header } })
+	);
+	jar.take(response);
+	return toAppSession(await response.json());
+};
 
 /** A POST to one of Better Auth's endpoints, as the browser would send it. */
 const post = (path: string, body: object): Request =>
@@ -101,4 +167,36 @@ test('cancelling at Discord goes back to the sign-in page, still returning where
 	expect(callback.headers.get('Location')).toBe(
 		'/signin?callbackUrl=%2Fcharacters&error=access_denied'
 	);
+});
+
+test('signing in through Discord gives a session for the Discord user', async () => {
+	const jar = await signIn();
+
+	expect(await visit(jar)).toEqual({
+		user: { id: '222', name: 'Nadia', image: 'https://cdn.discordapp.com/embed/avatars/0.png' }
+	});
+});
+
+test('a session lasts while used, past 30 days from signing in', async () => {
+	vi.useFakeTimers({ toFake: ['Date'] });
+	vi.setSystemTime(new Date('2026-01-01T00:00:00Z'));
+	const jar = await signIn();
+
+	// A visit every few days, for twice the session's length
+	for (let day = 5; day <= 60; day += 5) {
+		vi.setSystemTime(new Date('2026-01-01T00:00:00Z').getTime() + day * DAY_MS);
+		expect(await visit(jar), `day ${day}`).not.toBeNull();
+	}
+});
+
+test('a session ends after 30 days without a visit', async () => {
+	vi.useFakeTimers({ toFake: ['Date'] });
+	vi.setSystemTime(new Date('2026-01-01T00:00:00Z'));
+	const jar = await signIn();
+
+	vi.setSystemTime(new Date('2026-01-01T00:00:00Z').getTime() + 29 * DAY_MS);
+	expect(await visit(jar)).not.toBeNull();
+
+	vi.setSystemTime(new Date('2026-01-01T00:00:00Z').getTime() + 60 * DAY_MS);
+	expect(await visit(jar)).toBeNull();
 });
