@@ -2,7 +2,8 @@
 	import { page } from '$app/state';
 	import Avatar from '$lib/components/ui/Avatar.svelte';
 	import Popover from '$lib/components/ui/Popover.svelte';
-	import { LogIn, LogOut } from '@lucide/svelte';
+	import { LogOut } from '@lucide/svelte';
+	import DiscordIcon from '$lib/components/layout/DiscordIcon.svelte';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { authClient, signInWithDiscord } from '$lib/authClient';
@@ -64,10 +65,10 @@
 	</Popover>
 {:else}
 	<button
-		class="btn preset-filled-secondary-500 hover:brightness-125"
+		class="btn bg-discord text-white hover:brightness-125"
 		onclick={() => signInWithDiscord(returnTo)}
 	>
-		<LogIn size={18} />
+		<DiscordIcon size={24} />
 		Sign in to Discord
 	</button>
 {/if}

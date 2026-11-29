@@ -6,6 +6,7 @@
 
 	import { BookOpenText, ChevronDown, Orbit, Users } from '@lucide/svelte';
 	import GithubIcon from '$lib/components/layout/GithubIcon.svelte';
+	import DiscordIcon from '$lib/components/layout/DiscordIcon.svelte';
 	import Popover from '$lib/components/ui/Popover.svelte';
 
 	import DiscordButton from '$lib/components/layout/DiscordButton.svelte';
@@ -62,7 +63,7 @@
 		color="preset-outlined-secondary-500"
 		full={true}
 	>
-		The Second City <img src="/images/logos/discord-logo.svg" class="size-6" alt="Discord logo" />
+		The Second City <DiscordIcon size={24} class="text-white" />
 	</NavButton>
 {/snippet}
 

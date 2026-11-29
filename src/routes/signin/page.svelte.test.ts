@@ -19,7 +19,7 @@ test('signs in, returning to the page that asked', async () => {
 	navigate('/signin?callbackUrl=%2Fcharacters');
 	render(Page);
 
-	await user.click(screen.getByRole('button', { name: 'You Must Sign In' }));
+	await user.click(screen.getByRole('button', { name: 'Sign in with Discord' }));
 
 	expect(signInWithDiscord).toHaveBeenCalledWith('/characters');
 });
@@ -29,18 +29,30 @@ test('returns home without a page to return to', async () => {
 	navigate('/signin');
 	render(Page);
 
-	await user.click(screen.getByRole('button', { name: 'You Must Sign In' }));
+	await user.click(screen.getByRole('button', { name: 'Sign in with Discord' }));
 
 	expect(signInWithDiscord).toHaveBeenCalledWith('/');
 	expect(screen.queryByRole('alert')).not.toBeInTheDocument();
 });
 
 test.each([
-	['access_denied', 'You cancelled signing in.'],
-	['state_mismatch', 'Signing in didn’t finish. Try again.']
+	['access_denied', 'Cold feet? The door’s still open.'],
+	['state_mismatch', 'Something interrupted the ritual. Try again.']
 ])('says why a sign-in came back unfinished (%s)', (error, message) => {
 	navigate(`/signin?callbackUrl=%2Fcharacters&error=${error}`);
 	render(Page);
 
 	expect(screen.getByRole('alert')).toHaveTextContent(message);
+});
+
+test.each([
+	['%2Fcharacters', 'Your characters are behind this door.'],
+	['%2Fcharacters%2Fguild%2F1234', 'This chronicle’s records are for its members.'],
+	['%2Fdocs', 'Elysium has a guest list.']
+])('says why to sign in, from where it was headed (%s)', (callbackUrl, reason) => {
+	navigate(`/signin?callbackUrl=${callbackUrl}`);
+	render(Page);
+
+	expect(screen.getByRole('heading', { name: 'Who do you think you are?' })).toBeInTheDocument();
+	expect(screen.getByText(reason)).toBeInTheDocument();
 });
