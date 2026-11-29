@@ -9,6 +9,11 @@
 
 @source '../node_modules/@skeletonlabs/skeleton-svelte/dist';
 
+@theme {
+	/* Discord's blurple, for its buttons (`bg-discord`) */
+	--color-discord: #5865f2;
+}
+
 [data-theme='crimson'] {
 	--font-body: 'EB Garamond', ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
 	/* Roman inscriptional capitals, for the sheet's section titles */

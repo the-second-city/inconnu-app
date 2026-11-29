@@ -177,7 +177,7 @@ test.each([
 ])('the tracker actions are offered on %s, and mending too: %s', async (_, ownerId, mending) => {
 	const user = userEvent.setup();
 	const props = pageProps(ownedBy(ownerId));
-	props.data.session = { user: { id: '222' }, expires: '' } as typeof props.data.session;
+	props.data.session = { user: { id: '222', name: 'Nadia' } };
 	render(Page, props);
 
 	// Anyone with full access may deal damage; only the owner (or a Storyteller for an SPC) heals

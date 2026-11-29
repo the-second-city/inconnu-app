@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/svelte';
 import { beforeEach, expect, test, vi } from 'vitest';
 
+import { signInReturn } from '$lib/state/signInReturn.svelte';
 import { creationInfoStore, type CreationInfo } from '$lib/stores/CreationStore';
 import Page from './+page.svelte';
 
@@ -37,4 +38,18 @@ test('invites everyone else to support Inconnu', () => {
 
 	expect(screen.getByRole('heading', { name: 'Support Inconnu' })).toBeInTheDocument();
 	expect(screen.queryByRole('heading', { name: 'Thank you, Patron!' })).not.toBeInTheDocument();
+});
+
+test("the header's sign-in goes to the new character, which signing in would otherwise lose", () => {
+	creationInfoStore.set(created(false));
+	const { unmount } = render(Page);
+
+	expect(signInReturn.path).toBe('/(authed)/characters/guild/111/abc123');
+	expect(screen.getByRole('link', { name: /View now/ })).toHaveAttribute(
+		'href',
+		'/(authed)/characters/guild/111/abc123'
+	);
+
+	unmount();
+	expect(signInReturn.path).toBeNull();
 });

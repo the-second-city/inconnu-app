@@ -2,6 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { DISCORD_URL, INSTALL_URL, PATREON_URL } from '$lib';
 	import Ankh from '$lib/components/layout/Ankh.svelte';
+	import DiscordIcon from '$lib/components/layout/DiscordIcon.svelte';
 	import Meta from '$lib/components/layout/Meta.svelte';
 
 	const premiumLinkClasses = 'text-primary-300 font-semibold underline hover:no-underline';
@@ -40,13 +41,12 @@
 				<img class="size-6" src="/images/logos/inconnu_logo.webp" alt="Inconnu logo" />
 			</a>
 			<a
-				class="btn text-white hover:brightness-125"
-				style="background-color: #5865F2;"
+				class="btn bg-discord text-white hover:brightness-125"
 				href={DISCORD_URL}
 				title="Join our Discord"
 				target="_blank"
 			>
-				<img src="/images/logos/discord-logo.svg" alt="Discord logo" class="size-6" />
+				<DiscordIcon size={24} />
 				Discord
 			</a>
 		</div>

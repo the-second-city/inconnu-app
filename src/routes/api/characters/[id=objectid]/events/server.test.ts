@@ -13,7 +13,7 @@ let fetchMock: Mock<typeof fetch>;
 /** A request event for the events endpoint, signed in as `user` (or signed out, for null), whose
  * request aborts with `signal`. */
 const event = (user: string | null = USER, signal?: AbortSignal): Parameters<typeof GET>[0] => {
-	const session = user === null ? null : { user: { id: user }, expires: '' };
+	const session = user === null ? null : { user: { id: user } };
 	return {
 		locals: { auth: async () => session },
 		params: { id: ID },

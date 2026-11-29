@@ -32,12 +32,13 @@ The web counterpart to [Inconnu](https://github.com/tiltowait/inconnu), a Discor
 
 ### Env vars
 
-* `AUTH_SECRET`: Run `npx auth`
+* `AUTH_SECRET`: Encrypts sessions. Run `openssl rand -base64 32`
 * `AUTH_DISCORD_ID`: Bot client ID
 * `AUTH_DISCORD_SECRET`: Bot OAuth2 secret
 * `DATABASE_URL`: local.db
 * `API_KEY`: Inconnu API key
 * `INCONNU_API_URL`: http://localhost:8000
+* `BETTER_AUTH_URL` (optional): The site's origin, e.g. `https://inconnu.app`, for Discord's sign-in callback. Without it, it's taken from each request
 
 ### Run
 
