@@ -8,9 +8,23 @@
 	import { Heart, Image, MessageSquare, Sparkles } from '@lucide/svelte';
 	import { creationInfoStore } from '$lib/stores/CreationStore';
 	import type { CreationInfo } from '$lib/stores/CreationStore';
+	import { returnSignInTo } from '$lib/state/signInReturn.svelte';
 
 	let characterInfo = $state<CreationInfo | null>(null);
 	const showSignInWarning = $derived(page.data.session?.user?.id == null);
+
+	const characterPath = $derived(
+		characterInfo
+			? resolve('/(authed)/characters/guild/[guild=snowflake]/[id=objectid]', {
+					guild: characterInfo.guild.id,
+					id: characterInfo.character_id
+				})
+			: null
+	);
+
+	// This page's data is only in memory, which signing in (a trip to Discord) loses, so the
+	// header's sign-in goes to the new character instead
+	returnSignInTo(() => characterPath);
 
 	onMount(() => {
 		const unsubscribe = creationInfoStore.subscribe((value) => {
@@ -41,13 +55,7 @@
 		<hr class="mb-6 opacity-50" />
 
 		<div class="mb-6 flex flex-col gap-3">
-			<a
-				href={resolve('/(authed)/characters/guild/[guild=snowflake]/[id=objectid]', {
-					guild: characterInfo.guild.id,
-					id: characterInfo.character_id
-				})}
-				class="btn preset-filled-primary-500"
-			>
+			<a href={characterPath} class="btn preset-filled-primary-500">
 				View now
 				{#if showSignInWarning}
 					<span class="text-sm opacity-75">(requires sign-in)</span>

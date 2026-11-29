@@ -2,6 +2,7 @@ import { render, screen, waitFor, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, test, vi } from 'vitest';
 
+import { signInReturn } from '$lib/state/signInReturn.svelte';
 import { navigate, page } from '$lib/testing/page.svelte';
 import DiscordButton from './DiscordButton.svelte';
 
@@ -25,6 +26,7 @@ beforeEach(() => {
 	page.data.session = null;
 	signOut.mockClear();
 	signInWithDiscord.mockReset();
+	signInReturn.path = null;
 	goto.mockReset();
 });
 
@@ -40,6 +42,17 @@ test.each([
 	await user.click(screen.getByRole('button', { name: 'Sign in to Discord' }));
 
 	expect(signInWithDiscord).toHaveBeenCalledWith(to);
+});
+
+test('signing in returns where the page says, when it names a place', async () => {
+	const user = userEvent.setup();
+	navigate('/wizard/success');
+	signInReturn.path = '/characters/guild/111/abc123';
+	render(DiscordButton);
+
+	await user.click(screen.getByRole('button', { name: 'Sign in to Discord' }));
+
+	expect(signInWithDiscord).toHaveBeenCalledWith('/characters/guild/111/abc123');
 });
 
 test("shows the user's name and avatar when signed in", () => {

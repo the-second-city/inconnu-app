@@ -7,6 +7,7 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { authClient, signInWithDiscord } from '$lib/authClient';
+	import { signInReturn } from '$lib/state/signInReturn.svelte';
 
 	interface ComponentProps {
 		full?: boolean;
@@ -25,12 +26,14 @@
 	);
 	const avatarSize = $derived(full ? 'size-6' : 'size-9');
 
-	// Signing in returns to the page it began on (the docs, a utility), but from the home page,
-	// whose sign-in is the way in, it goes to the character list
+	// Signing in returns to the page it began on (the docs, a utility), unless the page names a
+	// better place (`returnSignInTo`); from the home page, whose sign-in is the way in, it goes to
+	// the character list
 	const returnTo = $derived(
-		page.url.pathname === '/'
-			? '/characters'
-			: `${page.url.pathname}${page.url.search}${page.url.hash}`
+		signInReturn.path ??
+			(page.url.pathname === '/'
+				? '/characters'
+				: `${page.url.pathname}${page.url.search}${page.url.hash}`)
 	);
 
 	let showLogoutButton = $state(false);
