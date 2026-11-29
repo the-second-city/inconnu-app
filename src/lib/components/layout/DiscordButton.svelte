@@ -3,19 +3,19 @@
 	import Avatar from '$lib/components/ui/Avatar.svelte';
 	import Popover from '$lib/components/ui/Popover.svelte';
 	import { LogIn, LogOut } from '@lucide/svelte';
-	import { SignIn } from '@auth/sveltekit/components';
-	import { signOut } from '@auth/sveltekit/client';
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
+	import { authClient, signInWithDiscord } from '$lib/authClient';
 
 	interface ComponentProps {
 		full?: boolean;
 	}
 	let { full = true }: ComponentProps = $props();
 
-	const signInOptions = { redirectTo: '/characters' };
-
-	const user = page.data.session?.user;
-	const userName = user?.name ?? '';
-	const userImage = user?.image ?? '';
+	// Derived, since signing out (a client-side navigation) changes the session under it
+	const user = $derived(page.data.session?.user);
+	const userName = $derived(user?.name ?? '');
+	const userImage = $derived(user?.image ?? '');
 
 	const triggerClass = $derived(
 		full
@@ -25,6 +25,12 @@
 	const avatarSize = $derived(full ? 'size-6' : 'size-9');
 
 	let showLogoutButton = $state(false);
+
+	/** Signs out, then goes home, reloading the layout's session. */
+	const signOut = async () => {
+		await authClient.signOut();
+		await goto(resolve('/'), { invalidateAll: true });
+	};
 </script>
 
 {#if user}
@@ -42,20 +48,18 @@
 			{/if}
 		{/snippet}
 		{#snippet content()}
-			<button
-				class="btn preset-filled-primary-500 w-56"
-				onclick={() => signOut({ redirect: true, redirectTo: '/' })}
-			>
+			<button class="btn preset-filled-primary-500 w-56" onclick={signOut}>
 				<LogOut size={18} />
 				Sign out
 			</button>
 		{/snippet}
 	</Popover>
 {:else}
-	<SignIn provider="discord" options={signInOptions}>
-		<span slot="submitButton" class="btn preset-filled-secondary-500 hover:brightness-125">
-			<LogIn size={18} />
-			Sign in to Discord
-		</span>
-	</SignIn>
+	<button
+		class="btn preset-filled-secondary-500 hover:brightness-125"
+		onclick={() => signInWithDiscord('/characters')}
+	>
+		<LogIn size={18} />
+		Sign in to Discord
+	</button>
 {/if}

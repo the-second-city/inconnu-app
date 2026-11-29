@@ -1,16 +1,18 @@
-import { render, screen, within } from '@testing-library/svelte';
+import { render, screen, waitFor, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, test, vi } from 'vitest';
 
+import { page } from '$lib/testing/page.svelte';
 import DiscordButton from './DiscordButton.svelte';
 
-type Session = { user: { id: string; name?: string; image?: string } } | null;
+const signOut = vi.hoisted(() => vi.fn(async () => ({})));
+const signInWithDiscord = vi.hoisted(() => vi.fn());
+const goto = vi.hoisted(() => vi.fn());
 
-const page = vi.hoisted(() => ({ data: { session: null as Session } }));
-const signOut = vi.hoisted(() => vi.fn());
-
-vi.mock('$app/state', () => ({ page }));
-vi.mock('@auth/sveltekit/client', () => ({ signOut }));
+vi.mock('$app/state', () => import('$lib/testing/page.svelte'));
+vi.mock('$app/navigation', () => ({ goto }));
+vi.mock('$app/paths', () => ({ resolve: (path: string) => path }));
+vi.mock('$lib/authClient', () => ({ authClient: { signOut }, signInWithDiscord }));
 
 const AVATAR = 'https://cdn.discordapp.com/avatars/222/abc.png';
 
@@ -21,13 +23,18 @@ const signIn = (image: string | undefined = AVATAR) => {
 
 beforeEach(() => {
 	page.data.session = null;
-	signOut.mockReset();
+	signOut.mockClear();
+	signInWithDiscord.mockReset();
+	goto.mockReset();
 });
 
-test('offers to sign in when signed out', () => {
+test('signs in with Discord, landing on the character list', async () => {
+	const user = userEvent.setup();
 	render(DiscordButton);
 
-	expect(screen.getByRole('button', { name: 'Sign in to Discord' })).toBeInTheDocument();
+	await user.click(screen.getByRole('button', { name: 'Sign in to Discord' }));
+
+	expect(signInWithDiscord).toHaveBeenCalledWith('/characters');
 });
 
 test("shows the user's name and avatar when signed in", () => {
@@ -66,5 +73,23 @@ test('the menu signs out, back to the home page', async () => {
 	await user.click(screen.getByRole('button', { name: /Nadia/ }));
 	await user.click(await screen.findByRole('button', { name: 'Sign out' }));
 
-	expect(signOut).toHaveBeenCalledWith({ redirect: true, redirectTo: '/' });
+	expect(signOut).toHaveBeenCalled();
+	// Reloading the layout, so the header forgets the session
+	await waitFor(() => expect(goto).toHaveBeenCalledWith('/', { invalidateAll: true }));
+});
+
+test('shows the sign-in button once signed out, without a reload', async () => {
+	const user = userEvent.setup();
+	signIn();
+	// Signing out reloads the layout's data, which drops the session
+	goto.mockImplementation(async () => {
+		page.data.session = null;
+	});
+	render(DiscordButton);
+
+	await user.click(screen.getByRole('button', { name: /Nadia/ }));
+	await user.click(await screen.findByRole('button', { name: 'Sign out' }));
+
+	expect(await screen.findByRole('button', { name: 'Sign in to Discord' })).toBeInTheDocument();
+	expect(screen.queryByRole('button', { name: /Nadia/ })).not.toBeInTheDocument();
 });
