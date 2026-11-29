@@ -20,6 +20,10 @@ test.each([
 	['a backslash, read as a slash', '/\\evil.example/'],
 	['a tab, which browsers strip', '/\t/evil.example'],
 	['a newline, which browsers strip', '/\n/evil.example'],
+	['dot segments, leaving //', '/..//evil.example'],
+	['a dot segment, leaving //', '/.//evil.example'],
+	['a dot segment after a path, leaving //', '/x/..//evil.example'],
+	['encoded dot segments, leaving //', '/%2e%2e//evil.example'],
 	['a relative path', 'characters'],
 	['a script', 'javascript:alert(1)']
 ])('goes home for %s', (_, url) => {

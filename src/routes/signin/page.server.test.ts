@@ -28,7 +28,9 @@ test.each([
 	['%2F%2Fevil.example%2F', '/'],
 	['%2F%5Cevil.example%2F', '/'],
 	// Browsers strip the tab, reading it as //evil.example
-	['%2F%09%2Fevil.example', '/']
+	['%2F%09%2Fevil.example', '/'],
+	// Dot segments resolve away, leaving //evil.example
+	['%2F..%2F%2Fevil.example', '/']
 ])(
 	'a signed-in viewer returns to callbackUrl=%s only on this site (%s)',
 	async (callbackUrl, path) => {

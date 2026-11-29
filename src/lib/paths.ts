@@ -17,15 +17,17 @@ const LOCAL_ORIGIN = 'http://local.invalid';
  * Where a return URL (a sign-in's `callbackUrl`) leads, if it's a path on this site, as the
  * browser will read it (path, query, and hash), else home. It's parsed, not just checked for
  * a leading `/`, since browsers strip tabs and newlines from URLs and read `\` as `/`: a prefix
- * check would let `/<tab>/evil.example` through as `//evil.example`, another site.
+ * check would let `/<tab>/evil.example` through as `//evil.example`, another site. Its path
+ * mustn't start with `//` either, which dot segments can make (`/..//evil.example`).
  */
 export const localPath = (url: string | null | undefined): string => {
 	if (!url?.startsWith('/')) return '/';
 	try {
 		const parsed = new URL(url, LOCAL_ORIGIN);
-		return parsed.origin === LOCAL_ORIGIN
-			? `${parsed.pathname}${parsed.search}${parsed.hash}`
-			: '/';
+		// Parsing resolves dot segments, so `/..//evil.example` stays here but comes out as the
+		// path `//evil.example`, which alone reads as another site
+		if (parsed.origin !== LOCAL_ORIGIN || parsed.pathname.startsWith('//')) return '/';
+		return `${parsed.pathname}${parsed.search}${parsed.hash}`;
 	} catch {
 		return '/';
 	}
