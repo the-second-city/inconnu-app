@@ -18,6 +18,34 @@ export const SESSION_EXPIRES_IN = 30 * DAY;
 export const SESSION_UPDATE_AGE = DAY;
 
 /**
+ * The only Better Auth routes the browser may reach (under `AUTH_BASE_PATH`): starting a sign-in,
+ * Discord's callback, reading the session, and signing out. It serves about 30 more (listing
+ * sessions with their tokens, linking another account, …) that the app doesn't use.
+ */
+export const BROWSER_AUTH_PATHS: ReadonlySet<string> = new Set([
+	'/sign-in/social',
+	'/callback/discord',
+	'/get-session',
+	'/sign-out'
+]);
+
+/**
+ * Answers 404 to every Better Auth route the browser has no use for (`BROWSER_AUTH_PATHS`), so a
+ * route the app doesn't use, or one a future version adds, can't be reached. The path must match
+ * exactly, so no spelling of another route gets through. The server's own `auth.api` calls don't
+ * pass through here.
+ */
+const browserRoutesOnly = (): BetterAuthPlugin => ({
+	id: 'browser-routes-only',
+	onRequest: async (request) => {
+		const path = new URL(request.url).pathname;
+		const route = path.startsWith(`${AUTH_BASE_PATH}/`) ? path.slice(AUTH_BASE_PATH.length) : null;
+		if (route && BROWSER_AUTH_PATHS.has(route)) return;
+		return { response: new Response('Not Found', { status: 404 }) };
+	}
+});
+
+/**
  * Keeps a session going while it's used: once a day at most, reading it moves its expiry to
  * `expiresIn` from now. Better Auth doesn't, without a database: its stateless refresh re-signs
  * the cookie but keeps the expiry set at sign-in, so the session would end then, used or not.
@@ -62,7 +90,8 @@ const slidingSession = (): BetterAuthPlugin => ({
  *
  * Its user ID is its own, so the Discord ID rides along as `discordId`, mapped from the profile.
  * That needs `input: true`, which would let `/update-user` overwrite it (and so impersonate
- * anyone), so that endpoint is disabled.
+ * anyone), so that endpoint is disabled. The browser reaches only the routes it needs
+ * (`browserRoutesOnly`).
  */
 export const auth = betterAuth({
 	basePath: AUTH_BASE_PATH,
@@ -93,6 +122,8 @@ export const auth = betterAuth({
 			discordId: { type: 'string', required: true, input: true }
 		}
 	},
+	// Already unreachable (`browserRoutesOnly`), but the one route that would let a user rewrite
+	// their Discord ID, so it's named here too
 	disabledPaths: ['/update-user'],
 	// A failed sign-in (say, its callback reloaded, after its state cookie was used up) goes back
 	// to the sign-in page, with `?error=<code>`, rather than Better Auth's own error page
@@ -102,7 +133,7 @@ export const auth = betterAuth({
 	advanced: { disableOriginCheck: false },
 	// `sveltekitCookies` last, so cookies set by auth.api calls (the session's refresh) reach the
 	// browser
-	plugins: [slidingSession(), sveltekitCookies(getRequestEvent)]
+	plugins: [browserRoutesOnly(), slidingSession(), sveltekitCookies(getRequestEvent)]
 });
 
 /** The signed-in viewer, as the app reads it (`locals.auth()`, `page.data.session`). */

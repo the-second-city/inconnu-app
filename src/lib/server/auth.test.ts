@@ -10,7 +10,7 @@ vi.mock('$env/dynamic/private', () => ({
 	}
 }));
 
-const { auth, toAppSession } = await import('./auth');
+const { auth, BROWSER_AUTH_PATHS, toAppSession } = await import('./auth');
 
 afterEach(() => {
 	vi.useRealTimers();
@@ -198,5 +198,65 @@ test('a session ends after 30 days without a visit', async () => {
 	expect(await visit(jar)).not.toBeNull();
 
 	vi.setSystemTime(new Date('2026-01-01T00:00:00Z').getTime() + 60 * DAY_MS);
+	expect(await visit(jar)).toBeNull();
+});
+
+test.each([
+	['GET', '/list-sessions'],
+	['GET', '/list-accounts'],
+	['POST', '/link-social'],
+	['POST', '/unlink-account'],
+	['POST', '/get-access-token'],
+	['POST', '/refresh-token'],
+	['GET', '/account-info'],
+	['POST', '/revoke-sessions'],
+	['POST', '/sign-in/email'],
+	['POST', '/sign-up/email'],
+	['GET', '/ok'],
+	['GET', '/error'],
+	// Other spellings of the routes the browser may use
+	['GET', '/get-session/'],
+	['GET', '//get-session'],
+	['GET', '/Get-Session'],
+	['GET', '/%67et-session']
+])("signed in, the browser can't reach %s %s", async (method, path) => {
+	const jar = await signIn();
+
+	const response = await auth.handler(
+		new Request(`http://localhost:5173/auth${path}`, {
+			method,
+			headers: {
+				Cookie: jar.header,
+				Origin: 'http://localhost:5173',
+				...(method === 'POST' ? { 'Content-Type': 'application/json' } : {})
+			},
+			body: method === 'POST' ? JSON.stringify({ provider: 'discord' }) : undefined
+		})
+	);
+
+	expect(response.status).toBe(404);
+});
+
+test('the browser reaches only the routes it uses', () => {
+	expect([...BROWSER_AUTH_PATHS].sort()).toEqual([
+		'/callback/discord',
+		'/get-session',
+		'/sign-in/social',
+		'/sign-out'
+	]);
+});
+
+test('signing out ends the session', async () => {
+	const jar = await signIn();
+
+	const response = await auth.handler(
+		new Request('http://localhost:5173/auth/sign-out', {
+			method: 'POST',
+			headers: { Cookie: jar.header, Origin: 'http://localhost:5173' }
+		})
+	);
+	jar.take(response);
+
+	expect(response.status).toBe(200);
 	expect(await visit(jar)).toBeNull();
 });
