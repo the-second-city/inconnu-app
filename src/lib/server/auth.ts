@@ -54,8 +54,11 @@ const slidingSession = (): BetterAuthPlugin => ({
 
 /**
  * Better Auth, stateless: there's no database, so the session lives in an encrypted cookie
- * that lasts while in use (`slidingSession`; 30 days without a visit signs out). Better Auth keeps users
- * in memory during sign-in, and nothing reads them afterward.
+ * that lasts while in use (`slidingSession`; 30 days without a visit signs out). Without a database, Better
+ * Auth keeps its users, accounts, and sessions in memory: sign-in writes them, and nothing reads
+ * them afterward. Nothing clears them either, short of signing out (which drops that session) or
+ * a restart, so memory grows by a session (a few hundred bytes) per sign-in. Accepted: it's small,
+ * and deploys restart the process.
  *
  * Its user ID is its own, so the Discord ID rides along as `discordId`, mapped from the profile.
  * That needs `input: true`, which would let `/update-user` overwrite it (and so impersonate
