@@ -24,6 +24,14 @@
 	);
 	const avatarSize = $derived(full ? 'size-6' : 'size-9');
 
+	// Signing in returns to the page it began on (the docs, a utility), but from the home page,
+	// whose sign-in is the way in, it goes to the character list
+	const returnTo = $derived(
+		page.url.pathname === '/'
+			? '/characters'
+			: `${page.url.pathname}${page.url.search}${page.url.hash}`
+	);
+
 	let showLogoutButton = $state(false);
 
 	/** Signs out, then goes home, reloading the layout's session. */
@@ -57,7 +65,7 @@
 {:else}
 	<button
 		class="btn preset-filled-secondary-500 hover:brightness-125"
-		onclick={() => signInWithDiscord('/characters')}
+		onclick={() => signInWithDiscord(returnTo)}
 	>
 		<LogIn size={18} />
 		Sign in to Discord
