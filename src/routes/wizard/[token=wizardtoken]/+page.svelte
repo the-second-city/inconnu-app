@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { untrack } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import type { PageData } from './$types';
 	import { isVampiric } from '$lib/rules/vampire';
 	import type { Range, Trait, Splat } from '$lib/types';
-	import { goto } from '$app/navigation';
+	import { goto, preloadCode } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import Avatar from '$lib/components/ui/Avatar.svelte';
 	import { Loader2 } from '@lucide/svelte';
@@ -26,6 +26,13 @@
 	// What the bot accepts, here and in the trait sheet
 	const constraints = $derived(data.constraints);
 	setConstraints(() => constraints);
+
+	// Load the success page's code now: creating can come up to 30 minutes later, and if a deploy
+	// replaced it meanwhile, the navigation would fall back to a full page load, losing the
+	// creation info (held in memory) and leaving the user on the home page
+	onMount(() => {
+		preloadCode(resolve('/wizard/success'));
+	});
 	// The form starts from the wizard's traits, then owns them
 	let traits = $state<Trait[]>(untrack(() => data.traits));
 	let name = $state('');

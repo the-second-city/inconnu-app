@@ -13,7 +13,7 @@ import type { PageData } from './$types';
 vi.mock('$app/state', () => import('$lib/testing/page.svelte'));
 
 const goto = vi.hoisted(() => vi.fn());
-vi.mock('$app/navigation', () => ({ goto }));
+vi.mock('$app/navigation', () => ({ goto, preloadCode: vi.fn() }));
 vi.mock('$app/paths', () => ({ resolve: (path: string) => path }));
 
 // The wizard's API, for creating the character
