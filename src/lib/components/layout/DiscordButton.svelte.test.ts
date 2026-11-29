@@ -10,9 +10,10 @@ const signOut = vi.hoisted(() => vi.fn(async (): Promise<string | null> => null)
 const signInWithDiscord = vi.hoisted(() => vi.fn(async (): Promise<string | null> => null));
 const toaster = vi.hoisted(() => ({ error: vi.fn() }));
 const goto = vi.hoisted(() => vi.fn());
+const invalidateAll = vi.hoisted(() => vi.fn());
 
 vi.mock('$app/state', () => import('$lib/testing/page.svelte'));
-vi.mock('$app/navigation', () => ({ goto }));
+vi.mock('$app/navigation', () => ({ goto, invalidateAll }));
 vi.mock('$app/paths', () => ({ resolve: (path: string) => path }));
 vi.mock('$lib/authClient', () => ({ signOut, signInWithDiscord }));
 vi.mock('$lib/state/toaster', () => ({ toaster }));
@@ -33,6 +34,8 @@ beforeEach(() => {
 	toaster.error.mockReset();
 	signInReturn.path = null;
 	goto.mockReset();
+	invalidateAll.mockReset();
+	navigate('/');
 });
 
 test.each([
@@ -87,34 +90,50 @@ test("falls back to the user's initial without an avatar", () => {
 	expect(screen.getByRole('button')).toHaveTextContent('N');
 });
 
-test('the menu signs out, back to the home page', async () => {
+test('the menu goes home, then signs out, reloading the session', async () => {
 	const user = userEvent.setup();
+	navigate('/docs');
 	signIn();
+	const order: string[] = [];
+	goto.mockImplementation(async (path: string) => {
+		order.push('goto');
+		navigate(path);
+	});
+	signOut.mockImplementation(async () => {
+		order.push('signOut');
+		return null;
+	});
+	// Reloading the layout's data drops the session
+	invalidateAll.mockImplementation(async () => {
+		order.push('invalidateAll');
+		page.data.session = null;
+	});
 	render(DiscordButton);
 
 	expect(screen.queryByRole('button', { name: 'Sign out' })).not.toBeInTheDocument();
 	await user.click(screen.getByRole('button', { name: /Nadia/ }));
 	await user.click(await screen.findByRole('button', { name: 'Sign out' }));
 
-	expect(signOut).toHaveBeenCalled();
-	// Reloading the layout, so the header forgets the session
-	await waitFor(() => expect(goto).toHaveBeenCalledWith('/', { invalidateAll: true }));
+	// The header shows the sign-in button at once, without a reload
+	expect(await screen.findByRole('button', { name: 'Sign in to Discord' })).toBeInTheDocument();
+	expect(goto).toHaveBeenCalledWith('/');
+	expect(order).toEqual(['goto', 'signOut', 'invalidateAll']);
 });
 
-test('shows the sign-in button once signed out, without a reload', async () => {
+test('stays signed in when the page keeps them (unsaved changes)', async () => {
 	const user = userEvent.setup();
+	navigate('/characters/guild/111/abc123');
 	signIn();
-	// Signing out reloads the layout's data, which drops the session
-	goto.mockImplementation(async () => {
-		page.data.session = null;
-	});
+	// `beforeNavigate` cancels: `goto` resolves without leaving
+	goto.mockImplementation(async () => {});
 	render(DiscordButton);
 
 	await user.click(screen.getByRole('button', { name: /Nadia/ }));
 	await user.click(await screen.findByRole('button', { name: 'Sign out' }));
 
-	expect(await screen.findByRole('button', { name: 'Sign in to Discord' })).toBeInTheDocument();
-	expect(screen.queryByRole('button', { name: /Nadia/ })).not.toBeInTheDocument();
+	await waitFor(() => expect(goto).toHaveBeenCalledWith('/'));
+	expect(signOut).not.toHaveBeenCalled();
+	expect(invalidateAll).not.toHaveBeenCalled();
 });
 
 test('says so when signing in couldn’t start', async () => {
@@ -130,7 +149,7 @@ test('says so when signing in couldn’t start', async () => {
 	});
 });
 
-test('stays put, signed in, when signing out fails', async () => {
+test('stays signed in, saying so, when signing out fails', async () => {
 	const user = userEvent.setup();
 	signIn();
 	signOut.mockResolvedValue('Signing out didn’t work.');
@@ -145,5 +164,6 @@ test('stays put, signed in, when signing out fails', async () => {
 			description: 'Signing out didn’t work.'
 		})
 	);
-	expect(goto).not.toHaveBeenCalled();
+	expect(invalidateAll).not.toHaveBeenCalled();
+	expect(screen.getByRole('button', { name: /Nadia/ })).toBeInTheDocument();
 });

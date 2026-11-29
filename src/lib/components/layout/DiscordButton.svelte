@@ -4,7 +4,7 @@
 	import Popover from '$lib/components/ui/Popover.svelte';
 	import { LogOut } from '@lucide/svelte';
 	import DiscordIcon from '$lib/components/layout/DiscordIcon.svelte';
-	import { goto } from '$app/navigation';
+	import { goto, invalidateAll } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { signInWithDiscord, signOut as endSession } from '$lib/authClient';
 	import { toaster } from '$lib/state/toaster';
@@ -45,14 +45,23 @@
 		if (error) toaster.error({ title: 'Sign-in failed', description: error });
 	};
 
-	/** Signs out, then goes home, reloading the layout's session; or says why it couldn't. */
+	/**
+	 * Goes home, then signs out and reloads the layout's session; or says why it couldn't. Leaving
+	 * comes first, since a page with unsaved changes asks first: whoever stays stays signed in.
+	 */
 	const signOut = async () => {
+		// A function, as TypeScript would take the path for unchanged after the `goto`
+		const atHome = () => page.url.pathname === '/';
+		if (!atHome()) {
+			await goto(resolve('/'));
+			if (!atHome()) return; // They stayed
+		}
 		const error = await endSession();
 		if (error) {
 			toaster.error({ title: 'Sign-out failed', description: error });
 			return;
 		}
-		await goto(resolve('/'), { invalidateAll: true });
+		await invalidateAll();
 	};
 </script>
 
