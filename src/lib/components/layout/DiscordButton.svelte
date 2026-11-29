@@ -6,7 +6,8 @@
 	import DiscordIcon from '$lib/components/layout/DiscordIcon.svelte';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { authClient, signInWithDiscord } from '$lib/authClient';
+	import { signInWithDiscord, signOut as endSession } from '$lib/authClient';
+	import { toaster } from '$lib/state/toaster';
 	import { signInReturn } from '$lib/state/signInReturn.svelte';
 
 	interface ComponentProps {
@@ -38,9 +39,19 @@
 
 	let showLogoutButton = $state(false);
 
-	/** Signs out, then goes home, reloading the layout's session. */
+	/** Sends the browser to Discord to sign in, or says why it couldn't. */
+	const signIn = async () => {
+		const error = await signInWithDiscord(returnTo);
+		if (error) toaster.error({ title: 'Sign-in failed', description: error });
+	};
+
+	/** Signs out, then goes home, reloading the layout's session; or says why it couldn't. */
 	const signOut = async () => {
-		await authClient.signOut();
+		const error = await endSession();
+		if (error) {
+			toaster.error({ title: 'Sign-out failed', description: error });
+			return;
+		}
 		await goto(resolve('/'), { invalidateAll: true });
 	};
 </script>
@@ -67,10 +78,7 @@
 		{/snippet}
 	</Popover>
 {:else}
-	<button
-		class="btn bg-discord text-white hover:brightness-125"
-		onclick={() => signInWithDiscord(returnTo)}
-	>
+	<button class="btn bg-discord text-white hover:brightness-125" onclick={signIn}>
 		<DiscordIcon size={24} />
 		Sign in to Discord
 	</button>

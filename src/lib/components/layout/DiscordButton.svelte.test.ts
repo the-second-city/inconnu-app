@@ -6,14 +6,16 @@ import { signInReturn } from '$lib/state/signInReturn.svelte';
 import { navigate, page } from '$lib/testing/page.svelte';
 import DiscordButton from './DiscordButton.svelte';
 
-const signOut = vi.hoisted(() => vi.fn(async () => ({})));
-const signInWithDiscord = vi.hoisted(() => vi.fn());
+const signOut = vi.hoisted(() => vi.fn(async (): Promise<string | null> => null));
+const signInWithDiscord = vi.hoisted(() => vi.fn(async (): Promise<string | null> => null));
+const toaster = vi.hoisted(() => ({ error: vi.fn() }));
 const goto = vi.hoisted(() => vi.fn());
 
 vi.mock('$app/state', () => import('$lib/testing/page.svelte'));
 vi.mock('$app/navigation', () => ({ goto }));
 vi.mock('$app/paths', () => ({ resolve: (path: string) => path }));
-vi.mock('$lib/authClient', () => ({ authClient: { signOut }, signInWithDiscord }));
+vi.mock('$lib/authClient', () => ({ signOut, signInWithDiscord }));
+vi.mock('$lib/state/toaster', () => ({ toaster }));
 
 const AVATAR = 'https://cdn.discordapp.com/avatars/222/abc.png';
 
@@ -24,8 +26,11 @@ const signIn = (image: string | undefined = AVATAR) => {
 
 beforeEach(() => {
 	page.data.session = null;
-	signOut.mockClear();
+	signOut.mockReset();
+	signOut.mockResolvedValue(null);
 	signInWithDiscord.mockReset();
+	signInWithDiscord.mockResolvedValue(null);
+	toaster.error.mockReset();
 	signInReturn.path = null;
 	goto.mockReset();
 });
@@ -110,4 +115,35 @@ test('shows the sign-in button once signed out, without a reload', async () => {
 
 	expect(await screen.findByRole('button', { name: 'Sign in to Discord' })).toBeInTheDocument();
 	expect(screen.queryByRole('button', { name: /Nadia/ })).not.toBeInTheDocument();
+});
+
+test('says so when signing in couldn’t start', async () => {
+	const user = userEvent.setup();
+	signInWithDiscord.mockResolvedValue('Signing in couldn’t start.');
+	render(DiscordButton);
+
+	await user.click(screen.getByRole('button', { name: 'Sign in to Discord' }));
+
+	expect(toaster.error).toHaveBeenCalledWith({
+		title: 'Sign-in failed',
+		description: 'Signing in couldn’t start.'
+	});
+});
+
+test('stays put, signed in, when signing out fails', async () => {
+	const user = userEvent.setup();
+	signIn();
+	signOut.mockResolvedValue('Signing out didn’t work.');
+	render(DiscordButton);
+
+	await user.click(screen.getByRole('button', { name: /Nadia/ }));
+	await user.click(await screen.findByRole('button', { name: 'Sign out' }));
+
+	await waitFor(() =>
+		expect(toaster.error).toHaveBeenCalledWith({
+			title: 'Sign-out failed',
+			description: 'Signing out didn’t work.'
+		})
+	);
+	expect(goto).not.toHaveBeenCalled();
 });

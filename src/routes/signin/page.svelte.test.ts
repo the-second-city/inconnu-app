@@ -9,9 +9,11 @@ const signInWithDiscord = vi.hoisted(() => vi.fn());
 
 vi.mock('$app/state', () => import('$lib/testing/page.svelte'));
 vi.mock('$lib/authClient', () => ({ signInWithDiscord }));
+vi.mock('$app/paths', () => ({ resolve: (path: string) => path }));
 
 beforeEach(() => {
 	signInWithDiscord.mockReset();
+	signInWithDiscord.mockResolvedValue(null);
 });
 
 test('signs in, returning to the page that asked', async () => {
@@ -55,4 +57,25 @@ test.each([
 
 	expect(screen.getByRole('heading', { name: 'Who do you think you are?' })).toBeInTheDocument();
 	expect(screen.getByText(reason)).toBeInTheDocument();
+});
+
+test('says so when signing in couldn’t start', async () => {
+	const user = userEvent.setup();
+	signInWithDiscord.mockResolvedValue('Signing in couldn’t start.');
+	navigate('/signin?callbackUrl=%2Fcharacters');
+	render(Page);
+
+	await user.click(screen.getByRole('button', { name: 'Sign in with Discord' }));
+
+	expect(await screen.findByRole('alert')).toHaveTextContent('Signing in couldn’t start.');
+});
+
+test('returns home rather than to another site', async () => {
+	const user = userEvent.setup();
+	navigate('/signin?callbackUrl=https%3A%2F%2Fevil.example%2F');
+	render(Page);
+
+	await user.click(screen.getByRole('button', { name: 'Sign in with Discord' }));
+
+	expect(signInWithDiscord).toHaveBeenCalledWith('/');
 });
