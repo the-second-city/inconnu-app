@@ -1,11 +1,6 @@
 import { redirect } from '@sveltejs/kit';
+import { localPath } from '$lib/paths';
 import type { PageServerLoad } from './$types';
-
-/** Where `callbackUrl` asks to go, if it's a path on this site (else home). */
-const returnPath = (callbackUrl: string | null): string =>
-	callbackUrl?.startsWith('/') && !callbackUrl.startsWith('//') && !callbackUrl.startsWith('/\\')
-		? callbackUrl
-		: '/';
 
 /**
  * A viewer who's already signed in goes on to where they were headed. A sign-in that came back
@@ -14,6 +9,6 @@ const returnPath = (callbackUrl: string | null): string =>
  */
 export const load: PageServerLoad = async ({ locals, url }) => {
 	if (await locals.auth()) {
-		redirect(303, returnPath(url.searchParams.get('callbackUrl')));
+		redirect(303, localPath(url.searchParams.get('callbackUrl')));
 	}
 };

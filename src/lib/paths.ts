@@ -9,3 +9,24 @@ import type { Pathname, RouteId } from '$app/types';
  */
 export const resolvePathname = (path: Pathname | RouteId): string =>
 	(resolve as (path: string) => string)(path);
+
+/** A stand-in origin for reading a relative URL; never a real site. */
+const LOCAL_ORIGIN = 'http://local.invalid';
+
+/**
+ * Where a return URL (a sign-in's `callbackUrl`) leads, if it's a path on this site, as the
+ * browser will read it (path, query, and hash), else home. It's parsed, not just checked for
+ * a leading `/`, since browsers strip tabs and newlines from URLs and read `\` as `/`: a prefix
+ * check would let `/<tab>/evil.example` through as `//evil.example`, another site.
+ */
+export const localPath = (url: string | null | undefined): string => {
+	if (!url?.startsWith('/')) return '/';
+	try {
+		const parsed = new URL(url, LOCAL_ORIGIN);
+		return parsed.origin === LOCAL_ORIGIN
+			? `${parsed.pathname}${parsed.search}${parsed.hash}`
+			: '/';
+	} catch {
+		return '/';
+	}
+};
