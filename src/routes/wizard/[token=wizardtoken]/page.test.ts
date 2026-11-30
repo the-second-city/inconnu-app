@@ -1,6 +1,6 @@
 import { expect, test, vi } from 'vitest';
 
-import { TEST_CONSTRAINTS } from '$lib/testing/constraints';
+import { TEST_CONSTRAINTS } from '#lib/testing/constraints.ts';
 import { load } from './+page';
 
 /** The wizard data the API sends, with any fields replaced. */

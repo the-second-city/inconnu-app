@@ -33,7 +33,7 @@ export interface Range {
 /**
  * What the bot accepts for character names, traits, and sheet values (the Inconnu API's
  * `GET /constraints`, and the wizard's `constraints`). Served by the bot so the app checks input
- * as the bot does, without copies of its limits to drift. See `$lib/constraints`.
+ * as the bot does, without copies of its limits to drift. See `#lib/constraints.ts`.
  */
 export interface Constraints {
 	name_pattern: string; // A JS pattern for the normalized name; use it with the u flag

@@ -1,8 +1,8 @@
-import { API_KEY, INCONNU_API_URL } from '$env/static/private';
-import { getErrorDetail } from '$lib';
-import { fetchApi } from '$lib/server/api';
-import type { DocsBundle, DocsNavItem, DocsNavSection } from '$lib/types';
-import { runnableCommands, type RunnableCommand } from '$lib/docs/commands';
+import { API_KEY, INCONNU_API_URL } from '$app/env/private';
+import { getErrorDetail } from '#lib';
+import { fetchApi } from '#lib/server/api.ts';
+import type { DocsBundle, DocsNavItem, DocsNavSection } from '#lib/types.ts';
+import { runnableCommands, type RunnableCommand } from '#lib/docs/commands.ts';
 import { pageCommands, renderPage } from './render';
 
 export { docsHref } from './render';

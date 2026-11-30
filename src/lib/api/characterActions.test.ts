@@ -9,14 +9,11 @@ import {
 	rouse,
 	slake,
 	stain
-} from '$lib/api/characterActions';
-import { upsell } from '$lib/state/premium.svelte';
-import type { MendResult, RouseResult } from '$lib/types';
+} from '#lib/api/characterActions.ts';
+import { upsell } from '#lib/state/premium.svelte.ts';
+import type { MendResult, RouseResult } from '#lib/types.ts';
 
-vi.mock('$app/paths', () => ({
-	resolve: (route: string, params: Record<string, string>) =>
-		route.replace('[id=objectid]', params.id)
-}));
+vi.mock('$app/paths', () => import('#lib/testing/paths.ts'));
 
 let fetchMock: Mock<typeof fetch>;
 

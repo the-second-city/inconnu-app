@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Splat, Trait } from '$lib/types';
+	import type { Splat, Trait } from '#lib/types.ts';
 
 	import TraitColumn from './TraitColumn.svelte';
 	import TraitSection from './TraitSection.svelte';

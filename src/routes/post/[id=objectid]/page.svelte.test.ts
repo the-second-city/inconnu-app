@@ -1,11 +1,11 @@
 import { render, screen } from '@testing-library/svelte';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
-import { page } from '$lib/testing/page.svelte';
-import type { Changelog } from '$lib/types';
+import { page } from '#lib/testing/page.svelte.ts';
+import type { Changelog } from '#lib/types.ts';
 import Page from './+page.svelte';
 
-vi.mock('$app/state', () => import('$lib/testing/page.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/page.svelte.ts'));
 
 /** A rolepost's changelog: two revisions, dated as the API sends them (UTC, without an offset). */
 const changelog = (deletionDate: string | null = null): Changelog => ({

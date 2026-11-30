@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { getConstraints } from '$lib/constraints';
+	import { getConstraints } from '#lib/constraints.ts';
 	import { ArrowRight, X } from '@lucide/svelte';
 
-	import type { PoolPicker } from '$lib/state/poolPicker.svelte';
-	import { isNumber } from '$lib/state/poolPicker.svelte';
-	import type { ResolvedPool } from '$lib/rules/macros';
-	import type { Trait } from '$lib/types';
-	import Stepper from '$lib/components/ui/Stepper.svelte';
+	import type { PoolPicker } from '#lib/state/poolPicker.svelte.ts';
+	import { isNumber } from '#lib/state/poolPicker.svelte.ts';
+	import type { ResolvedPool } from '#lib/rules/macros.ts';
+	import type { Trait } from '#lib/types.ts';
+	import Stepper from '#lib/components/ui/Stepper.svelte';
 	import DiceCount from './DiceCount.svelte';
 	import PoolChips from './PoolChips.svelte';
 	import {

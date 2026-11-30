@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { capitalize } from '$lib';
+	import { capitalize } from '#lib';
 	import { facePaths, HUNGER_COLOR, NORMAL_COLOR, type Face } from './shapes';
 
 	interface ComponentProps {

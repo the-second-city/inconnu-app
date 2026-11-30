@@ -4,9 +4,9 @@
  */
 
 import { cleanName, normalize } from '..';
-import { bloodPotency, isVampiric } from '$lib/rules/vampire';
-import type { Character, Trait } from '$lib/types';
-import { refusedForPremium, SUPPORTERS_ONLY } from '$lib/state/premium.svelte';
+import { bloodPotency, isVampiric } from '#lib/rules/vampire.ts';
+import type { Character, Trait } from '#lib/types.ts';
+import { refusedForPremium, SUPPORTERS_ONLY } from '#lib/state/premium.svelte.ts';
 
 /** The edit body: every editable field, all at once. */
 export interface CharacterEdit {

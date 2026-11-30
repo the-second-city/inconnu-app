@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { API_KEY, INCONNU_API_URL } from '$env/static/private';
+import { API_KEY, INCONNU_API_URL } from '$app/env/private';
 
 /**
  * Relay a character's live-update stream (Server-Sent Events) from the Inconnu API.

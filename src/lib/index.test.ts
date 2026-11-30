@@ -15,8 +15,8 @@ import {
 	cleanName,
 	straightenApostrophes,
 	stripLeadingArticles
-} from '$lib';
-import type { Profile } from '$lib/types';
+} from '#lib';
+import type { Profile } from '#lib/types.ts';
 
 /** A JSON response, as the Inconnu API would send it. */
 const jsonResponse = (body: unknown, status = 400): Response =>

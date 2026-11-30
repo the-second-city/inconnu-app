@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { isVampiric } from '$lib/rules/vampire';
-	import type { Character, TrackType } from '$lib/types';
+	import { isVampiric } from '#lib/rules/vampire.ts';
+	import type { Character, TrackType } from '#lib/types.ts';
 
-	import TraitSheet from '$lib/components/characters/sheet/TraitSheet.svelte';
-	import MainTrackers from '$lib/components/characters/sheet/MainTrackers.svelte';
-	import BloodTrackers from '$lib/components/characters/sheet/BloodTrackers.svelte';
+	import TraitSheet from '#lib/components/characters/sheet/TraitSheet.svelte';
+	import MainTrackers from '#lib/components/characters/sheet/MainTrackers.svelte';
+	import BloodTrackers from '#lib/components/characters/sheet/BloodTrackers.svelte';
 
 	interface ComponentProps {
 		character: Character;

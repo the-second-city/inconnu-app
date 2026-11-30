@@ -3,11 +3,11 @@ import userEvent from '@testing-library/user-event';
 import { expect, test, vi } from 'vitest';
 
 import RatingSelector from './RatingSelector.svelte';
-import { PoolPicker, poolPickerContext } from '$lib/state/poolPicker.svelte';
-import { SheetHighlight, sheetHighlightContext } from '$lib/state/sheetHighlight.svelte';
+import { PoolPicker, poolPickerContext } from '#lib/state/poolPicker.svelte.ts';
+import { SheetHighlight, sheetHighlightContext } from '#lib/state/sheetHighlight.svelte.ts';
 
-vi.mock('$lib/constraints', async (original) =>
-	(await import('$lib/testing/constraints')).mockConstraints(original)
+vi.mock('#lib/constraints.ts', async (original) =>
+	(await import('#lib/testing/constraints.ts')).mockConstraints(original)
 );
 
 interface Options {

@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 
 import { SheetHighlight } from './sheetHighlight.svelte';
-import type { Character, Trait } from '$lib/types';
+import type { Character, Trait } from '#lib/types.ts';
 
 /** A trait of the type, rated 2. */
 const trait = (name: string, type: string): Trait => ({ name, rating: 2, type, subtraits: [] });

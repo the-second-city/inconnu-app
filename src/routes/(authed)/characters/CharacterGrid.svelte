@@ -4,8 +4,8 @@
 
 	import { Plus } from '@lucide/svelte';
 
-	import type { CharacterData } from '$lib/types';
-	import { hasProfileContent } from '$lib';
+	import type { CharacterData } from '#lib/types.ts';
+	import { hasProfileContent } from '#lib';
 
 	interface ComponentProps {
 		characters: CharacterData[];
@@ -105,7 +105,7 @@
 
 	<div class="mt-8 flex justify-center">
 		<a
-			href={resolve('/wizard')}
+			href={resolve('wizard')}
 			class="btn preset-filled-primary-500 text-lg font-semibold hover:brightness-125"
 		>
 			<Plus size={24} />
@@ -117,7 +117,7 @@
 		<p class="text-surface-100">Your coterie awaits ...</p>
 		<p class="text-xl">{emptyMessage}</p>
 		<a
-			href={resolve('/wizard')}
+			href={resolve('wizard')}
 			class="btn preset-filled-primary-500 mt-6 text-lg font-semibold hover:brightness-125"
 		>
 			<Plus size={24} />

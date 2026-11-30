@@ -1,6 +1,6 @@
 import { error, isHttpError } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
-import type { Constraints, Trait, Guild } from '$lib/types';
+import type { Constraints, Trait, Guild } from '#lib/types.ts';
 
 interface WizardData {
 	spc: boolean;

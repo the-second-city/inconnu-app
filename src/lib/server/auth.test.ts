@@ -1,13 +1,12 @@
 import { afterEach, expect, test, vi } from 'vitest';
 
 vi.mock('$app/server', () => ({ getRequestEvent: () => undefined }));
-vi.mock('$env/dynamic/private', () => ({
-	env: {
-		AUTH_SECRET: 'a-test-secret-that-is-long-enough-for-better-auth',
-		AUTH_DISCORD_ID: 'client-id',
-		AUTH_DISCORD_SECRET: 'client-secret',
-		BETTER_AUTH_URL: 'http://localhost:5173'
-	}
+vi.mock('$app/env/private', () => ({
+	BETTER_AUTH_SECRET: undefined,
+	AUTH_SECRET: 'a-test-secret-that-is-long-enough-for-better-auth',
+	AUTH_DISCORD_ID: 'client-id',
+	AUTH_DISCORD_SECRET: 'client-secret',
+	BETTER_AUTH_URL: 'http://localhost:5173'
 }));
 
 const { auth, BROWSER_AUTH_PATHS, toAppSession } = await import('./auth');

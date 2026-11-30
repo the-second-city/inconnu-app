@@ -1,12 +1,12 @@
 <script lang="ts">
-	import type { Pathname } from '$app/types';
-	import type { CharacterData } from '$lib/types';
+	import type { Path } from '$app/types';
+	import type { CharacterData } from '#lib/types.ts';
 	import CharHeader from './CharHeader.svelte';
 	import CharProfile from './CharProfile.svelte';
 
 	interface ComponentProps {
 		characterData: CharacterData;
-		backUrl?: Pathname;
+		backUrl?: Path;
 	}
 
 	let { characterData, backUrl }: ComponentProps = $props();

@@ -2,22 +2,22 @@
 	import { untrack } from 'svelte';
 	import { Droplets, Flame, HeartPlus, Moon, Tombstone } from '@lucide/svelte';
 
-	import { isVampiric } from '$lib/rules/vampire';
-	import { wait } from '$lib/state/busy';
-	import { mend } from '$lib/api/characterActions';
-	import { countBoxes, healDamage, mendAmount } from '$lib/rules/damage';
-	import { isSuccess, successesLast } from '$lib/rules/dice';
-	import { hungerRiseChance, percent } from '$lib/rules/rouse';
-	import type { Character, MendResult, TrackType } from '$lib/types';
-	import { RollInPlace } from '$lib/state/rollInPlace.svelte';
-	import Modal from '$lib/components/ui/Modal.svelte';
-	import ModalActions from '$lib/components/ui/ModalActions.svelte';
-	import ChoiceRow from '$lib/components/ui/ChoiceRow.svelte';
+	import { isVampiric } from '#lib/rules/vampire.ts';
+	import { wait } from '#lib/state/busy.ts';
+	import { mend } from '#lib/api/characterActions.ts';
+	import { countBoxes, healDamage, mendAmount } from '#lib/rules/damage.ts';
+	import { isSuccess, successesLast } from '#lib/rules/dice.ts';
+	import { hungerRiseChance, percent } from '#lib/rules/rouse.ts';
+	import type { Character, MendResult, TrackType } from '#lib/types.ts';
+	import { RollInPlace } from '#lib/state/rollInPlace.svelte.ts';
+	import Modal from '#lib/components/ui/Modal.svelte';
+	import ModalActions from '#lib/components/ui/ModalActions.svelte';
+	import ChoiceRow from '#lib/components/ui/ChoiceRow.svelte';
 	import DamageTrack from './DamageTrack.svelte';
 	import DiceHandoff from './DiceHandoff.svelte';
 	import HungerMeter from './HungerMeter.svelte';
 	import RollingDice from './RollingDice.svelte';
-	import Warning from '$lib/components/ui/Warning.svelte';
+	import Warning from '#lib/components/ui/Warning.svelte';
 
 	interface ComponentProps {
 		open: boolean;

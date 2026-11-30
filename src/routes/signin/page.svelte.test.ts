@@ -2,14 +2,14 @@ import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, test, vi } from 'vitest';
 
-import { navigate } from '$lib/testing/page.svelte';
+import { navigate } from '#lib/testing/page.svelte.ts';
 import Page from './+page.svelte';
 
 const signInWithDiscord = vi.hoisted(() => vi.fn());
 
-vi.mock('$app/state', () => import('$lib/testing/page.svelte'));
-vi.mock('$lib/authClient', () => ({ signInWithDiscord }));
-vi.mock('$app/paths', () => ({ resolve: (path: string) => path }));
+vi.mock('$app/state', () => import('#lib/testing/page.svelte.ts'));
+vi.mock('#lib/authClient.ts', () => ({ signInWithDiscord }));
+vi.mock('$app/paths', () => import('#lib/testing/paths.ts'));
 
 beforeEach(() => {
 	signInWithDiscord.mockReset();

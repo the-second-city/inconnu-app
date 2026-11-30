@@ -1,12 +1,12 @@
 import { beforeEach, expect, test, vi } from 'vitest';
 
 import { MacroDeletions } from './macroDeletions.svelte';
-import type { Macro } from '$lib/types';
+import type { Macro } from '#lib/types.ts';
 
 const deleteMacro = vi.hoisted(() => vi.fn());
-vi.mock('$lib/api/macros', () => ({ deleteMacro }));
+vi.mock('#lib/api/macros.ts', () => ({ deleteMacro }));
 // No busy delay: the deletes' own promises decide when they're done
-vi.mock('$lib/state/busy', () => ({ atLeast: <T>(work: Promise<T>): Promise<T> => work }));
+vi.mock('#lib/state/busy.ts', () => ({ atLeast: <T>(work: Promise<T>): Promise<T> => work }));
 
 beforeEach(() => {
 	deleteMacro.mockReset().mockResolvedValue({ result: null });

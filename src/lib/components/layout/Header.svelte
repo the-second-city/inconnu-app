@@ -5,12 +5,12 @@
 	import { resolve } from '$app/paths';
 
 	import { BookOpenText, ChevronDown, Orbit, Users } from '@lucide/svelte';
-	import GithubIcon from '$lib/components/layout/GithubIcon.svelte';
-	import DiscordIcon from '$lib/components/layout/DiscordIcon.svelte';
-	import Popover from '$lib/components/ui/Popover.svelte';
+	import GithubIcon from '#lib/components/layout/GithubIcon.svelte';
+	import DiscordIcon from '#lib/components/layout/DiscordIcon.svelte';
+	import Popover from '#lib/components/ui/Popover.svelte';
 
-	import DiscordButton from '$lib/components/layout/DiscordButton.svelte';
-	import Hamburger from '$lib/components/layout/Hamburger.svelte';
+	import DiscordButton from '#lib/components/layout/DiscordButton.svelte';
+	import Hamburger from '#lib/components/layout/Hamburger.svelte';
 	import NavButton from './NavButton.svelte';
 	import NavLink from './NavLink.svelte';
 
@@ -79,13 +79,13 @@
 
 	<!-- Desktop menu -->
 	<nav class="hidden items-center gap-2 sm:flex">
-		<NavLink href="/characters" title="View your characters">
+		<NavLink href="characters" title="View your characters">
 			Characters <Users size={18} />
 		</NavLink>
-		<NavLink href="/utils" title="Random utilities">
+		<NavLink href="utils" title="Random utilities">
 			Utilities <Orbit size={18} />
 		</NavLink>
-		<NavLink href="/docs" title="Read the docs">
+		<NavLink href="docs" title="Read the docs">
 			Docs <BookOpenText size={18} />
 		</NavLink>
 
@@ -121,7 +121,7 @@
 		>
 			<nav class="flex flex-col items-end gap-4">
 				<NavButton
-					href={resolve('/characters')}
+					href={resolve('characters')}
 					title="View your characters"
 					color="preset-filled-secondary-500"
 					full={true}
@@ -130,7 +130,7 @@
 				</NavButton>
 
 				<NavButton
-					href={resolve('/utils')}
+					href={resolve('utils')}
 					title="Random utilities"
 					color="preset-tonal-tertiary"
 					full={true}

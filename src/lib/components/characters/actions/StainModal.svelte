@@ -2,15 +2,15 @@
 	import { untrack } from 'svelte';
 	import { TriangleAlert } from '@lucide/svelte';
 
-	import { BusySubmit } from '$lib/state/busySubmit.svelte';
-	import { stain } from '$lib/api/characterActions';
-	import type { Character } from '$lib/types';
-	import Modal from '$lib/components/ui/Modal.svelte';
-	import ModalActions from '$lib/components/ui/ModalActions.svelte';
-	import BusySpinner from '$lib/components/ui/BusySpinner.svelte';
+	import { BusySubmit } from '#lib/state/busySubmit.svelte.ts';
+	import { stain } from '#lib/api/characterActions.ts';
+	import type { Character } from '#lib/types.ts';
+	import Modal from '#lib/components/ui/Modal.svelte';
+	import ModalActions from '#lib/components/ui/ModalActions.svelte';
+	import BusySpinner from '#lib/components/ui/BusySpinner.svelte';
 	import HumanityBlock from './HumanityBlock.svelte';
-	import Stepper from '$lib/components/ui/Stepper.svelte';
-	import Warning from '$lib/components/ui/Warning.svelte';
+	import Stepper from '#lib/components/ui/Stepper.svelte';
+	import Warning from '#lib/components/ui/Warning.svelte';
 
 	interface ComponentProps {
 		open: boolean;

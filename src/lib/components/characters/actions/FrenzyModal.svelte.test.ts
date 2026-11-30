@@ -2,11 +2,11 @@ import { render, screen, waitFor, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, test, vi } from 'vitest';
 
-import type { Character, Splat } from '$lib/types';
+import type { Character, Splat } from '#lib/types.ts';
 import FrenzyModal from './FrenzyModal.svelte';
 
 const frenzy = vi.hoisted(() => vi.fn());
-vi.mock('$lib/api/characterActions', () => ({ frenzy }));
+vi.mock('#lib/api/characterActions.ts', () => ({ frenzy }));
 
 beforeEach(() => {
 	frenzy.mockReset().mockResolvedValue({

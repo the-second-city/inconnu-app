@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 
-import type { RunnableCommand } from '$lib/docs/commands';
-import type { DocsPage } from '$lib/types';
+import type { RunnableCommand } from '#lib/docs/commands.ts';
+import type { DocsPage } from '#lib/types.ts';
 import { docsHref, pageCommands, renderPage, type LinkedPage } from './render';
 
 // The pages a rendered page can link to, keyed by source file

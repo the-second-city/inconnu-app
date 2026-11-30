@@ -2,21 +2,21 @@ import { render, screen, waitFor, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, test, vi } from 'vitest';
 
-import { signInReturn } from '$lib/state/signInReturn.svelte';
-import { navigate, page } from '$lib/testing/page.svelte';
+import { signInReturn } from '#lib/state/signInReturn.svelte.ts';
+import { navigate, page } from '#lib/testing/page.svelte.ts';
 import DiscordButton from './DiscordButton.svelte';
 
 const signOut = vi.hoisted(() => vi.fn(async (): Promise<string | null> => null));
 const signInWithDiscord = vi.hoisted(() => vi.fn(async (): Promise<string | null> => null));
 const toaster = vi.hoisted(() => ({ error: vi.fn() }));
 const goto = vi.hoisted(() => vi.fn());
-const invalidateAll = vi.hoisted(() => vi.fn());
+const refreshAll = vi.hoisted(() => vi.fn());
 
-vi.mock('$app/state', () => import('$lib/testing/page.svelte'));
-vi.mock('$app/navigation', () => ({ goto, invalidateAll }));
-vi.mock('$app/paths', () => ({ resolve: (path: string) => path }));
-vi.mock('$lib/authClient', () => ({ signOut, signInWithDiscord }));
-vi.mock('$lib/state/toaster', () => ({ toaster }));
+vi.mock('$app/state', () => import('#lib/testing/page.svelte.ts'));
+vi.mock('$app/navigation', () => ({ goto, refreshAll }));
+vi.mock('$app/paths', () => import('#lib/testing/paths.ts'));
+vi.mock('#lib/authClient.ts', () => ({ signOut, signInWithDiscord }));
+vi.mock('#lib/state/toaster.ts', () => ({ toaster }));
 
 const AVATAR = 'https://cdn.discordapp.com/avatars/222/abc.png';
 
@@ -34,7 +34,7 @@ beforeEach(() => {
 	toaster.error.mockReset();
 	signInReturn.path = null;
 	goto.mockReset();
-	invalidateAll.mockReset();
+	refreshAll.mockReset();
 	navigate('/');
 });
 
@@ -104,8 +104,8 @@ test('the menu goes home, then signs out, reloading the session', async () => {
 		return null;
 	});
 	// Reloading the layout's data drops the session
-	invalidateAll.mockImplementation(async () => {
-		order.push('invalidateAll');
+	refreshAll.mockImplementation(async () => {
+		order.push('refreshAll');
 		page.data.session = null;
 	});
 	render(DiscordButton);
@@ -117,7 +117,7 @@ test('the menu goes home, then signs out, reloading the session', async () => {
 	// The header shows the sign-in button at once, without a reload
 	expect(await screen.findByRole('button', { name: 'Sign in to Discord' })).toBeInTheDocument();
 	expect(goto).toHaveBeenCalledWith('/');
-	expect(order).toEqual(['goto', 'signOut', 'invalidateAll']);
+	expect(order).toEqual(['goto', 'signOut', 'refreshAll']);
 });
 
 test('stays signed in when the page keeps them (unsaved changes)', async () => {
@@ -133,7 +133,7 @@ test('stays signed in when the page keeps them (unsaved changes)', async () => {
 
 	await waitFor(() => expect(goto).toHaveBeenCalledWith('/'));
 	expect(signOut).not.toHaveBeenCalled();
-	expect(invalidateAll).not.toHaveBeenCalled();
+	expect(refreshAll).not.toHaveBeenCalled();
 });
 
 test('says so when signing in couldn’t start', async () => {
@@ -164,6 +164,6 @@ test('stays signed in, saying so, when signing out fails', async () => {
 			description: 'Signing out didn’t work.'
 		})
 	);
-	expect(invalidateAll).not.toHaveBeenCalled();
+	expect(refreshAll).not.toHaveBeenCalled();
 	expect(screen.getByRole('button', { name: /Nadia/ })).toBeInTheDocument();
 });

@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { API_KEY, INCONNU_API_URL } from '$env/static/private';
-import { fetchApi } from '$lib/server/api';
+import { API_KEY, INCONNU_API_URL } from '$app/env/private';
+import { fetchApi } from '#lib/server/api.ts';
 
 /** The image types served. Anything else (SVG, HTML) could run script from the app's origin. */
 const IMAGE_TYPES = new Set(['image/png', 'image/jpeg', 'image/gif', 'image/webp', 'image/avif']);

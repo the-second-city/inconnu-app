@@ -1,17 +1,21 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import type { Pathname } from '$app/types';
-	import { resolvePathname } from '$lib/paths';
+	import type { Path } from '$app/types';
+	import { resolvePathname } from '#lib/paths.ts';
 	import type { Snippet } from 'svelte';
 
 	interface ComponentProps {
-		href: Pathname | '/docs'; // /docs is a layout route with no page of its own
+		href: Path | 'docs'; // docs is a layout route with no page of its own
 		title: string;
 		children: Snippet<[]>;
 	}
 	let { href, title, children }: ComponentProps = $props();
 
-	let active = $derived(page.url.pathname.includes(href));
+	// Against the root-relative path: on the server, `resolve()` gives a relative one (`../characters`).
+	// Whole segments only, so `/docs` isn't current on a `/docsearch`
+	let active = $derived(
+		page.url.pathname === `/${href}` || page.url.pathname.startsWith(`/${href}/`)
+	);
 </script>
 
 <!-- resolvePathname() calls resolve(); the rule only recognizes resolve() itself -->
@@ -21,10 +25,8 @@
 	class:active
 	aria-current={active ? 'page' : undefined}
 	href={resolvePathname(href)}
-	{title}
+	{title}>{@render children()}</a
 >
-	{@render children()}
-</a>
 
 <!-- eslint-enable svelte/no-navigation-without-resolve -->
 

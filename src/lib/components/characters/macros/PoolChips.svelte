@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { Minus, Plus, X } from '@lucide/svelte';
 
-	import { KEY_DELIMITER } from '$lib/rules/macros';
-	import { isNumber, pickKey, pickLabel, type PoolPicker } from '$lib/state/poolPicker.svelte';
-	import type { Trait } from '$lib/types';
+	import { KEY_DELIMITER } from '#lib/rules/macros.ts';
+	import { isNumber, pickKey, pickLabel, type PoolPicker } from '#lib/state/poolPicker.svelte.ts';
+	import type { Trait } from '#lib/types.ts';
 
 	interface ComponentProps {
 		picker: PoolPicker;

@@ -4,7 +4,7 @@
  * will save.
  */
 
-import { bloodPotency, isVampiric } from '$lib/rules/vampire';
+import { bloodPotency, isVampiric } from '#lib/rules/vampire.ts';
 
 /** A track of a length with these amounts of damage, as the bot builds it: healthy first, keeping
  * the rightmost boxes when the damage outgrows the track (so Aggravated outlasts Superficial). */

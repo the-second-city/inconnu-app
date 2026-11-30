@@ -1,6 +1,6 @@
-import { error, json } from '@sveltejs/kit';
-import { API_KEY, INCONNU_API_URL } from '$env/static/private';
-import { relay, type RelayOptions } from '$lib/server/relay';
+import { error } from '@sveltejs/kit';
+import { API_KEY, INCONNU_API_URL } from '$app/env/private';
+import { relay, type RelayOptions } from '#lib/server/relay.ts';
 
 /** A character route's endpoint on the Inconnu API, and what its errors say. */
 export interface CharacterRelayOptions extends RelayOptions {
@@ -29,7 +29,7 @@ export const characterRelay =
 	async ({ locals, params, request }: CharacterRequest): Promise<Response> => {
 		const session = await locals.auth();
 		if (!session?.user?.id) {
-			return json({ message: signIn }, { status: 401 });
+			return Response.json({ message: signIn }, { status: 401 });
 		}
 
 		const headers: Record<string, string> = {

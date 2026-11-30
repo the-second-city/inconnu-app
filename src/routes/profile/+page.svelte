@@ -11,7 +11,7 @@
 <div class="card preset-tonal mx-auto space-y-4 p-6">
 	<p>
 		You worked hard on <a
-			href={resolve('/characters')}
+			href={resolve('characters')}
 			title="Browse your characters"
 			class="anchor text-secondary-500">your characters</a
 		>&mdash;don't hide them from the world! You can generate a shareable link in Discord via

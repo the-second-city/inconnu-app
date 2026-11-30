@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 
-import { baneSeverity, remorseDice } from '$lib/rules/remorse';
+import { baneSeverity, remorseDice } from '#lib/rules/remorse.ts';
 
 test.each([
 	[0, 0],

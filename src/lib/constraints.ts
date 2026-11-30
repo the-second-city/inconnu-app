@@ -6,8 +6,8 @@
 
 import { getContext, setContext } from 'svelte';
 
-import { codePointLength, normalize } from '$lib';
-import type { Constraints, Profile } from '$lib/types';
+import { codePointLength, normalize } from '#lib';
+import type { Constraints, Profile } from '#lib/types.ts';
 
 const KEY = Symbol('constraints');
 

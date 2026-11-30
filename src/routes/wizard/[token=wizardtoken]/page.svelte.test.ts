@@ -3,18 +3,18 @@ import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { get } from 'svelte/store';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
-import { creationInfoStore } from '$lib/stores/CreationStore';
-import { TEST_CONSTRAINTS } from '$lib/testing/constraints';
-import type { Constraints, Trait } from '$lib/types';
+import { creationInfoStore } from '#lib/stores/CreationStore.ts';
+import { TEST_CONSTRAINTS } from '#lib/testing/constraints.ts';
+import type { Constraints, Trait } from '#lib/types.ts';
 import Page from './+page.svelte';
 import type { PageData } from './$types';
 
 // Meta reads the page's URL, for its absolute og:image
-vi.mock('$app/state', () => import('$lib/testing/page.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/page.svelte.ts'));
 
 const goto = vi.hoisted(() => vi.fn());
 vi.mock('$app/navigation', () => ({ goto, preloadCode: vi.fn() }));
-vi.mock('$app/paths', () => ({ resolve: (path: string) => path }));
+vi.mock('$app/paths', () => import('#lib/testing/paths.ts'));
 
 // The wizard's API, for creating the character
 const fetchMock = vi.hoisted(() => vi.fn<typeof fetch>());

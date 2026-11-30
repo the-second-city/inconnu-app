@@ -2,12 +2,12 @@ import { render, screen, waitFor, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { expect, test, vi } from 'vitest';
 
-import type { Advantage } from '$lib/types';
+import type { Advantage } from '#lib/types.ts';
 import Advantages from './Advantages.svelte';
 
 // Constraints come from the character page or wizard; these are the bot's
-vi.mock('$lib/constraints', async (original) =>
-	(await import('$lib/testing/constraints')).mockConstraints(original)
+vi.mock('#lib/constraints.ts', async (original) =>
+	(await import('#lib/testing/constraints.ts')).mockConstraints(original)
 );
 
 type User = ReturnType<typeof userEvent.setup>;

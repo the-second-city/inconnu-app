@@ -2,18 +2,18 @@
 	import { untrack } from 'svelte';
 	import { BoneFracture, Flame, Heart, IvBag, Skull } from '@lucide/svelte';
 
-	import { bloodPotency } from '$lib/rules/vampire';
-	import { BusySubmit } from '$lib/state/busySubmit.svelte';
-	import { slake } from '$lib/api/characterActions';
-	import { animalBloodNote, feedingCost, type FeedingCost } from '$lib/rules/feeding';
-	import type { Character } from '$lib/types';
-	import Modal from '$lib/components/ui/Modal.svelte';
-	import ModalActions from '$lib/components/ui/ModalActions.svelte';
-	import BusySpinner from '$lib/components/ui/BusySpinner.svelte';
-	import ChoiceRow from '$lib/components/ui/ChoiceRow.svelte';
+	import { bloodPotency } from '#lib/rules/vampire.ts';
+	import { BusySubmit } from '#lib/state/busySubmit.svelte.ts';
+	import { slake } from '#lib/api/characterActions.ts';
+	import { animalBloodNote, feedingCost, type FeedingCost } from '#lib/rules/feeding.ts';
+	import type { Character } from '#lib/types.ts';
+	import Modal from '#lib/components/ui/Modal.svelte';
+	import ModalActions from '#lib/components/ui/ModalActions.svelte';
+	import BusySpinner from '#lib/components/ui/BusySpinner.svelte';
+	import ChoiceRow from '#lib/components/ui/ChoiceRow.svelte';
 	import HungerDrops from './HungerDrops.svelte';
 	import HungerMeter from './HungerMeter.svelte';
-	import Warning from '$lib/components/ui/Warning.svelte';
+	import Warning from '#lib/components/ui/Warning.svelte';
 
 	interface ComponentProps {
 		open: boolean;

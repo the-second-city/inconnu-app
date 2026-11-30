@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { expect, test } from 'vitest';
 
-import type { CharacterLog, Splat } from '$lib/types';
+import type { CharacterLog, Splat } from '#lib/types.ts';
 import CharLog from './CharLog.svelte';
 
 /** A log with every counter at zero, unless overridden. */

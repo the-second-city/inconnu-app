@@ -1,6 +1,6 @@
 import { error, redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { docsHref, getDocs, readingOrder } from '$lib/server/docs';
+import { docsHref, getDocs, readingOrder } from '#lib/server/docs/index.ts';
 
 export const load: PageServerLoad = async ({ params, parent }) => {
 	await parent(); // The layout reports the docs being unavailable

@@ -2,14 +2,11 @@ import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
-import type { DocsNavItem, DocsNavSection } from '$lib/types';
+import type { DocsNavItem, DocsNavSection } from '#lib/types.ts';
 import DocsNav from './DocsNav.svelte';
 
 // SvelteKit's router isn't running in tests; build docs URLs the same way it would
-vi.mock('$app/paths', () => ({
-	resolve: (_route: string, params?: { path: string }) =>
-		params?.path ? `/docs/${params.path}` : '/docs'
-}));
+vi.mock('$app/paths', () => import('#lib/testing/paths.ts'));
 
 /** A sidebar entry for a docs page. */
 const page = (title: string, path: string, children: DocsNavItem[] = []): DocsNavItem => ({

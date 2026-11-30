@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { Dialog } from '@skeletonlabs/skeleton-svelte';
-	import ClientPortal from '$lib/components/ui/ClientPortal.svelte';
+	import ClientPortal from '#lib/components/ui/ClientPortal.svelte';
 	import { ChevronLeft, ChevronRight, Eye, Scale, Tombstone } from '@lucide/svelte';
 
-	import type { Profile, Splat } from '$lib/types';
-	import { DISCORD_URL } from '$lib/index';
-	import { getConstraints, maxCodeUnits, profileLengthErrors } from '$lib/constraints';
-	import ErrorMessage from '$lib/components/ui/ErrorMessage.svelte';
-	import Markdown from '$lib/components/ui/Markdown.svelte';
+	import type { Profile, Splat } from '#lib/types.ts';
+	import { DISCORD_URL } from '#lib/index.ts';
+	import { getConstraints, maxCodeUnits, profileLengthErrors } from '#lib/constraints.ts';
+	import ErrorMessage from '#lib/components/ui/ErrorMessage.svelte';
+	import Markdown from '#lib/components/ui/Markdown.svelte';
 
 	interface ComponentProps {
 		name: string;

@@ -2,11 +2,11 @@ import { render, screen, waitFor, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, test, vi } from 'vitest';
 
-import type { Character, Splat } from '$lib/types';
+import type { Character, Splat } from '#lib/types.ts';
 import RemorseModal from './RemorseModal.svelte';
 
 const remorse = vi.hoisted(() => vi.fn());
-vi.mock('$lib/api/characterActions', () => ({ remorse }));
+vi.mock('#lib/api/characterActions.ts', () => ({ remorse }));
 
 beforeEach(() => {
 	remorse

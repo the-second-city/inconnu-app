@@ -1,9 +1,9 @@
 /** Frenzy tests, as the bot's `frenzy_roll` makes them. */
 
-import { isSuccess } from '$lib/rules/dice';
-import { baneSeverity } from '$lib/rules/remorse';
-import { bloodPotency } from '$lib/rules/vampire';
-import type { Character, FrenzyPenalty, FrenzyAdvantage } from '$lib/types';
+import { isSuccess } from '#lib/rules/dice.ts';
+import { baneSeverity } from '#lib/rules/remorse.ts';
+import { bloodPotency } from '#lib/rules/vampire.ts';
+import type { Character, FrenzyPenalty, FrenzyAdvantage } from '#lib/types.ts';
 
 /** The Difficulties offered. */
 export const FRENZY_DIFFICULTY = { min: 1, max: 10 };

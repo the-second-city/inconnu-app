@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { countBoxes } from '$lib/rules/damage';
-	import TrackBox from '$lib/components/characters/glyphs/damage/TrackBox.svelte';
+	import { countBoxes } from '#lib/rules/damage.ts';
+	import TrackBox from '#lib/components/characters/glyphs/damage/TrackBox.svelte';
 
 	interface ComponentProps {
 		label: string; // "Health" or "Willpower"

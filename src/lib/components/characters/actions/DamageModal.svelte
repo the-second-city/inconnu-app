@@ -1,17 +1,17 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 
-	import { BusySubmit } from '$lib/state/busySubmit.svelte';
-	import { damage } from '$lib/api/characterActions';
-	import { takeDamage } from '$lib/rules/damage';
-	import type { Character, TrackType } from '$lib/types';
-	import Modal from '$lib/components/ui/Modal.svelte';
-	import ModalActions from '$lib/components/ui/ModalActions.svelte';
-	import BusySpinner from '$lib/components/ui/BusySpinner.svelte';
+	import { BusySubmit } from '#lib/state/busySubmit.svelte.ts';
+	import { damage } from '#lib/api/characterActions.ts';
+	import { takeDamage } from '#lib/rules/damage.ts';
+	import type { Character, TrackType } from '#lib/types.ts';
+	import Modal from '#lib/components/ui/Modal.svelte';
+	import ModalActions from '#lib/components/ui/ModalActions.svelte';
+	import BusySpinner from '#lib/components/ui/BusySpinner.svelte';
 	import DamageTrack from './DamageTrack.svelte';
-	import Stepper from '$lib/components/ui/Stepper.svelte';
-	import AggravatedBox from '$lib/components/characters/glyphs/damage/Aggravated.svelte';
-	import SuperficialBox from '$lib/components/characters/glyphs/damage/Superficial.svelte';
+	import Stepper from '#lib/components/ui/Stepper.svelte';
+	import AggravatedBox from '#lib/components/characters/glyphs/damage/Aggravated.svelte';
+	import SuperficialBox from '#lib/components/characters/glyphs/damage/Superficial.svelte';
 
 	interface ComponentProps {
 		open: boolean;

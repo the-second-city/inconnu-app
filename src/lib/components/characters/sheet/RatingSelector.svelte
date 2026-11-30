@@ -1,10 +1,10 @@
 <script lang="ts">
-	import Popover from '$lib/components/ui/Popover.svelte';
+	import Popover from '#lib/components/ui/Popover.svelte';
 	import { CirclePlus, CircleX, ListPlus } from '@lucide/svelte';
 
 	import { insensitiveSort, normalize, straightenApostrophes } from '../../..';
-	import { getConstraints, maxCodeUnits, nameKey, traitNameError } from '$lib/constraints';
-	import ErrorMessage from '$lib/components/ui/ErrorMessage.svelte';
+	import { getConstraints, maxCodeUnits, nameKey, traitNameError } from '#lib/constraints.ts';
+	import ErrorMessage from '#lib/components/ui/ErrorMessage.svelte';
 	import TraitLine from './TraitLine.svelte';
 
 	interface ComponentProps {

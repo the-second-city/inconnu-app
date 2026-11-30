@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
 
-	import ChoiceRow, { type ChoiceTone } from '$lib/components/ui/ChoiceRow.svelte';
+	import ChoiceRow, { type ChoiceTone } from '#lib/components/ui/ChoiceRow.svelte';
 
 	interface ComponentProps {
 		icon: Component<{ size?: number }>;

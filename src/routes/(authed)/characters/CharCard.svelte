@@ -1,10 +1,10 @@
 <script lang="ts">
-	import Avatar from '$lib/components/ui/Avatar.svelte';
+	import Avatar from '#lib/components/ui/Avatar.svelte';
 	import { EyeOff } from '@lucide/svelte';
 	import { resolve } from '$app/paths';
 
-	import type { CharacterData, Character, PublicCharacter } from '$lib/types';
-	import Markdown from '$lib/components/ui/Markdown.svelte';
+	import type { CharacterData, Character, PublicCharacter } from '#lib/types.ts';
+	import Markdown from '#lib/components/ui/Markdown.svelte';
 	import { hasProfileContent } from '../../../lib';
 
 	interface ComponentProps {
@@ -81,7 +81,7 @@
 	class="{baseCardClasses} hover:scale-101 {hasProfileContent(data.character.profile)
 		? ''
 		: 'opacity-65'}"
-	data-sveltekit-preload-data="off"
+	data-sveltekit-preload-data="false"
 >
 	{@render cardContent()}
 </a>

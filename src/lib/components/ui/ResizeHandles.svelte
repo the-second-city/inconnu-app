@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Edge, FloatingPanel } from '$lib/state/floatingPanel.svelte';
+	import type { Edge, FloatingPanel } from '#lib/state/floatingPanel.svelte.ts';
 
 	interface ComponentProps {
 		floating: FloatingPanel;

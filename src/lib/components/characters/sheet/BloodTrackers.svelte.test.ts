@@ -2,13 +2,13 @@ import { render, screen, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { expect, test, vi } from 'vitest';
 
-import type { Character, Splat } from '$lib/types';
+import type { Character, Splat } from '#lib/types.ts';
 import BloodTrackers from './BloodTrackers.svelte';
-import { PoolPicker, poolPickerContext } from '$lib/state/poolPicker.svelte';
+import { PoolPicker, poolPickerContext } from '#lib/state/poolPicker.svelte.ts';
 
 // Constraints come from the character page or wizard; these are the bot's
-vi.mock('$lib/constraints', async (original) =>
-	(await import('$lib/testing/constraints')).mockConstraints(original)
+vi.mock('#lib/constraints.ts', async (original) =>
+	(await import('#lib/testing/constraints.ts')).mockConstraints(original)
 );
 
 /** A vampire with the given blood fields. */

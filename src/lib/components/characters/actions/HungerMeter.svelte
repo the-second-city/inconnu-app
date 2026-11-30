@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { ClassValue } from 'svelte/elements';
 
-	import EmptyHunger from '$lib/components/characters/glyphs/hunger/Empty.svelte';
-	import FilledHunger from '$lib/components/characters/glyphs/hunger/Filled.svelte';
+	import EmptyHunger from '#lib/components/characters/glyphs/hunger/Empty.svelte';
+	import FilledHunger from '#lib/components/characters/glyphs/hunger/Filled.svelte';
 
 	interface ComponentProps {
 		hunger: number; // The Hunger there is

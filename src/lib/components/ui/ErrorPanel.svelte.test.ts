@@ -4,9 +4,7 @@ import { expect, test, vi } from 'vitest';
 
 import ErrorPanel from './ErrorPanel.svelte';
 
-vi.mock('$app/paths', () => ({
-	resolve: (route: string) => route
-}));
+vi.mock('$app/paths', () => import('#lib/testing/paths.ts'));
 
 test('shows the title, subtitle, and a link home', () => {
 	render(ErrorPanel, { title: 'Not Found', subtitle: 'That post is gone' });

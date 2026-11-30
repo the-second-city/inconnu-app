@@ -1,9 +1,9 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { API_KEY, INCONNU_API_URL } from '$env/static/private';
-import { fetchApi } from '$lib/server/api';
-import { getErrorDetail } from '$lib';
-import type { Changelog } from '$lib/types';
+import { API_KEY, INCONNU_API_URL } from '$app/env/private';
+import { fetchApi } from '#lib/server/api.ts';
+import { getErrorDetail } from '#lib';
+import type { Changelog } from '#lib/types.ts';
 
 export const load: PageServerLoad = async ({ params }) => {
 	const { id } = params;

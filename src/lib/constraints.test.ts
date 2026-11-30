@@ -9,9 +9,9 @@ import {
 	profileLengthErrors,
 	tooLongFields,
 	traitNameError
-} from '$lib/constraints';
-import { TEST_CONSTRAINTS } from '$lib/testing/constraints';
-import type { Constraints } from '$lib/types';
+} from '#lib/constraints.ts';
+import { TEST_CONSTRAINTS } from '#lib/testing/constraints.ts';
+import type { Constraints } from '#lib/types.ts';
 
 test.each([
 	['Nadia', null],

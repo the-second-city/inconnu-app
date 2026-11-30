@@ -3,12 +3,12 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { PATREON_URL } from '$lib';
-	import Avatar from '$lib/components/ui/Avatar.svelte';
+	import { PATREON_URL } from '#lib';
+	import Avatar from '#lib/components/ui/Avatar.svelte';
 	import { Heart, Image, MessageSquare, Sparkles } from '@lucide/svelte';
-	import { creationInfoStore } from '$lib/stores/CreationStore';
-	import type { CreationInfo } from '$lib/stores/CreationStore';
-	import { returnSignInTo } from '$lib/state/signInReturn.svelte';
+	import { creationInfoStore } from '#lib/stores/CreationStore.ts';
+	import type { CreationInfo } from '#lib/stores/CreationStore.ts';
+	import { returnSignInTo } from '#lib/state/signInReturn.svelte.ts';
 
 	let characterInfo = $state<CreationInfo | null>(null);
 	const showSignInWarning = $derived(page.data.session?.user?.id == null);

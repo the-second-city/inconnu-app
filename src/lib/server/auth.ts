@@ -1,12 +1,18 @@
 import { getRequestEvent } from '$app/server';
-import { env } from '$env/dynamic/private';
+import {
+	BETTER_AUTH_SECRET,
+	AUTH_SECRET,
+	BETTER_AUTH_URL,
+	AUTH_DISCORD_ID,
+	AUTH_DISCORD_SECRET
+} from '$app/env/private';
 import { betterAuth, type BetterAuthPlugin, type Session, type User } from 'better-auth';
 import { createAuthMiddleware } from 'better-auth/api';
 import { setSessionCookie } from 'better-auth/cookies';
 import { sveltekitCookies } from 'better-auth/svelte-kit';
 
 /** Where Better Auth's routes live. Auth.js's path, so Discord's redirect URI
- * (`/auth/callback/discord`) still matches. The client uses it too (`$lib/authClient`). */
+ * (`/auth/callback/discord`) still matches. The client uses it too (`#lib/authClient.ts`). */
 export const AUTH_BASE_PATH = '/auth';
 
 const DAY = 24 * 60 * 60; // Seconds
@@ -95,13 +101,13 @@ const slidingSession = (): BetterAuthPlugin => ({
  */
 export const auth = betterAuth({
 	basePath: AUTH_BASE_PATH,
-	secret: env.BETTER_AUTH_SECRET || env.AUTH_SECRET,
+	secret: BETTER_AUTH_SECRET || AUTH_SECRET,
 	session: { expiresIn: SESSION_EXPIRES_IN, updateAge: SESSION_UPDATE_AGE },
-	baseURL: env.BETTER_AUTH_URL || undefined,
+	baseURL: BETTER_AUTH_URL,
 	socialProviders: {
 		discord: {
-			clientId: env.AUTH_DISCORD_ID ?? '',
-			clientSecret: env.AUTH_DISCORD_SECRET ?? '',
+			clientId: AUTH_DISCORD_ID,
+			clientSecret: AUTH_DISCORD_SECRET,
 			// Only the user ID is needed, not the default "identify email"
 			disableDefaultScope: true,
 			scope: ['identify'],

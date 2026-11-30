@@ -2,11 +2,11 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/sve
 import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, test, vi } from 'vitest';
 
-import type { Character, RouseResult, Splat, Trait } from '$lib/types';
+import type { Character, RouseResult, Splat, Trait } from '#lib/types.ts';
 import RouseModal from './RouseModal.svelte';
 
 const rouse = vi.hoisted(() => vi.fn());
-vi.mock('$lib/api/characterActions', () => ({ rouse }));
+vi.mock('#lib/api/characterActions.ts', () => ({ rouse }));
 
 /** A character of the given splat, Blood Potency, and traits, at Hunger 2. */
 const character = (splat: Splat = 'vampire', potency = 2, traits: Trait[] = []): Character => ({

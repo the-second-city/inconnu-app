@@ -1,6 +1,6 @@
 import { expect, test, vi } from 'vitest';
 
-vi.mock('$app/paths', () => ({ resolve: (path: string) => path }));
+vi.mock('$app/paths', () => import('#lib/testing/paths.ts'));
 
 const { localPath } = await import('./paths');
 

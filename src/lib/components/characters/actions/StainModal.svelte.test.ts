@@ -2,13 +2,13 @@ import { render, screen, waitFor, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, test, vi } from 'vitest';
 
-import type { Character } from '$lib/types';
+import type { Character } from '#lib/types.ts';
 import StainModal from './StainModal.svelte';
 
 const stain = vi.hoisted(() => vi.fn());
-vi.mock('$lib/api/characterActions', () => ({ stain }));
+vi.mock('#lib/api/characterActions.ts', () => ({ stain }));
 // No busy delay: the work's own promise decides when it's done
-vi.mock('$lib/state/busy', () => ({ atLeast: <T>(work: Promise<T>): Promise<T> => work }));
+vi.mock('#lib/state/busy.ts', () => ({ atLeast: <T>(work: Promise<T>): Promise<T> => work }));
 
 beforeEach(() => {
 	stain.mockReset().mockResolvedValue({ result: null });

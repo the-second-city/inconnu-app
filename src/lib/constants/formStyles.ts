@@ -1,5 +1,5 @@
 /**
- * Centralized form styling (validation limits come from the bot: see `$lib/constraints`)
+ * Centralized form styling (validation limits come from the bot: see `#lib/constraints.ts`)
  * Used across wizard, character editing, and other form pages
  */
 

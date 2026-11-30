@@ -2,9 +2,9 @@
 	import { fade, slide } from 'svelte/transition';
 	import { Pencil, Trash2, Undo2 } from '@lucide/svelte';
 
-	import { getPoolPicker } from '$lib/state/poolPicker.svelte';
-	import { getSheetHighlight } from '$lib/state/sheetHighlight.svelte';
-	import type { Character, Macro } from '$lib/types';
+	import { getPoolPicker } from '#lib/state/poolPicker.svelte.ts';
+	import { getSheetHighlight } from '#lib/state/sheetHighlight.svelte.ts';
+	import type { Character, Macro } from '#lib/types.ts';
 	import MacroCard from './MacroCard.svelte';
 
 	interface ComponentProps {

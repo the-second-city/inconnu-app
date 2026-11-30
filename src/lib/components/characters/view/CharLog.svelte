@@ -12,16 +12,16 @@
 	import { onMount, type Component } from 'svelte';
 
 	import { parseApiDate } from '../../..';
-	import { isVampiric } from '$lib/rules/vampire';
-	import Popover from '$lib/components/ui/Popover.svelte';
-	import TrackBox from '$lib/components/characters/glyphs/damage/TrackBox.svelte';
+	import { isVampiric } from '#lib/rules/vampire.ts';
+	import Popover from '#lib/components/ui/Popover.svelte';
+	import TrackBox from '#lib/components/characters/glyphs/damage/TrackBox.svelte';
 	import type {
 		CharacterLog,
 		CharacterLogCounter,
 		CharacterLogStat,
 		CharacterLogTrack,
 		Splat
-	} from '$lib/types';
+	} from '#lib/types.ts';
 
 	interface ComponentProps {
 		log: CharacterLog;

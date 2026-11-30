@@ -3,18 +3,15 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, test, vi } from 'vitest';
 
 import MacroForm from './MacroForm.svelte';
-import { PoolPicker, pickLabel, poolPickerContext } from '$lib/state/poolPicker.svelte';
-import type { Character, Macro, Splat } from '$lib/types';
+import { PoolPicker, pickLabel, poolPickerContext } from '#lib/state/poolPicker.svelte.ts';
+import type { Character, Macro, Splat } from '#lib/types.ts';
 
-vi.mock('$app/paths', () => ({
-	resolve: (route: string, params: Record<string, string>) =>
-		route.replace(/\[(\w+)=\w+\]/g, (_, name: string) => params[name])
-}));
-vi.mock('$lib/constraints', async (original) =>
-	(await import('$lib/testing/constraints')).mockConstraints(original)
+vi.mock('$app/paths', () => import('#lib/testing/paths.ts'));
+vi.mock('#lib/constraints.ts', async (original) =>
+	(await import('#lib/testing/constraints.ts')).mockConstraints(original)
 );
 // No busy delay: the save's own promise decides when it's done
-vi.mock('$lib/state/busy', () => ({ atLeast: <T>(work: Promise<T>): Promise<T> => work }));
+vi.mock('#lib/state/busy.ts', () => ({ atLeast: <T>(work: Promise<T>): Promise<T> => work }));
 
 const fetchMock = vi.hoisted(() => vi.fn<typeof fetch>());
 vi.stubGlobal('fetch', fetchMock);

@@ -5,12 +5,12 @@
 	import { resolve } from '$app/paths';
 	import type { PageData } from './$types';
 
-	import { DOCS_CARD_CLASSES } from '$lib/constants/docsStyles';
-	import Meta from '$lib/components/layout/Meta.svelte';
-	import DocsNav from '$lib/components/docs/DocsNav.svelte';
-	import CommandCard from '$lib/components/docs/CommandCard.svelte';
-	import type { RunnableCommand } from '$lib/docs/commands';
-	import { copyExamples } from '$lib/docs/examples';
+	import { DOCS_CARD_CLASSES } from '#lib/constants/docsStyles.ts';
+	import Meta from '#lib/components/layout/Meta.svelte';
+	import DocsNav from '#lib/components/docs/DocsNav.svelte';
+	import CommandCard from '#lib/components/docs/CommandCard.svelte';
+	import type { RunnableCommand } from '#lib/docs/commands.ts';
+	import { copyExamples } from '#lib/docs/examples.ts';
 
 	let { data }: { data: PageData } = $props();
 

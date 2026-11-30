@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 
-import { hungerRiseChance, percent } from '$lib/rules/rouse';
+import { hungerRiseChance, percent } from '#lib/rules/rouse.ts';
 
 test.each([
 	// [count, reroll, chance]

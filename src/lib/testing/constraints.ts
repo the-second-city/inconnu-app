@@ -1,5 +1,5 @@
-import type * as ConstraintsModule from '$lib/constraints';
-import type { Constraints } from '$lib/types';
+import type * as ConstraintsModule from '#lib/constraints.ts';
+import type { Constraints } from '#lib/types.ts';
 
 /** The bot's constraints, as its `GET /constraints` serves them, for tests. */
 export const TEST_CONSTRAINTS: Constraints = {
@@ -53,10 +53,10 @@ export const TEST_CONSTRAINTS: Constraints = {
 };
 
 /**
- * A `vi.mock('$lib/constraints', ...)` factory: the real module, but `getConstraints()` gives
+ * A `vi.mock('#lib/constraints.ts', ...)` factory: the real module, but `getConstraints()` gives
  * `TEST_CONSTRAINTS`, as if the character page or wizard had provided them. Import it inside the
  * factory, since `vi.mock` is hoisted above imports:
- * `vi.mock('$lib/constraints', async (original) => (await import('$lib/testing/constraints')).mockConstraints(original))`
+ * `vi.mock('#lib/constraints.ts', async (original) => (await import('#lib/testing/constraints.ts')).mockConstraints(original))`
  */
 export const mockConstraints = async (
 	importOriginal: () => Promise<typeof ConstraintsModule>

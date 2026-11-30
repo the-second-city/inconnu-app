@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/svelte';
 import { expect, test } from 'vitest';
 
-import type { Experience, ExperienceEntry } from '$lib/types';
+import type { Experience, ExperienceEntry } from '#lib/types.ts';
 import CharExperience from './CharExperience.svelte';
 
 /** An experience entry, an unspent award unless overridden. */

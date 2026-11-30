@@ -1,5 +1,5 @@
 import type { RequestHandler } from './$types';
-import { characterRelay } from '$lib/server/characterRelay';
+import { characterRelay } from '#lib/server/characterRelay.ts';
 
 /**
  * Make a frenzy test: relays `{ difficulty, penalty, bonus, advantages }` to the Inconnu API's

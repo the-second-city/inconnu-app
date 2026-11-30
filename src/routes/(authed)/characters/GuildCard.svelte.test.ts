@@ -1,12 +1,10 @@
 import { render, screen } from '@testing-library/svelte';
 import { expect, test, vi } from 'vitest';
 
-import type { Guild } from '$lib/types';
+import type { Guild } from '#lib/types.ts';
 import GuildCard from './GuildCard.svelte';
 
-vi.mock('$app/paths', () => ({
-	resolve: (_route: string, params: { guild: string }) => `/characters/guild/${params.guild}`
-}));
+vi.mock('$app/paths', () => import('#lib/testing/paths.ts'));
 
 /** A guild with `count` characters. */
 const guild = (count: number | null): Guild => ({

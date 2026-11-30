@@ -3,18 +3,18 @@
 	import { untrack } from 'svelte';
 	import { Droplets, Flame, Mouth } from '@lucide/svelte';
 
-	import { frenzyPool } from '$lib/rules/frenzy';
-	import { bloodPotency } from '$lib/rules/vampire';
-	import { getConstraints } from '$lib/constraints';
-	import { getPoolPicker } from '$lib/state/poolPicker.svelte';
-	import type { Character } from '$lib/types';
+	import { frenzyPool } from '#lib/rules/frenzy.ts';
+	import { bloodPotency } from '#lib/rules/vampire.ts';
+	import { getConstraints } from '#lib/constraints.ts';
+	import { getPoolPicker } from '#lib/state/poolPicker.svelte.ts';
+	import type { Character } from '#lib/types.ts';
 
-	import Card from '$lib/components/ui/Card.svelte';
-	import EmptyHunger from '$lib/components/characters/glyphs/hunger/Empty.svelte';
-	import FilledHunger from '$lib/components/characters/glyphs/hunger/Filled.svelte';
+	import Card from '#lib/components/ui/Card.svelte';
+	import EmptyHunger from '#lib/components/characters/glyphs/hunger/Empty.svelte';
+	import FilledHunger from '#lib/components/characters/glyphs/hunger/Filled.svelte';
 	import MenuAction from './MenuAction.svelte';
 	import PipSelector, { type PipState } from './PipSelector.svelte';
-	import Popover from '$lib/components/ui/Popover.svelte';
+	import Popover from '#lib/components/ui/Popover.svelte';
 	import { CLICKABLE } from './clickable';
 	import TrackerRow from './TrackerRow.svelte';
 

@@ -1,7 +1,7 @@
-import { error, json } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { API_KEY, INCONNU_API_URL } from '$env/static/private';
-import { relay } from '$lib/server/relay';
+import { API_KEY, INCONNU_API_URL } from '$app/env/private';
+import { relay } from '#lib/server/relay.ts';
 
 /** The Inconnu API's wizard endpoint for a token. */
 const wizardUrl = (token: string): string =>
@@ -24,12 +24,12 @@ export const GET: RequestHandler = async ({ params }) => {
 
 	const data = await response.json();
 	// The relay's headers, but not its Content-Length, which counts the body without `expires_in`
-	// (`json()` keeps one it's given, and the browser would get the body cut short)
+	// (`Response.json()` keeps one it's given, and the browser would get the body cut short)
 	const headers = new Headers(response.headers);
 	headers.delete('Content-Length');
 	const expiresIn = Date.parse(data.expires_at) - Date.now();
-	if (isNaN(expiresIn)) return json(data, { headers }); // A bot without it
-	return json({ ...data, expires_in: expiresIn }, { headers });
+	if (isNaN(expiresIn)) return Response.json(data, { headers }); // A bot without it
+	return Response.json({ ...data, expires_in: expiresIn }, { headers });
 };
 
 export const POST: RequestHandler = async ({ params, request }) => {

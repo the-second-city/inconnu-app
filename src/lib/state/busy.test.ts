@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
-import { atLeast, BUSY_DELAY } from '$lib/state/busy';
+import { atLeast, BUSY_DELAY } from '#lib/state/busy.ts';
 
 beforeEach(() => {
 	vi.useFakeTimers();

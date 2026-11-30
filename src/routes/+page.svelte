@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { DISCORD_URL, INSTALL_URL, PATREON_URL } from '$lib';
-	import Ankh from '$lib/components/layout/Ankh.svelte';
-	import DiscordIcon from '$lib/components/layout/DiscordIcon.svelte';
-	import Meta from '$lib/components/layout/Meta.svelte';
+	import { DISCORD_URL, INSTALL_URL, PATREON_URL } from '#lib';
+	import Ankh from '#lib/components/layout/Ankh.svelte';
+	import DiscordIcon from '#lib/components/layout/DiscordIcon.svelte';
+	import Meta from '#lib/components/layout/Meta.svelte';
 
 	const premiumLinkClasses = 'text-primary-300 font-semibold underline hover:no-underline';
 </script>

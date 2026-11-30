@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, test, vi, type Mock } from 'vitest';
 
 import { isSupporter, refusedForPremium, showUpsell, upsell } from './premium.svelte';
 
-vi.mock('$app/paths', () => ({ resolve: (route: string) => route }));
+vi.mock('$app/paths', () => import('#lib/testing/paths.ts'));
 
 let fetchMock: Mock<typeof fetch>;
 

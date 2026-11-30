@@ -20,7 +20,7 @@
 	<div class="mt-3 flex gap-3">
 		<a
 			class="btn preset-outlined-primary-500 text-xl hover:brightness-125"
-			href={resolve('/wizard')}
+			href={resolve('wizard')}
 			title="View character creation instructions"
 		>
 			Start Over

@@ -2,9 +2,9 @@
 	import { CircleAlert, Crosshair, DropletOff, Droplets, Sparkles, Target } from '@lucide/svelte';
 	import type { Component } from 'svelte';
 
-	import { plural } from '$lib';
-	import { missingLabel, resolvePool } from '$lib/rules/macros';
-	import type { Character, Macro } from '$lib/types';
+	import { plural } from '#lib';
+	import { missingLabel, resolvePool } from '#lib/rules/macros.ts';
+	import type { Character, Macro } from '#lib/types.ts';
 	import DiceCount from './DiceCount.svelte';
 	import PoolText from './PoolText.svelte';
 

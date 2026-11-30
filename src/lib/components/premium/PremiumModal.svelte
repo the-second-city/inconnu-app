@@ -3,7 +3,7 @@
 
 	import { resolve } from '$app/paths';
 	import { PATREON_URL } from '../..';
-	import Modal from '$lib/components/ui/Modal.svelte';
+	import Modal from '#lib/components/ui/Modal.svelte';
 
 	interface ComponentProps {
 		open: boolean;

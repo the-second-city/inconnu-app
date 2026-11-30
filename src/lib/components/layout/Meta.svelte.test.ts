@@ -1,10 +1,10 @@
 import { render } from '@testing-library/svelte';
 import { afterEach, expect, test, vi } from 'vitest';
 
-import { navigate } from '$lib/testing/page.svelte';
+import { navigate } from '#lib/testing/page.svelte.ts';
 import Meta from './Meta.svelte';
 
-vi.mock('$app/state', () => import('$lib/testing/page.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/page.svelte.ts'));
 
 afterEach(() => {
 	document.head.innerHTML = '';

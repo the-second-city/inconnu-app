@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 
-import { editBody, saveErrors, type CharacterEdit } from '$lib/api/characterEdit';
-import type { Character, Splat } from '$lib/types';
+import { editBody, saveErrors, type CharacterEdit } from '#lib/api/characterEdit.ts';
+import type { Character, Splat } from '#lib/types.ts';
 
 /** A character of the given splat, with the fields edit mode sends. */
 const character = (splat: Splat = 'vampire', fields: Partial<Character> = {}): Character => ({

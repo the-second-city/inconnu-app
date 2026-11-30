@@ -2,13 +2,13 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/sve
 import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, test, vi } from 'vitest';
 
-import type { Character } from '$lib/types';
+import type { Character } from '#lib/types.ts';
 import SlakeModal from './SlakeModal.svelte';
 
 const slake = vi.hoisted(() => vi.fn());
-vi.mock('$lib/api/characterActions', () => ({ slake }));
+vi.mock('#lib/api/characterActions.ts', () => ({ slake }));
 // No busy delay: the work's own promise decides when it's done
-vi.mock('$lib/state/busy', () => ({ atLeast: <T>(work: Promise<T>): Promise<T> => work }));
+vi.mock('#lib/state/busy.ts', () => ({ atLeast: <T>(work: Promise<T>): Promise<T> => work }));
 
 beforeEach(() => {
 	slake.mockReset().mockResolvedValue({ result: { frenzy: false } });

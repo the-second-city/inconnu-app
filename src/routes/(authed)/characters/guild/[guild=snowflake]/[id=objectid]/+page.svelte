@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { invalidate } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import type { Pathname } from '$app/types';
-	import { CHARACTER_DEPENDENCY, watchCharacter } from '$lib/api/liveUpdates';
-	import type { CharacterData, Character, Constraints, PublicCharacter } from '$lib/types';
+	import type { Path } from '$app/types';
+	import { CHARACTER_DEPENDENCY, watchCharacter } from '#lib/api/liveUpdates.ts';
+	import type { CharacterData, Character, Constraints, PublicCharacter } from '#lib/types.ts';
 	import CharacterPage from './CharacterPage.svelte';
-	import PublicCharacterView from '$lib/components/characters/view/PublicCharacterView.svelte';
+	import PublicCharacterView from '#lib/components/characters/view/PublicCharacterView.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -35,7 +35,7 @@
 		});
 	});
 
-	const backUrl: Pathname = $derived(`/characters/guild/${characterData.guild.id}` as const);
+	const backUrl: Path = $derived(`characters/guild/${characterData.guild.id}` as const);
 
 	// The tracker actions. Anyone with full access (the owner or a Storyteller, the only viewers of
 	// this page's full view) may deal damage; Rouse and Mend are for the character's owner, or for an

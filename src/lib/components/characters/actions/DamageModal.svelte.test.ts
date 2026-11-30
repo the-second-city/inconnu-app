@@ -2,13 +2,13 @@ import { render, screen, waitFor, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, test, vi } from 'vitest';
 
-import type { Character, TrackType } from '$lib/types';
+import type { Character, TrackType } from '#lib/types.ts';
 import DamageModal from './DamageModal.svelte';
 
 const damage = vi.hoisted(() => vi.fn());
-vi.mock('$lib/api/characterActions', () => ({ damage }));
+vi.mock('#lib/api/characterActions.ts', () => ({ damage }));
 // No busy delay: the work's own promise decides when it's done
-vi.mock('$lib/state/busy', () => ({ atLeast: <T>(work: Promise<T>): Promise<T> => work }));
+vi.mock('#lib/state/busy.ts', () => ({ atLeast: <T>(work: Promise<T>): Promise<T> => work }));
 
 beforeEach(() => {
 	damage.mockReset().mockResolvedValue({ result: null });

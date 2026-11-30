@@ -7,8 +7,8 @@
 import { expect, vi } from 'vitest';
 import { render, screen, waitFor, type RenderResult } from '@testing-library/svelte';
 
-import type { Character, Guild } from '$lib/types';
-import { TEST_CONSTRAINTS } from '$lib/testing/constraints';
+import type { Character, Guild } from '#lib/types.ts';
+import { TEST_CONSTRAINTS } from '#lib/testing/constraints.ts';
 import CharacterPage from './CharacterPage.svelte';
 
 /**

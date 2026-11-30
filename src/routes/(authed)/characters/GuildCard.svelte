@@ -1,7 +1,7 @@
 <script lang="ts">
-	import Avatar from '$lib/components/ui/Avatar.svelte';
+	import Avatar from '#lib/components/ui/Avatar.svelte';
 	import { resolve } from '$app/paths';
-	import type { Guild } from '$lib/types';
+	import type { Guild } from '#lib/types.ts';
 
 	interface ComponentProps {
 		guild: Guild;

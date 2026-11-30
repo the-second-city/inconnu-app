@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/svelte';
 import { expect, test } from 'vitest';
 
 import MacroCard from './MacroCard.svelte';
-import type { Character, Macro } from '$lib/types';
+import type { Character, Macro } from '#lib/types.ts';
 
 /** A vampire with Strength 4 and Brawl 3 (Kindred). */
 const CHARACTER: Character = {

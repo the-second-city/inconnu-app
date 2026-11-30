@@ -1,10 +1,10 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { API_KEY, INCONNU_API_URL } from '$env/static/private';
-import { fetchApi } from '$lib/server/api';
-import type { CharacterData } from '$lib/types';
-import { CHARACTER_DEPENDENCY } from '$lib/api/liveUpdates';
-import { getConstraints } from '$lib/server/constraints';
+import { API_KEY, INCONNU_API_URL } from '$app/env/private';
+import { fetchApi } from '#lib/server/api.ts';
+import type { CharacterData } from '#lib/types.ts';
+import { CHARACTER_DEPENDENCY } from '#lib/api/liveUpdates.ts';
+import { getConstraints } from '#lib/server/constraints.ts';
 
 export const load: PageServerLoad = async ({ depends, params, parent }) => {
 	// Live updates rerun this when the character changes

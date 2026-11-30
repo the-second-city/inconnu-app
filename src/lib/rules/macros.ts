@@ -1,9 +1,9 @@
 /** Roll macros' pools, read as the bot rolls them. */
-import { plural } from '$lib';
-import { nameKey } from '$lib/constraints';
-import { baneSeverity } from '$lib/rules/remorse';
-import { bloodPotency, isVampiric, powerBonus } from '$lib/rules/vampire';
-import type { Character, Macro } from '$lib/types';
+import { plural } from '#lib';
+import { nameKey } from '#lib/constraints.ts';
+import { baneSeverity } from '#lib/rules/remorse.ts';
+import { bloodPotency, isVampiric, powerBonus } from '#lib/rules/vampire.ts';
+import type { Character, Macro } from '#lib/types.ts';
 
 /** The separator between a pool token's trait and its specialties ("Brawl.Kindred"). */
 export const KEY_DELIMITER = '.';

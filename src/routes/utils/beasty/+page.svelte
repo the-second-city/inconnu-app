@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { ClipboardCheck, LoaderCircle } from '@lucide/svelte';
 
-	import Card from '$lib/components/ui/Card.svelte';
-	import Meta from '$lib/components/layout/Meta.svelte';
+	import Card from '#lib/components/ui/Card.svelte';
+	import Meta from '#lib/components/layout/Meta.svelte';
 
 	let input = $state('');
 	let justCopied = $state(false);
