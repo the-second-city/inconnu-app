@@ -3,20 +3,20 @@
 	import { untrack } from 'svelte';
 	import { Droplets, Flame, Ghost, HandFist, RefreshCcw } from '@lucide/svelte';
 
-	import { bloodPotency } from '$lib/rules/vampire';
-	import { atLeast, wait } from '$lib/state/busy';
-	import { rouse } from '$lib/api/characterActions';
-	import { hungerRiseChance, percent } from '$lib/rules/rouse';
-	import type { Character, RouseResult } from '$lib/types';
-	import Modal from '$lib/components/ui/Modal.svelte';
-	import ModalActions from '$lib/components/ui/ModalActions.svelte';
-	import ChoiceRow from '$lib/components/ui/ChoiceRow.svelte';
+	import { bloodPotency } from '#lib/rules/vampire.ts';
+	import { atLeast, wait } from '#lib/state/busy.ts';
+	import { rouse } from '#lib/api/characterActions.ts';
+	import { hungerRiseChance, percent } from '#lib/rules/rouse.ts';
+	import type { Character, RouseResult } from '#lib/types.ts';
+	import Modal from '#lib/components/ui/Modal.svelte';
+	import ModalActions from '#lib/components/ui/ModalActions.svelte';
+	import ChoiceRow from '#lib/components/ui/ChoiceRow.svelte';
 	import CountdownRing from './CountdownRing.svelte';
 	import RollingDice from './RollingDice.svelte';
-	import ToggleCard from '$lib/components/ui/ToggleCard.svelte';
+	import ToggleCard from '#lib/components/ui/ToggleCard.svelte';
 	import DiceHandoff from './DiceHandoff.svelte';
 	import HungerMeter from './HungerMeter.svelte';
-	import Warning from '$lib/components/ui/Warning.svelte';
+	import Warning from '#lib/components/ui/Warning.svelte';
 	import HumanityBlock from './HumanityBlock.svelte';
 
 	interface ComponentProps {

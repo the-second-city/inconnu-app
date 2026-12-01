@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { getConstraints } from '$lib/constraints';
+	import { getConstraints } from '#lib/constraints.ts';
 	import { Minimize2 } from '@lucide/svelte';
 
-	import { orList, plural } from '$lib';
-	import { missingLabel, type ResolvedPool } from '$lib/rules/macros';
-	import type { PoolPicker } from '$lib/state/poolPicker.svelte';
-	import type { Trait } from '$lib/types';
-	import Stepper from '$lib/components/ui/Stepper.svelte';
+	import { orList, plural } from '#lib';
+	import { missingLabel, type ResolvedPool } from '#lib/rules/macros.ts';
+	import type { PoolPicker } from '#lib/state/poolPicker.svelte.ts';
+	import type { Trait } from '#lib/types.ts';
+	import Stepper from '#lib/components/ui/Stepper.svelte';
 	import DiceCount from './DiceCount.svelte';
 	import PoolChips from './PoolChips.svelte';
 	import {

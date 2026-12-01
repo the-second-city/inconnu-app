@@ -2,20 +2,20 @@
 	import { capitalize, orList } from '../../..';
 	import { untrack } from 'svelte';
 	import { Bandage, Droplets, HandFist, HeartPlus } from '@lucide/svelte';
-	import { isVampiric } from '$lib/rules/vampire';
-	import Popover from '$lib/components/ui/Popover.svelte';
+	import { isVampiric } from '#lib/rules/vampire.ts';
+	import Popover from '#lib/components/ui/Popover.svelte';
 
-	import { mendAmount } from '$lib/rules/damage';
-	import { getConstraints } from '$lib/constraints';
-	import { getPoolPicker } from '$lib/state/poolPicker.svelte';
-	import type { Character, TrackType } from '$lib/types';
+	import { mendAmount } from '#lib/rules/damage.ts';
+	import { getConstraints } from '#lib/constraints.ts';
+	import { getPoolPicker } from '#lib/state/poolPicker.svelte.ts';
+	import type { Character, TrackType } from '#lib/types.ts';
 
 	import MenuAction from './MenuAction.svelte';
-	import Stepper from '$lib/components/ui/Stepper.svelte';
-	import AggravatedBox from '$lib/components/characters/glyphs/damage/Aggravated.svelte';
-	import SuperficialBox from '$lib/components/characters/glyphs/damage/Superficial.svelte';
-	import HaleBox from '$lib/components/characters/glyphs/damage/Hale.svelte';
-	import TrackBox from '$lib/components/characters/glyphs/damage/TrackBox.svelte';
+	import Stepper from '#lib/components/ui/Stepper.svelte';
+	import AggravatedBox from '#lib/components/characters/glyphs/damage/Aggravated.svelte';
+	import SuperficialBox from '#lib/components/characters/glyphs/damage/Superficial.svelte';
+	import HaleBox from '#lib/components/characters/glyphs/damage/Hale.svelte';
+	import TrackBox from '#lib/components/characters/glyphs/damage/TrackBox.svelte';
 	import { CLICKABLE } from './clickable';
 	import TrackerRow from './TrackerRow.svelte';
 

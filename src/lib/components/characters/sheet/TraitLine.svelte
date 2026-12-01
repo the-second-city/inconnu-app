@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	import { getPoolPicker } from '$lib/state/poolPicker.svelte';
-	import { getSheetHighlight } from '$lib/state/sheetHighlight.svelte';
+	import { getPoolPicker } from '#lib/state/poolPicker.svelte.ts';
+	import { getSheetHighlight } from '#lib/state/sheetHighlight.svelte.ts';
 	import PickableTrait from './PickableTrait.svelte';
 
 	interface ComponentProps {

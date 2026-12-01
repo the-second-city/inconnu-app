@@ -3,17 +3,17 @@
 	import { untrack } from 'svelte';
 	import { Eclipse } from '@lucide/svelte';
 
-	import { bloodPotency } from '$lib/rules/vampire';
-	import { wait } from '$lib/state/busy';
-	import { remorse } from '$lib/api/characterActions';
-	import { successesLast } from '$lib/rules/dice';
-	import { baneSeverity, remorseDice } from '$lib/rules/remorse';
-	import type { Character, RemorseResult } from '$lib/types';
-	import { RollInPlace } from '$lib/state/rollInPlace.svelte';
-	import Modal from '$lib/components/ui/Modal.svelte';
-	import ModalActions from '$lib/components/ui/ModalActions.svelte';
+	import { bloodPotency } from '#lib/rules/vampire.ts';
+	import { wait } from '#lib/state/busy.ts';
+	import { remorse } from '#lib/api/characterActions.ts';
+	import { successesLast } from '#lib/rules/dice.ts';
+	import { baneSeverity, remorseDice } from '#lib/rules/remorse.ts';
+	import type { Character, RemorseResult } from '#lib/types.ts';
+	import { RollInPlace } from '#lib/state/rollInPlace.svelte.ts';
+	import Modal from '#lib/components/ui/Modal.svelte';
+	import ModalActions from '#lib/components/ui/ModalActions.svelte';
 	import RollingDice from './RollingDice.svelte';
-	import ToggleCard from '$lib/components/ui/ToggleCard.svelte';
+	import ToggleCard from '#lib/components/ui/ToggleCard.svelte';
 	import HumanityBlock from './HumanityBlock.svelte';
 
 	interface ComponentProps {

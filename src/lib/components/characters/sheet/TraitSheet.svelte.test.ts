@@ -1,12 +1,12 @@
 import { render, screen, type RenderResult } from '@testing-library/svelte';
 import { expect, test, vi } from 'vitest';
 
-import type { Splat, Trait } from '$lib/types';
+import type { Splat, Trait } from '#lib/types.ts';
 import TraitSheet from './TraitSheet.svelte';
 
 // Constraints come from the character page or wizard; these are the bot's
-vi.mock('$lib/constraints', async (original) =>
-	(await import('$lib/testing/constraints')).mockConstraints(original)
+vi.mock('#lib/constraints.ts', async (original) =>
+	(await import('#lib/testing/constraints.ts')).mockConstraints(original)
 );
 
 /** A trait without specialties. */

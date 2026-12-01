@@ -1,4 +1,4 @@
-import type { CommandChoice, CommandOption, SlashCommand } from '$lib/types';
+import type { CommandChoice, CommandOption, SlashCommand } from '#lib/types.ts';
 
 /** A command that runs, rather than a group: `/roll`, or `/character display`. */
 export interface RunnableCommand {

@@ -1,5 +1,5 @@
 import type { RequestHandler } from './$types';
-import { characterRelay } from '$lib/server/characterRelay';
+import { characterRelay } from '#lib/server/characterRelay.ts';
 
 /** The macro's path on the Inconnu API, by its current name. */
 const action = ({ name }: Record<string, string>): string => `macros/${encodeURIComponent(name)}`;

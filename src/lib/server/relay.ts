@@ -1,4 +1,3 @@
-import { json } from '@sveltejs/kit';
 import { fetchApi, type ApiFailure } from './api';
 
 /** How a route names itself in logs, and what it tells the browser when the API can't answer. */
@@ -29,16 +28,16 @@ export const relay = async (
 
 		if (upstream.status === 401) {
 			console.error(`${label}: the Inconnu API refused the API key`);
-			return json({ message: unavailable }, { status: 502 });
+			return Response.json({ message: unavailable }, { status: 502 });
 		}
 
 		// Statuses like 204 can't carry a body
 		if (!body) {
 			return new Response(null, { status: upstream.status, headers });
 		}
-		return json(JSON.parse(body), { status: upstream.status, headers });
+		return Response.json(JSON.parse(body), { status: upstream.status, headers });
 	} catch (err) {
 		console.error(`${label}: bad response from the Inconnu API;`, err);
-		return json({ message: unavailable }, { status: 502 });
+		return Response.json({ message: unavailable }, { status: 502 });
 	}
 };

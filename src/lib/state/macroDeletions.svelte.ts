@@ -6,9 +6,9 @@
 
 import { SvelteSet } from 'svelte/reactivity';
 
-import { deleteMacro } from '$lib/api/macros';
-import { BusySubmit } from '$lib/state/busySubmit.svelte';
-import type { Macro } from '$lib/types';
+import { deleteMacro } from '#lib/api/macros.ts';
+import { BusySubmit } from '#lib/state/busySubmit.svelte.ts';
+import type { Macro } from '#lib/types.ts';
 
 export class MacroDeletions {
 	/** The names of the macros marked for deletion. */

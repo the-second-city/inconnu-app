@@ -10,7 +10,7 @@
 	let { title, description, image = '/favicon.png', type }: Props = $props();
 
 	// Open Graph needs an absolute URL: link previews (Discord's among them) skip a relative one
-	const imageUrl = $derived(new URL(image, page.url).href);
+	const imageUrl = $derived(new URL(image, page.url.href).href);
 </script>
 
 <svelte:head>

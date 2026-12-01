@@ -2,23 +2,22 @@ import { render, screen, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, test, vi } from 'vitest';
 
-import type { Character, CharacterData, PublicCharacter } from '$lib/types';
-import { navigate } from '$lib/testing/page.svelte';
-import { TEST_CONSTRAINTS } from '$lib/testing/constraints';
+import type { Character, CharacterData, PublicCharacter } from '#lib/types.ts';
+import { navigate } from '#lib/testing/page.svelte.ts';
+import { TEST_CONSTRAINTS } from '#lib/testing/constraints.ts';
 import Page from './+page.svelte';
 import type { PageProps } from './$types';
 
-vi.mock('$app/state', () => import('$lib/testing/page.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/page.svelte.ts'));
 const invalidate = vi.hoisted(() => vi.fn());
 const watchCharacter = vi.hoisted(() => vi.fn<(url: string, onChange: () => void) => () => void>());
-vi.mock('$app/paths', () => ({
-	// Fills in the route's params, as `[id=objectid]` → the `id` param
-	resolve: (route: string, params: Record<string, string> = {}) =>
-		route.replace(/\[(\w+)(=\w+)?\]/g, (_, name: string) => params[name])
-}));
+vi.mock('$app/paths', () => import('#lib/testing/paths.ts'));
 vi.mock('$app/navigation', () => ({ goto: vi.fn(), invalidate, beforeNavigate: () => {} }));
 // EventSource doesn't exist in jsdom; `liveUpdates.test.ts` tests the watcher itself
-vi.mock('$lib/api/liveUpdates', () => ({ CHARACTER_DEPENDENCY: 'app:character', watchCharacter }));
+vi.mock('#lib/api/liveUpdates.ts', () => ({
+	CHARACTER_DEPENDENCY: 'app:character',
+	watchCharacter
+}));
 
 /** Full character data for a mortal with the given ID and name. */
 const characterData = (id: string, name: string): CharacterData => ({

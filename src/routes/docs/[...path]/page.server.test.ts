@@ -1,6 +1,6 @@
 import { expect, test, vi } from 'vitest';
 
-import type { Docs } from '$lib/server/docs';
+import type { Docs } from '#lib/server/docs/index.ts';
 import { load } from './+page.server';
 
 const DOCS: Docs = {
@@ -23,11 +23,11 @@ const DOCS: Docs = {
 	redirects: { 'old/page': 'quickstart#rolling' }
 };
 
-vi.mock('$lib/server/docs', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/server/docs')>()),
+vi.mock('#lib/server/docs/index.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/server/docs/index.ts')>()),
 	getDocs: async () => DOCS
 }));
-vi.mock('$env/static/private', () => ({ API_KEY: 'test-key', INCONNU_API_URL: 'http://api' }));
+vi.mock('$app/env/private', () => ({ API_KEY: 'test-key', INCONNU_API_URL: 'http://api' }));
 
 /** Run the page's load function for a docs path. */
 const loadPath = (path: string): ReturnType<typeof load> => {

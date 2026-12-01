@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { Info } from '@lucide/svelte';
-	import Popover from '$lib/components/ui/Popover.svelte';
+	import Popover from '#lib/components/ui/Popover.svelte';
 
-	import Card from '$lib/components/ui/Card.svelte';
-	import Meta from '$lib/components/layout/Meta.svelte';
-	import { FORM_CLASSES } from '$lib/constants/formStyles';
+	import Card from '#lib/components/ui/Card.svelte';
+	import Meta from '#lib/components/layout/Meta.svelte';
+	import { FORM_CLASSES } from '#lib/constants/formStyles.ts';
 	import {
 		calculate,
 		MAX_HUNGER,
@@ -12,7 +12,7 @@
 		STRATEGIES,
 		type Probabilities,
 		type Strategy
-	} from '$lib/rules/probability';
+	} from '#lib/rules/probability.ts';
 
 	// Anything smaller displays as 0.00%, so we hide it, as the bot does
 	const DISPLAY_MIN = 0.00005;

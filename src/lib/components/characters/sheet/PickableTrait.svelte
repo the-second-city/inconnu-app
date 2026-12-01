@@ -3,8 +3,8 @@
 	import { fade } from 'svelte/transition';
 	import { Check } from '@lucide/svelte';
 
-	import type { PoolPicker } from '$lib/state/poolPicker.svelte';
-	import ClientPortal from '$lib/components/ui/ClientPortal.svelte';
+	import type { PoolPicker } from '#lib/state/poolPicker.svelte.ts';
+	import ClientPortal from '#lib/components/ui/ClientPortal.svelte';
 
 	interface ComponentProps {
 		picker: PoolPicker;

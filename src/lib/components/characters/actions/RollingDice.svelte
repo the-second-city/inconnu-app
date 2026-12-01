@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { isSuccess } from '$lib/rules/dice';
+	import { isSuccess } from '#lib/rules/dice.ts';
 
 	interface ComponentProps {
 		faces: (number | null)[]; // Each die's number, or null while it's a blank face

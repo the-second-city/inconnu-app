@@ -1,5 +1,5 @@
-import { atLeast } from '$lib/state/busy';
-import type { ActionOutcome } from '$lib/api/characterActions';
+import { atLeast } from '#lib/state/busy.ts';
+import type { ActionOutcome } from '#lib/api/characterActions.ts';
 
 /**
  * A modal's submit, as Slake, Apply Stains, and Take Damage do it: a spinner in place of the

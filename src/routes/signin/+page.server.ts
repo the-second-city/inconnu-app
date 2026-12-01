@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
-import { localPath } from '$lib/paths';
+import { localPath } from '#lib/paths.ts';
 import type { PageServerLoad } from './$types';
 
 /**

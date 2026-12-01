@@ -14,53 +14,53 @@
 		Zap
 	} from '@lucide/svelte';
 
-	import { andList, cleanName } from '$lib';
+	import { andList, cleanName } from '#lib';
 	import {
 		characterNameError,
 		profileLengthErrors,
 		setConstraints,
 		tooLongFields
-	} from '$lib/constraints';
+	} from '#lib/constraints.ts';
 
 	import { beforeNavigate, goto, invalidate } from '$app/navigation';
-	import { CHARACTER_DEPENDENCY } from '$lib/api/liveUpdates';
+	import { CHARACTER_DEPENDENCY } from '#lib/api/liveUpdates.ts';
 	import { resolve } from '$app/paths';
-	import { atLeast } from '$lib/state/busy';
+	import { atLeast } from '#lib/state/busy.ts';
 	import {
 		editBody,
 		saveErrors,
 		type CharacterEdit,
 		type SaveErrors
-	} from '$lib/api/characterEdit';
+	} from '#lib/api/characterEdit.ts';
 	import { page } from '$app/state';
-	import type { Pathname } from '$app/types';
-	import type { Character, Constraints, Guild, OwnerData, TrackType } from '$lib/types';
-	import ClientPortal from '$lib/components/ui/ClientPortal.svelte';
-	import Modal from '$lib/components/ui/Modal.svelte';
-	import ModalActions from '$lib/components/ui/ModalActions.svelte';
+	import type { Path } from '$app/types';
+	import type { Character, Constraints, Guild, OwnerData, TrackType } from '#lib/types.ts';
+	import ClientPortal from '#lib/components/ui/ClientPortal.svelte';
+	import Modal from '#lib/components/ui/Modal.svelte';
+	import ModalActions from '#lib/components/ui/ModalActions.svelte';
 	import CharacterSheet from './CharacterSheet.svelte';
-	import CharHeader from '$lib/components/characters/view/CharHeader.svelte';
-	import CharProfile from '$lib/components/characters/view/CharProfile.svelte';
-	import CharLog from '$lib/components/characters/view/CharLog.svelte';
-	import CharExperience from '$lib/components/characters/view/CharExperience.svelte';
-	import RouseModal from '$lib/components/characters/actions/RouseModal.svelte';
-	import MendModal from '$lib/components/characters/actions/MendModal.svelte';
-	import DamageModal from '$lib/components/characters/actions/DamageModal.svelte';
-	import SlakeModal from '$lib/components/characters/actions/SlakeModal.svelte';
-	import StainModal from '$lib/components/characters/actions/StainModal.svelte';
-	import RemorseModal from '$lib/components/characters/actions/RemorseModal.svelte';
-	import FrenzyModal from '$lib/components/characters/actions/FrenzyModal.svelte';
+	import CharHeader from '#lib/components/characters/view/CharHeader.svelte';
+	import CharProfile from '#lib/components/characters/view/CharProfile.svelte';
+	import CharLog from '#lib/components/characters/view/CharLog.svelte';
+	import CharExperience from '#lib/components/characters/view/CharExperience.svelte';
+	import RouseModal from '#lib/components/characters/actions/RouseModal.svelte';
+	import MendModal from '#lib/components/characters/actions/MendModal.svelte';
+	import DamageModal from '#lib/components/characters/actions/DamageModal.svelte';
+	import SlakeModal from '#lib/components/characters/actions/SlakeModal.svelte';
+	import StainModal from '#lib/components/characters/actions/StainModal.svelte';
+	import RemorseModal from '#lib/components/characters/actions/RemorseModal.svelte';
+	import FrenzyModal from '#lib/components/characters/actions/FrenzyModal.svelte';
 	import MacroPanel, {
 		isFormView,
 		type MacroPanelView
-	} from '$lib/components/characters/macros/MacroPanel.svelte';
-	import PremiumModal from '$lib/components/premium/PremiumModal.svelte';
-	import { isSupporter, refusedForPremium, showUpsell, upsell } from '$lib/state/premium.svelte';
-	import { PoolPicker, setPoolPicker } from '$lib/state/poolPicker.svelte';
-	import { prefersReducedMotion } from '$lib/state/fadeSwitch.svelte';
-	import { SheetHighlight, setSheetHighlight } from '$lib/state/sheetHighlight.svelte';
-	import { macrosUsing } from '$lib/rules/macros';
-	import { toaster } from '$lib/state/toaster';
+	} from '#lib/components/characters/macros/MacroPanel.svelte';
+	import PremiumModal from '#lib/components/premium/PremiumModal.svelte';
+	import { isSupporter, refusedForPremium, showUpsell, upsell } from '#lib/state/premium.svelte.ts';
+	import { PoolPicker, setPoolPicker } from '#lib/state/poolPicker.svelte.ts';
+	import { prefersReducedMotion } from '#lib/state/fadeSwitch.svelte.ts';
+	import { SheetHighlight, setSheetHighlight } from '#lib/state/sheetHighlight.svelte.ts';
+	import { macrosUsing } from '#lib/rules/macros.ts';
+	import { toaster } from '#lib/state/toaster.ts';
 
 	interface ComponentProps {
 		character: Character;
@@ -68,7 +68,7 @@
 		guild: Guild;
 		owner?: OwnerData | null;
 		spc?: boolean;
-		backUrl?: Pathname;
+		backUrl?: Path;
 		editable?: boolean; // Shows the edit buttons
 		actionable?: boolean; // Clicking a damage track offers its actions (Take Damage)
 		ownerActions?: boolean; // Plus Rouse, Mend, Slake, Remorse and Frenzy (the owner, or a Storyteller for an SPC)
@@ -147,7 +147,7 @@
 		// An aborted navigation (say, a quick second click) leaves the tab as the URL has it.
 		// The URL is the current page's own path or just a hash, so there's no route to resolve.
 		// eslint-disable-next-line svelte/no-navigation-without-resolve
-		goto(url, { replaceState: true, noScroll: true, keepFocus: true }).catch(() => {});
+		goto(url, { replace: true, reset: false }).catch(() => {});
 	};
 
 	// A hash that names no tab (or the default tab) shows the default tab, so drop it from the

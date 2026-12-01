@@ -7,9 +7,9 @@
 
 import { getContext, setContext } from 'svelte';
 
-import { nameKey } from '$lib/constraints';
-import { KEY_DELIMITER, resolvePool, type PoolTerm } from '$lib/rules/macros';
-import type { Character, Trait } from '$lib/types';
+import { nameKey } from '#lib/constraints.ts';
+import { KEY_DELIMITER, resolvePool, type PoolTerm } from '#lib/rules/macros.ts';
+import type { Character, Trait } from '#lib/types.ts';
 
 /** A picked trait, its specialty (null for none), and whether it's subtracted (a flaw, say). */
 export interface TraitPick {

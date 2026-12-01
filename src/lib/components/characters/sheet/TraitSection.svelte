@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Trait } from '$lib/types';
+	import type { Trait } from '#lib/types.ts';
 	import TraitColumn from './TraitColumn.svelte';
 
 	type Direction = 'horizontal' | 'vertical';

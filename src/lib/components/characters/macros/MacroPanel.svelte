@@ -14,15 +14,15 @@
 	import { fade, fly } from 'svelte/transition';
 	import { Ban, Loader2, Pencil, Plus, SaveCheck, X, Trash2, Zap } from '@lucide/svelte';
 
-	import { FadeSwitch, prefersReducedMotion } from '$lib/state/fadeSwitch.svelte';
-	import { FloatingPanel } from '$lib/state/floatingPanel.svelte';
-	import { MacroDeletions } from '$lib/state/macroDeletions.svelte';
-	import { getPoolPicker } from '$lib/state/poolPicker.svelte';
-	import type { Character, Macro } from '$lib/types';
-	import BusySpinner from '$lib/components/ui/BusySpinner.svelte';
-	import ScrollArea from '$lib/components/ui/ScrollArea.svelte';
-	import ResizeHandles from '$lib/components/ui/ResizeHandles.svelte';
-	import SheetHandle from '$lib/components/ui/SheetHandle.svelte';
+	import { FadeSwitch, prefersReducedMotion } from '#lib/state/fadeSwitch.svelte.ts';
+	import { FloatingPanel } from '#lib/state/floatingPanel.svelte.ts';
+	import { MacroDeletions } from '#lib/state/macroDeletions.svelte.ts';
+	import { getPoolPicker } from '#lib/state/poolPicker.svelte.ts';
+	import type { Character, Macro } from '#lib/types.ts';
+	import BusySpinner from '#lib/components/ui/BusySpinner.svelte';
+	import ScrollArea from '#lib/components/ui/ScrollArea.svelte';
+	import ResizeHandles from '#lib/components/ui/ResizeHandles.svelte';
+	import SheetHandle from '#lib/components/ui/SheetHandle.svelte';
 	import MacroForm from './MacroForm.svelte';
 	import MacroList from './MacroList.svelte';
 

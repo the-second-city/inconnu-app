@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { Character, TrackType } from '$lib/types';
+	import type { Character, TrackType } from '#lib/types.ts';
 
-	import Card from '$lib/components/ui/Card.svelte';
+	import Card from '#lib/components/ui/Card.svelte';
 	import Tracker from './Tracker.svelte';
 	import Humanity from './Humanity.svelte';
 

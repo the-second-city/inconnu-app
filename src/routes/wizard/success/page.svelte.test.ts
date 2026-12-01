@@ -1,16 +1,13 @@
 import { render, screen } from '@testing-library/svelte';
 import { beforeEach, expect, test, vi } from 'vitest';
 
-import { signInReturn } from '$lib/state/signInReturn.svelte';
-import { creationInfoStore, type CreationInfo } from '$lib/stores/CreationStore';
+import { signInReturn } from '#lib/state/signInReturn.svelte.ts';
+import { creationInfoStore, type CreationInfo } from '#lib/stores/CreationStore.ts';
 import Page from './+page.svelte';
 
-vi.mock('$app/state', () => import('$lib/testing/page.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/page.svelte.ts'));
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
-vi.mock('$app/paths', () => ({
-	resolve: (route: string, params: Record<string, string> = {}) =>
-		route.replace(/\[(\w+)(=\w+)?\]/g, (_, name: string) => params[name])
-}));
+vi.mock('$app/paths', () => import('#lib/testing/paths.ts'));
 
 /** What the bot answered for a created character, from a supporter or not. */
 const created = (supporter: boolean): CreationInfo => ({
@@ -44,10 +41,10 @@ test("the header's sign-in goes to the new character, which signing in would oth
 	creationInfoStore.set(created(false));
 	const { unmount } = render(Page);
 
-	expect(signInReturn.path).toBe('/(authed)/characters/guild/111/abc123');
+	expect(signInReturn.path).toBe('/characters/guild/111/abc123');
 	expect(screen.getByRole('link', { name: /View now/ })).toHaveAttribute(
 		'href',
-		'/(authed)/characters/guild/111/abc123'
+		'/characters/guild/111/abc123'
 	);
 
 	unmount();

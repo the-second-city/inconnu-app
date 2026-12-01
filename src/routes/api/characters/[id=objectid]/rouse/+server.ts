@@ -1,5 +1,5 @@
 import type { RequestHandler } from './$types';
-import { characterRelay } from '$lib/server/characterRelay';
+import { characterRelay } from '#lib/server/characterRelay.ts';
 
 /**
  * Make Rouse checks: relays `{ count, reroll, oblivion_stains }` to the Inconnu API's

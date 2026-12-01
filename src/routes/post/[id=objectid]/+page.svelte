@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import Avatar from '$lib/components/ui/Avatar.svelte';
+	import Avatar from '#lib/components/ui/Avatar.svelte';
 	import { ExternalLink } from '@lucide/svelte';
 
 	import { onMount } from 'svelte';
-	import { isHttpsUrl, parseApiDate } from '$lib';
-	import type { Changelog } from '$lib/types';
-	import Markdown from '$lib/components/ui/Markdown.svelte';
-	import DiffView from '$lib/components/ui/DiffView.svelte';
-	import Meta from '$lib/components/layout/Meta.svelte';
+	import { isHttpsUrl, parseApiDate } from '#lib';
+	import type { Changelog } from '#lib/types.ts';
+	import Markdown from '#lib/components/ui/Markdown.svelte';
+	import DiffView from '#lib/components/ui/DiffView.svelte';
+	import Meta from '#lib/components/layout/Meta.svelte';
 
 	const changelog: Changelog = page.data.changelog;
 

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, test, vi, type Mock } from 'vitest';
 
 import { GET } from './+server';
 
-vi.mock('$env/static/private', () => ({ API_KEY: 'test-key', INCONNU_API_URL: 'http://api' }));
+vi.mock('$app/env/private', () => ({ API_KEY: 'test-key', INCONNU_API_URL: 'http://api' }));
 
 let fetchMock: Mock<typeof fetch>;
 

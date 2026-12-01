@@ -1,8 +1,8 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { API_KEY, INCONNU_API_URL } from '$env/static/private';
-import { fetchApi } from '$lib/server/api';
-import type { GuildChars } from '$lib/types';
+import { API_KEY, INCONNU_API_URL } from '$app/env/private';
+import { fetchApi } from '#lib/server/api.ts';
+import type { GuildChars } from '#lib/types.ts';
 
 export const load: PageServerLoad = async ({ params, parent }) => {
 	const { session } = await parent();

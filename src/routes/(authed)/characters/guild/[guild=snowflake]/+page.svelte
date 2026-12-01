@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
-	import Avatar from '$lib/components/ui/Avatar.svelte';
+	import Avatar from '#lib/components/ui/Avatar.svelte';
 	import { ChevronLeft } from '@lucide/svelte';
-	import type { CharacterData, Guild } from '$lib/types';
+	import type { CharacterData, Guild } from '#lib/types.ts';
 	import CharCard from '../../CharCard.svelte';
 	import CharacterGrid from '../../CharacterGrid.svelte';
 
@@ -16,7 +16,7 @@
 </svelte:head>
 
 <div class="mb-4 flex items-center gap-2">
-	<a href={resolve('/characters')} class="opacity-60 transition-opacity hover:opacity-100">
+	<a href={resolve('characters')} class="opacity-60 transition-opacity hover:opacity-100">
 		<ChevronLeft size={32} />
 	</a>
 	<h1 class="h1 flex items-center gap-4 font-black">

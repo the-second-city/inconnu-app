@@ -3,8 +3,8 @@ import userEvent from '@testing-library/user-event';
 import { expect, test } from 'vitest';
 
 import PoolChips from './PoolChips.svelte';
-import { PoolPicker } from '$lib/state/poolPicker.svelte';
-import type { Trait } from '$lib/types';
+import { PoolPicker } from '#lib/state/poolPicker.svelte.ts';
+import type { Trait } from '#lib/types.ts';
 
 /** A trait of the type, rated 2. */
 const trait = (name: string, type: string): Trait => ({ name, rating: 2, type, subtraits: [] });

@@ -2,11 +2,11 @@ import { render, screen, waitFor, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, test, vi } from 'vitest';
 
-import type { Character, MendResult, Splat } from '$lib/types';
+import type { Character, MendResult, Splat } from '#lib/types.ts';
 import MendModal from './MendModal.svelte';
 
 const mend = vi.hoisted(() => vi.fn());
-vi.mock('$lib/api/characterActions', () => ({ mend }));
+vi.mock('#lib/api/characterActions.ts', () => ({ mend }));
 
 /** A character of the given splat with Superficial and Aggravated Health damage, at Hunger 2. */
 const character = (splat: Splat = 'vampire'): Character => ({

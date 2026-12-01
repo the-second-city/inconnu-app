@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 
-import { countSuccesses, difficultyName, isSuccess, successesLast } from '$lib/rules/dice';
+import { countSuccesses, difficultyName, isSuccess, successesLast } from '#lib/rules/dice.ts';
 
 test.each([
 	[1, false],

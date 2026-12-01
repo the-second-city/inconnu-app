@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { FORM_CLASSES } from '$lib/constants/formStyles';
+	import { FORM_CLASSES } from '#lib/constants/formStyles.ts';
 
 	interface ComponentProps {
 		label: string;

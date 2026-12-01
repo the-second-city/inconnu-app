@@ -3,7 +3,7 @@
 	import { onMount } from 'svelte';
 
 	import { parseApiDate } from '../../..';
-	import type { Experience, ExperienceEntry } from '$lib/types';
+	import type { Experience, ExperienceEntry } from '#lib/types.ts';
 
 	interface ComponentProps {
 		experience: Experience;

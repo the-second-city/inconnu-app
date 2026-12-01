@@ -1,13 +1,13 @@
 <script lang="ts">
-	import Popover from '$lib/components/ui/Popover.svelte';
+	import Popover from '#lib/components/ui/Popover.svelte';
 	import { CirclePlus, CircleX } from '@lucide/svelte';
 
-	import type { Advantage, AdvantageType } from '$lib/types';
+	import type { Advantage, AdvantageType } from '#lib/types.ts';
 
-	import Card from '$lib/components/ui/Card.svelte';
+	import Card from '#lib/components/ui/Card.svelte';
 
 	import { normalize, straightenApostrophes } from '../../..';
-	import { getConstraints, traitNameError } from '$lib/constraints';
+	import { getConstraints, traitNameError } from '#lib/constraints.ts';
 
 	interface ComponentProps {
 		advantages: Advantage[];

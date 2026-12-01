@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/svelte';
 import { beforeEach, expect, test, vi } from 'vitest';
 
-import type { Guild, OwnerData } from '$lib/types';
+import type { Guild, OwnerData } from '#lib/types.ts';
 import CharHeader from './CharHeader.svelte';
 
 const page = vi.hoisted(() => ({
@@ -9,9 +9,7 @@ const page = vi.hoisted(() => ({
 }));
 
 vi.mock('$app/state', () => ({ page }));
-vi.mock('$app/paths', () => ({
-	resolve: (route: string) => route
-}));
+vi.mock('$app/paths', () => import('#lib/testing/paths.ts'));
 
 const GUILD: Guild = { id: '111', name: 'Camarilla of Chicago', icon: null, count: null };
 const OWNER: OwnerData = { id: '333', name: 'Lodin', icon: null };
@@ -69,7 +67,7 @@ test('has no metadata line without a guild, owner, or SPC flag', () => {
 });
 
 test('links back when given somewhere to go', () => {
-	render(CharHeader, { name: 'Nadia', images: [], guild: null, backUrl: '/characters' });
+	render(CharHeader, { name: 'Nadia', images: [], guild: null, backUrl: 'characters' });
 
 	expect(screen.getByRole('link')).toHaveAttribute('href', '/characters');
 });

@@ -1,5 +1,5 @@
 import type { RequestHandler } from './$types';
-import { characterRelay } from '$lib/server/characterRelay';
+import { characterRelay } from '#lib/server/characterRelay.ts';
 
 /**
  * Slake Hunger: relays `{ amount }` to the Inconnu API's `POST /characters/{id}/slake`, which slakes

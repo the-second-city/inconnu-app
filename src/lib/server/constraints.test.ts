@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, expect, test, vi, type Mock } from 'vitest';
 
-import { TEST_CONSTRAINTS } from '$lib/testing/constraints';
-import type { Constraints } from '$lib/types';
+import { TEST_CONSTRAINTS } from '#lib/testing/constraints.ts';
+import type { Constraints } from '#lib/types.ts';
 
-vi.mock('$env/static/private', () => ({ API_KEY: 'test-key', INCONNU_API_URL: 'http://api' }));
+vi.mock('$app/env/private', () => ({ API_KEY: 'test-key', INCONNU_API_URL: 'http://api' }));
 
 /** A response from the bot's /constraints endpoint. */
 const ok = (body: Constraints = TEST_CONSTRAINTS): Response => Response.json(body);

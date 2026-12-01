@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import type { CharacterData } from '$lib/types';
-	import PublicCharacterView from '$lib/components/characters/view/PublicCharacterView.svelte';
-	import Meta from '$lib/components/layout/Meta.svelte';
+	import type { CharacterData } from '#lib/types.ts';
+	import PublicCharacterView from '#lib/components/characters/view/PublicCharacterView.svelte';
+	import Meta from '#lib/components/layout/Meta.svelte';
 
 	const characterData: CharacterData = page.data.characterData;
 	// The first image, or else the site's

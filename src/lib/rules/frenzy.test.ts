@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 
 import { dreamRerolled, frenzyPool, penaltyDice } from './frenzy';
-import type { Character, FrenzyPenalty, FrenzyAdvantage } from '$lib/types';
+import type { Character, FrenzyPenalty, FrenzyAdvantage } from '#lib/types.ts';
 
 /** A vampire with a Willpower track, Humanity, and Blood Potency. */
 const character = (willpower: string, humanity: number, potency = 3): Character => ({

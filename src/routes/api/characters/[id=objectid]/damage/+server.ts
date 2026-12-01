@@ -1,5 +1,5 @@
 import type { RequestHandler } from './$types';
-import { characterRelay } from '$lib/server/characterRelay';
+import { characterRelay } from '#lib/server/characterRelay.ts';
 
 /**
  * Deal damage: relays `{ track, superficial, aggravated }` to the Inconnu API's

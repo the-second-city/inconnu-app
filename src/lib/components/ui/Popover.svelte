@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { Popover as SkeletonPopover, type PopoverRootProps } from '@skeletonlabs/skeleton-svelte';
-	import ClientPortal from '$lib/components/ui/ClientPortal.svelte';
+	import ClientPortal from '#lib/components/ui/ClientPortal.svelte';
 
 	interface ComponentProps {
 		/** Whether the popover is open; bind to control it */

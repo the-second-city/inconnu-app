@@ -3,13 +3,13 @@
 
 	import { CirclePlus, CircleX } from '@lucide/svelte';
 
-	import type { Trait } from '$lib/types';
+	import type { Trait } from '#lib/types.ts';
 	import { normalize, straightenApostrophes } from '../../..';
-	import { getConstraints, maxCodeUnits, nameKey, traitNameError } from '$lib/constraints';
-	import { getTraitOrder } from '$lib/data/trait-order';
+	import { getConstraints, maxCodeUnits, nameKey, traitNameError } from '#lib/constraints.ts';
+	import { getTraitOrder } from '#lib/data/trait-order.ts';
 
-	import Card from '$lib/components/ui/Card.svelte';
-	import ErrorMessage from '$lib/components/ui/ErrorMessage.svelte';
+	import Card from '#lib/components/ui/Card.svelte';
+	import ErrorMessage from '#lib/components/ui/ErrorMessage.svelte';
 	import TraitSelector from './TraitSelector.svelte';
 
 	interface ComponentProps {

@@ -2,12 +2,17 @@ import { render, screen, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
-import { calculate, STRATEGIES, type Probabilities, type Strategy } from '$lib/rules/probability';
+import {
+	calculate,
+	STRATEGIES,
+	type Probabilities,
+	type Strategy
+} from '#lib/rules/probability.ts';
 
 import Page from './+page.svelte';
 
 // Meta reads the page's URL, for its absolute og:image
-vi.mock('$app/state', () => import('$lib/testing/page.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/page.svelte.ts'));
 
 const STORAGE_KEY = 'probability-inputs';
 

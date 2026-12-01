@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { signInWithDiscord } from '$lib/authClient';
-	import { localPath } from '$lib/paths';
-	import Ankh from '$lib/components/layout/Ankh.svelte';
-	import Meta from '$lib/components/layout/Meta.svelte';
-	import Warning from '$lib/components/ui/Warning.svelte';
-	import DiscordIcon from '$lib/components/layout/DiscordIcon.svelte';
+	import { signInWithDiscord } from '#lib/authClient.ts';
+	import { localPath } from '#lib/paths.ts';
+	import Ankh from '#lib/components/layout/Ankh.svelte';
+	import Meta from '#lib/components/layout/Meta.svelte';
+	import Warning from '#lib/components/ui/Warning.svelte';
+	import DiscordIcon from '#lib/components/layout/DiscordIcon.svelte';
 	import { DoorOpen } from '@lucide/svelte';
 
 	// Only a path on this site, as Better Auth would refuse any other

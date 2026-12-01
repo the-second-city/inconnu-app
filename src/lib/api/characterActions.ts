@@ -5,7 +5,7 @@
  */
 
 import { resolve } from '$app/paths';
-import { refusedForPremium, showUpsell, SUPPORTERS_ONLY } from '$lib/state/premium.svelte';
+import { refusedForPremium, showUpsell, SUPPORTERS_ONLY } from '#lib/state/premium.svelte.ts';
 import type {
 	AmountRequest,
 	DamageRequest,
@@ -18,7 +18,7 @@ import type {
 	RouseRequest,
 	RouseResult,
 	SlakeResult
-} from '$lib/types';
+} from '#lib/types.ts';
 
 /** An action's outcome: its result, or why it failed, for the user. */
 export type ActionOutcome<T> = { result: T; error?: never } | { result?: never; error: string };

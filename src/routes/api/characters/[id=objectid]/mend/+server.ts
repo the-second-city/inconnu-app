@@ -1,5 +1,5 @@
 import type { RequestHandler } from './$types';
-import { characterRelay } from '$lib/server/characterRelay';
+import { characterRelay } from '#lib/server/characterRelay.ts';
 
 /**
  * Heal damage: relays `{ type: "superficial" | "aggravated", track: "health" | "willpower" }` to the Inconnu API's

@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import type { LayoutServerLoad } from './$types';
-import { getDocs } from '$lib/server/docs';
+import { getDocs } from '#lib/server/docs/index.ts';
 
 export const load: LayoutServerLoad = async () => {
 	try {

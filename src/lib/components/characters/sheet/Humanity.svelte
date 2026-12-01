@@ -2,20 +2,20 @@
 	import { capitalize, orList } from '../../..';
 	import { HandHeart, HeartCrack } from '@lucide/svelte';
 
-	import Popover from '$lib/components/ui/Popover.svelte';
+	import Popover from '#lib/components/ui/Popover.svelte';
 
-	import { remorseDice } from '$lib/rules/remorse';
-	import { getConstraints } from '$lib/constraints';
-	import type { Character } from '$lib/types';
+	import { remorseDice } from '#lib/rules/remorse.ts';
+	import { getConstraints } from '#lib/constraints.ts';
+	import type { Character } from '#lib/types.ts';
 
-	import Empty from '$lib/components/characters/glyphs/humanity/Empty.svelte';
-	import Filled from '$lib/components/characters/glyphs/humanity/Filled.svelte';
-	import Stain from '$lib/components/characters/glyphs/humanity/Stain.svelte';
-	import Degeneration from '$lib/components/characters/glyphs/humanity/Degeneration.svelte';
+	import Empty from '#lib/components/characters/glyphs/humanity/Empty.svelte';
+	import Filled from '#lib/components/characters/glyphs/humanity/Filled.svelte';
+	import Stain from '#lib/components/characters/glyphs/humanity/Stain.svelte';
+	import Degeneration from '#lib/components/characters/glyphs/humanity/Degeneration.svelte';
 	import { CLICKABLE } from './clickable';
 	import TrackerRow from './TrackerRow.svelte';
 	import MenuAction from './MenuAction.svelte';
-	import Stepper from '$lib/components/ui/Stepper.svelte';
+	import Stepper from '#lib/components/ui/Stepper.svelte';
 
 	interface ComponentProps {
 		character: Character;

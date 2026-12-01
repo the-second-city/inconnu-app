@@ -1,24 +1,29 @@
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
 	import type { PageData } from './$types';
-	import { isVampiric } from '$lib/rules/vampire';
-	import type { Range, Trait, Splat } from '$lib/types';
+	import { isVampiric } from '#lib/rules/vampire.ts';
+	import type { Range, Trait, Splat } from '#lib/types.ts';
 	import { goto, preloadCode } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import Avatar from '$lib/components/ui/Avatar.svelte';
+	import Avatar from '#lib/components/ui/Avatar.svelte';
 	import { Loader2 } from '@lucide/svelte';
-	import TraitSheet from '$lib/components/characters/sheet/TraitSheet.svelte';
-	import RatingSelector from '$lib/components/characters/sheet/RatingSelector.svelte';
-	import Card from '$lib/components/ui/Card.svelte';
-	import Selector from '$lib/components/ui/Selector.svelte';
-	import ErrorMessage from '$lib/components/ui/ErrorMessage.svelte';
-	import { FORM_CLASSES } from '$lib/constants/formStyles';
-	import { creationInfoStore } from '$lib/stores/CreationStore';
-	import { cleanName, normalize, getErrorDetail } from '$lib';
-	import { characterNameError, lengthError, maxCodeUnits, setConstraints } from '$lib/constraints';
-	import Meta from '$lib/components/layout/Meta.svelte';
-	import Modal from '$lib/components/ui/Modal.svelte';
-	import ModalActions from '$lib/components/ui/ModalActions.svelte';
+	import TraitSheet from '#lib/components/characters/sheet/TraitSheet.svelte';
+	import RatingSelector from '#lib/components/characters/sheet/RatingSelector.svelte';
+	import Card from '#lib/components/ui/Card.svelte';
+	import Selector from '#lib/components/ui/Selector.svelte';
+	import ErrorMessage from '#lib/components/ui/ErrorMessage.svelte';
+	import { FORM_CLASSES } from '#lib/constants/formStyles.ts';
+	import { creationInfoStore } from '#lib/stores/CreationStore.ts';
+	import { cleanName, normalize, getErrorDetail } from '#lib';
+	import {
+		characterNameError,
+		lengthError,
+		maxCodeUnits,
+		setConstraints
+	} from '#lib/constraints.ts';
+	import Meta from '#lib/components/layout/Meta.svelte';
+	import Modal from '#lib/components/ui/Modal.svelte';
+	import ModalActions from '#lib/components/ui/ModalActions.svelte';
 	import { TimerOff } from '@lucide/svelte';
 	import WizardCountdown from './WizardCountdown.svelte';
 
@@ -31,7 +36,7 @@
 	// replaced it meanwhile, the navigation would fall back to a full page load, losing the
 	// creation info (held in memory) and leaving the user on the home page
 	onMount(() => {
-		preloadCode(resolve('/wizard/success'));
+		preloadCode('/wizard/success');
 	});
 	// The form starts from the wizard's traits, then owns them
 	let traits = $state<Trait[]>(untrack(() => data.traits));
@@ -182,7 +187,7 @@
 			});
 
 			created = true;
-			goto(resolve('/wizard/success'));
+			goto(resolve('wizard/success'));
 		} catch (error) {
 			alert('An unexpected error occurred. Please try again.');
 			console.error('Error creating character:', error);

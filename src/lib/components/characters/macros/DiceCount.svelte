@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { diceLabel } from '$lib/rules/macros';
+	import { diceLabel } from '#lib/rules/macros.ts';
 
 	interface ComponentProps {
 		dice: number | null; // A resolved pool's dice; null while a trait is missing

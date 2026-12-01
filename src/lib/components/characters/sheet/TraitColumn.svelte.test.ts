@@ -2,12 +2,12 @@ import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { expect, test, vi } from 'vitest';
 
-import type { Trait } from '$lib/types';
+import type { Trait } from '#lib/types.ts';
 import TraitColumn from './TraitColumn.svelte';
 
 // Constraints come from the character page or wizard; these are the bot's
-vi.mock('$lib/constraints', async (original) =>
-	(await import('$lib/testing/constraints')).mockConstraints(original)
+vi.mock('#lib/constraints.ts', async (original) =>
+	(await import('#lib/testing/constraints.ts')).mockConstraints(original)
 );
 
 /** A trait without specialties. */

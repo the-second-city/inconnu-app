@@ -1,13 +1,13 @@
 import { resolve } from '$app/paths';
-import type { Pathname, RouteId } from '$app/types';
+import type { RouteId, Path } from '$app/types';
 
 /**
  * `resolve()` for a path held in a variable typed as any of the app's paths (say, a link's
  * `href` prop). `resolve()`'s arguments are typed as one tuple per route, and once the app has
  * more than about 25 routes, TypeScript can't match an argument of the whole union against them.
- * This checks the argument as a `Pathname` (or route ID) instead, then calls `resolve()`.
+ * This checks the argument as a `Path` (or route ID) instead, then calls `resolve()`.
  */
-export const resolvePathname = (path: Pathname | RouteId): string =>
+export const resolvePathname = (path: Path | RouteId): string =>
 	(resolve as (path: string) => string)(path);
 
 /** A stand-in origin for reading a relative URL; never a real site. */

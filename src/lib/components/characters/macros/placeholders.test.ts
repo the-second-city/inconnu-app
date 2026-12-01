@@ -1,7 +1,7 @@
 import { expect, test, vi } from 'vitest';
 
-import { macroNameError } from '$lib/constraints';
-import { TEST_CONSTRAINTS } from '$lib/testing/constraints';
+import { macroNameError } from '#lib/constraints.ts';
+import { TEST_CONSTRAINTS } from '#lib/testing/constraints.ts';
 import { NAME_PLACEHOLDERS, randomPlaceholder } from './placeholders';
 
 test.each(NAME_PLACEHOLDERS)('%s is a valid macro name', (name) => {

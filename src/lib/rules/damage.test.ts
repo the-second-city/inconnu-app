@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 
-import { countBoxes, healDamage, mendAmount, takeDamage } from '$lib/rules/damage';
+import { countBoxes, healDamage, mendAmount, takeDamage } from '#lib/rules/damage.ts';
 
 test.each([
 	// [track, superficial, aggravated, expected]

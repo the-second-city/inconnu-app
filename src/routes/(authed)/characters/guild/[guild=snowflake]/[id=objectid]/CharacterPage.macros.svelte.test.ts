@@ -2,9 +2,9 @@ import { render, screen, waitFor, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, test, vi } from 'vitest';
 
-import type { Character } from '$lib/types';
-import { navigate } from '$lib/testing/page.svelte';
-import { TEST_CONSTRAINTS } from '$lib/testing/constraints';
+import type { Character } from '#lib/types.ts';
+import { navigate } from '#lib/testing/page.svelte.ts';
+import { TEST_CONSTRAINTS } from '#lib/testing/constraints.ts';
 import CharacterPage from './CharacterPage.svelte';
 import {
 	character,
@@ -16,7 +16,7 @@ import {
 	renderOwnerPage,
 	renderPage
 } from './testing';
-import { upsell } from '$lib/state/premium.svelte';
+import { upsell } from '#lib/state/premium.svelte.ts';
 
 // The macros on the character page: the macro panel, and picking pools from the sheet
 
@@ -25,14 +25,11 @@ const goto = vi.hoisted(() => vi.fn());
 const invalidate = vi.hoisted(() => vi.fn(async () => {}));
 // The page's beforeNavigate callback, so tests can call it as SvelteKit would
 const navigation = vi.hoisted(() => ({ before: null as ((nav: unknown) => void) | null }));
-vi.mock('$app/state', () => import('$lib/testing/page.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/page.svelte.ts'));
 // Fills in a route's params, as SvelteKit's resolve() does
-vi.mock('$app/paths', () => ({
-	resolve: (route: string, params: Record<string, string> = {}) =>
-		route.replace(/\[(\w+)(?:=\w+)?\]/g, (param, name: string) => params[name] ?? param)
-}));
+vi.mock('$app/paths', () => import('#lib/testing/paths.ts'));
 // No busy delay: the save's own promise decides when it's done
-vi.mock('$lib/state/busy', () => ({ atLeast: <T>(work: Promise<T>): Promise<T> => work }));
+vi.mock('#lib/state/busy.ts', () => ({ atLeast: <T>(work: Promise<T>): Promise<T> => work }));
 vi.mock('$app/navigation', () => ({
 	goto,
 	invalidate,
@@ -43,12 +40,12 @@ vi.mock('$app/navigation', () => ({
 
 // Toasts, so tests can see what was said
 const toaster = vi.hoisted(() => ({ warning: vi.fn() }));
-vi.mock('$lib/state/toaster', () => ({ toaster }));
+vi.mock('#lib/state/toaster.ts', () => ({ toaster }));
 
 // The viewer is a supporter unless a test says otherwise
 const isSupporter = vi.hoisted(() => vi.fn(async () => true));
-vi.mock('$lib/state/premium.svelte', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/state/premium.svelte')>()),
+vi.mock('#lib/state/premium.svelte.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/state/premium.svelte.ts')>()),
 	isSupporter
 }));
 

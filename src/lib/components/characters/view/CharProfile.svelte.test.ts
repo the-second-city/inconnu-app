@@ -2,13 +2,13 @@ import { render, screen, waitFor, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { expect, test, vi } from 'vitest';
 
-import { TEST_CONSTRAINTS } from '$lib/testing/constraints';
-import type { Profile } from '$lib/types';
+import { TEST_CONSTRAINTS } from '#lib/testing/constraints.ts';
+import type { Profile } from '#lib/types.ts';
 import CharProfile from './CharProfile.svelte';
 
 // Constraints come from the character page or wizard; these are the bot's
-vi.mock('$lib/constraints', async (original) =>
-	(await import('$lib/testing/constraints')).mockConstraints(original)
+vi.mock('#lib/constraints.ts', async (original) =>
+	(await import('#lib/testing/constraints.ts')).mockConstraints(original)
 );
 
 const IMAGES = [

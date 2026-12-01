@@ -1,5 +1,5 @@
 import { writable } from 'svelte/store';
-import type { Guild } from '$lib/types';
+import type { Guild } from '#lib/types.ts';
 
 export interface CreationInfo {
 	character_id: string;

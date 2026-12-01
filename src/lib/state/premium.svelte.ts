@@ -35,7 +35,7 @@ const saysSupporter = (json: unknown): boolean =>
  */
 export const isSupporter = async (): Promise<boolean> => {
 	try {
-		const response = await fetch(resolve('/api/users/check-premium'));
+		const response = await fetch(resolve('api/users/check-premium'));
 		if (!response.ok) return true;
 		return saysSupporter(await response.json());
 	} catch {

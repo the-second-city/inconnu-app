@@ -1,5 +1,5 @@
-import { API_KEY, INCONNU_API_URL } from '$env/static/private';
-import type { Constraints } from '$lib/types';
+import { API_KEY, INCONNU_API_URL } from '$app/env/private';
+import type { Constraints } from '#lib/types.ts';
 import { fetchApi } from './api';
 
 // They only change when the bot does, but the character page's loader reruns on every live

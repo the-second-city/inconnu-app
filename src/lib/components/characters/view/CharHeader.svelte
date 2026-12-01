@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import type { Pathname } from '$app/types';
-	import { resolvePathname } from '$lib/paths';
-	import Avatar from '$lib/components/ui/Avatar.svelte';
+	import type { Path } from '$app/types';
+	import { resolvePathname } from '#lib/paths.ts';
+	import Avatar from '#lib/components/ui/Avatar.svelte';
 	import { ChevronLeft } from '@lucide/svelte';
 
-	import type { Guild, OwnerData } from '$lib/types';
+	import type { Guild, OwnerData } from '#lib/types.ts';
 
 	interface ComponentProps {
 		name: string;
@@ -13,7 +13,7 @@
 		guild: Guild | null;
 		owner?: OwnerData | null;
 		spc?: boolean;
-		backUrl?: Pathname;
+		backUrl?: Path;
 		editing?: boolean; // Swaps the name for a text field
 		editedName?: string; // The text field's value
 		nameError?: string | null; // Why the edited name is invalid

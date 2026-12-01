@@ -6,8 +6,8 @@
 
 import { getContext, setContext } from 'svelte';
 
-import { picksFromPool, type TraitPick } from '$lib/state/poolPicker.svelte';
-import type { Character } from '$lib/types';
+import { picksFromPool, type TraitPick } from '#lib/state/poolPicker.svelte.ts';
+import type { Character } from '#lib/types.ts';
 
 export class SheetHighlight {
 	/** The highlighted traits, read as picks (by the sheet's names, with their signs; no number). */

@@ -5,7 +5,7 @@ import { expect, test, vi } from 'vitest';
 import Page from './+page.svelte';
 
 // Meta reads the page's URL, for its absolute og:image
-vi.mock('$app/state', () => import('$lib/testing/page.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/page.svelte.ts'));
 
 /** Whether some UTF-16 code unit in the text is half of a pair, without its other half. */
 const hasLoneSurrogate = (text: string): boolean =>

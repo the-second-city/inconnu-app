@@ -3,7 +3,7 @@
 	import { ChevronRight, ExternalLink } from '@lucide/svelte';
 	import { SvelteSet } from 'svelte/reactivity';
 
-	import type { DocsNavItem, DocsNavSection } from '$lib/types';
+	import type { DocsNavItem, DocsNavSection } from '#lib/types.ts';
 
 	interface ComponentProps {
 		nav: DocsNavSection[];

@@ -7,10 +7,7 @@ import Header from './Header.svelte';
 
 vi.mock('$app/state', () => ({ page: { data: { session: null }, url: new URL('http://x/') } }));
 vi.mock('$app/navigation', () => ({ afterNavigate: () => {} }));
-vi.mock('$app/paths', () => ({
-	resolve: (route: string, params?: { path: string }) =>
-		route === '/docs/[...path]' ? `/docs/${params?.path ?? ''}` : route
-}));
+vi.mock('$app/paths', () => import('#lib/testing/paths.ts'));
 vi.mock('@auth/sveltekit/client', () => ({ signOut: vi.fn() }));
 
 /** The desktop navigation bar. */

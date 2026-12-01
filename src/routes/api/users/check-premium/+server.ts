@@ -1,7 +1,6 @@
-import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { API_KEY, INCONNU_API_URL } from '$env/static/private';
-import { relay } from '$lib/server/relay';
+import { API_KEY, INCONNU_API_URL } from '$app/env/private';
+import { relay } from '#lib/server/relay.ts';
 
 /**
  * Whether the signed-in viewer is a supporter: relays the Inconnu API's `GET /users/check-premium`,
@@ -11,7 +10,7 @@ import { relay } from '$lib/server/relay';
 export const GET: RequestHandler = async ({ locals }) => {
 	const session = await locals.auth();
 	if (!session?.user?.id) {
-		return json({ message: 'Sign in to check your supporter status.' }, { status: 401 });
+		return Response.json({ message: 'Sign in to check your supporter status.' }, { status: 401 });
 	}
 
 	return relay(

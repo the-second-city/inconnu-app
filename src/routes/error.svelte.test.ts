@@ -1,16 +1,16 @@
 import { render, screen } from '@testing-library/svelte';
 import { afterEach, expect, test, vi } from 'vitest';
 
-import { page } from '$lib/testing/page.svelte';
+import { page } from '#lib/testing/page.svelte.ts';
 import ErrorPage from './+error.svelte';
 
-vi.mock('$app/state', () => import('$lib/testing/page.svelte'));
-vi.mock('$app/paths', () => ({ resolve: (path: string) => path }));
+vi.mock('$app/state', () => import('#lib/testing/page.svelte.ts'));
+vi.mock('$app/paths', () => import('#lib/testing/paths.ts'));
 
 /** Shows the error page for a status and message. */
 const renderError = (status: number, message: string): void => {
 	page.status = status;
-	page.error = { message };
+	page.error = { status, message };
 	render(ErrorPage);
 };
 

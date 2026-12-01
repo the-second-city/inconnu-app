@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { missingLabel, type PoolTerm } from '$lib/rules/macros';
+	import { missingLabel, type PoolTerm } from '#lib/rules/macros.ts';
 
 	interface ComponentProps {
 		terms: PoolTerm[]; // A resolved pool's terms (see resolvePool)

@@ -2,12 +2,12 @@
 	import { Toast } from '@skeletonlabs/skeleton-svelte';
 	import { CircleAlert, Info, X } from '@lucide/svelte';
 
-	import { toaster } from '$lib/state/toaster';
+	import { toaster } from '#lib/state/toaster.ts';
 </script>
 
 <!--
 @component
-The app's toasts (`$lib/state/toaster`), in the theme's popover panel, a warning's icon in the
+The app's toasts (`#lib/state/toaster`), in the theme's popover panel, a warning's icon in the
 warning color. The root layout renders it once.
 -->
 <Toast.Group {toaster}>

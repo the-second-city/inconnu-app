@@ -1,10 +1,12 @@
 import { expect, test } from 'vitest';
 
-import { match as filename } from './filename';
-import { match as macroname } from './macroname';
-import { match as objectid } from './objectid';
-import { match as snowflake } from './snowflake';
-import { match as wizardtoken } from './wizardtoken';
+import {
+	matchFilename as filename,
+	matchMacroname as macroname,
+	matchObjectid as objectid,
+	matchSnowflake as snowflake,
+	matchWizardtoken as wizardtoken
+} from './params';
 
 // Params arrive decoded, so an encoded slash becomes a real one. Unchecked, these
 // would let a request reach any path on the Inconnu API.
@@ -47,17 +49,27 @@ test.each([...TRAVERSALS, 'dotted.token', 'per%cent', 'a'.repeat(101)])(
 	}
 );
 
-test.each(['roll-example.png', 'Screen Shot 2.png', '.hidden', 'a..b.png', '100%25.png'])(
-	'filename accepts %j',
-	(param: string) => {
-		expect(filename(param)).toBe(true);
-	}
-);
-
-// Matchers see %2F still encoded, so the encoded forms matter most
 test.each([
-	...['..', '.', '../secret.png', 'a/b.png', 'a\\b.png', '', 'a'.repeat(256)],
-	...['..%2F..%2Fcharacters', 'a%2Fb.png', 'a%5Cb.png', '%E0%A4%A']
+	'roll-example.png',
+	'Screen Shot 2.png',
+	'.hidden',
+	'a..b.png',
+	'100%.png',
+	'100%25.png'
+])('filename accepts %j', (param: string) => {
+	expect(filename(param)).toBe(true);
+});
+
+// Matchers see params decoded, so %2F and %5C arrive as / and \
+test.each([
+	'..',
+	'.',
+	'../secret.png',
+	'../../characters',
+	'a/b.png',
+	'a\\b.png',
+	'',
+	'a'.repeat(256)
 ])('filename rejects %j', (param: string) => {
 	expect(filename(param)).toBe(false);
 });

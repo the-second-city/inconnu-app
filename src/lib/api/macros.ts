@@ -4,8 +4,8 @@
  */
 
 import { resolve } from '$app/paths';
-import { MACRO_MISSING, postAction, type ActionOutcome } from '$lib/api/characterActions';
-import type { Macro } from '$lib/types';
+import { MACRO_MISSING, postAction, type ActionOutcome } from '#lib/api/characterActions.ts';
+import type { Macro } from '#lib/types.ts';
 
 const FEATURE = 'Editing macros'; // For the upsell
 

@@ -1,5 +1,5 @@
 import type { RequestHandler } from './$types';
-import { characterRelay } from '$lib/server/characterRelay';
+import { characterRelay } from '#lib/server/characterRelay.ts';
 
 /**
  * Make a Remorse test: relays `{ min_override, lasombra_alt }` to the Inconnu API's

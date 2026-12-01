@@ -3,10 +3,10 @@
 	import { untrack } from 'svelte';
 	import { Brain, HandFist, Minus, Plus } from '@lucide/svelte';
 
-	import { bloodPotency } from '$lib/rules/vampire';
-	import { wait } from '$lib/state/busy';
-	import { countSuccesses } from '$lib/rules/dice';
-	import { frenzy } from '$lib/api/characterActions';
+	import { bloodPotency } from '#lib/rules/vampire.ts';
+	import { wait } from '#lib/state/busy.ts';
+	import { countSuccesses } from '#lib/rules/dice.ts';
+	import { frenzy } from '#lib/api/characterActions.ts';
 	import {
 		DREAM_REROLLS,
 		dreamRerolled,
@@ -15,14 +15,14 @@
 		frenzyPool,
 		penaltyDice,
 		MAX_FRENZY_BONUS
-	} from '$lib/rules/frenzy';
-	import type { Character, FrenzyPenalty, FrenzyAdvantage, FrenzyResult } from '$lib/types';
-	import { RollInPlace } from '$lib/state/rollInPlace.svelte';
-	import Modal from '$lib/components/ui/Modal.svelte';
-	import ModalActions from '$lib/components/ui/ModalActions.svelte';
+	} from '#lib/rules/frenzy.ts';
+	import type { Character, FrenzyPenalty, FrenzyAdvantage, FrenzyResult } from '#lib/types.ts';
+	import { RollInPlace } from '#lib/state/rollInPlace.svelte.ts';
+	import Modal from '#lib/components/ui/Modal.svelte';
+	import ModalActions from '#lib/components/ui/ModalActions.svelte';
 	import RollingDice from './RollingDice.svelte';
-	import Stepper from '$lib/components/ui/Stepper.svelte';
-	import ToggleCard from '$lib/components/ui/ToggleCard.svelte';
+	import Stepper from '#lib/components/ui/Stepper.svelte';
+	import ToggleCard from '#lib/components/ui/ToggleCard.svelte';
 
 	interface ComponentProps {
 		open: boolean;

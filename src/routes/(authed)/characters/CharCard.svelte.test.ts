@@ -1,13 +1,10 @@
 import { render, screen, within } from '@testing-library/svelte';
 import { expect, test, vi } from 'vitest';
 
-import type { Character, CharacterData, OwnerData, Profile, PublicCharacter } from '$lib/types';
+import type { Character, CharacterData, OwnerData, Profile, PublicCharacter } from '#lib/types.ts';
 import CharCard from './CharCard.svelte';
 
-vi.mock('$app/paths', () => ({
-	resolve: (_route: string, params: { guild: string; id: string }) =>
-		`/characters/guild/${params.guild}/${params.id}`
-}));
+vi.mock('$app/paths', () => import('#lib/testing/paths.ts'));
 
 const GUILD = { id: '111', name: 'Camarilla of Chicago', icon: null, count: null };
 const OWNER: OwnerData = { id: '222', name: 'Lodin', icon: null };

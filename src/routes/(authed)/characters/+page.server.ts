@@ -1,9 +1,9 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import type { AuthorizedUserChars } from '$lib/types';
-import { API_KEY, INCONNU_API_URL } from '$env/static/private';
-import { fetchApi } from '$lib/server/api';
-import { getErrorDetail, stripLeadingArticles } from '$lib';
+import type { AuthorizedUserChars } from '#lib/types.ts';
+import { API_KEY, INCONNU_API_URL } from '$app/env/private';
+import { fetchApi } from '#lib/server/api.ts';
+import { getErrorDetail, stripLeadingArticles } from '#lib';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	const session = await locals.auth();

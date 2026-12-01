@@ -1,5 +1,5 @@
-import { atLeast } from '$lib/state/busy';
-import type { ActionOutcome } from '$lib/api/characterActions';
+import { atLeast } from '#lib/state/busy.ts';
+import type { ActionOutcome } from '#lib/api/characterActions.ts';
 
 /** Where a roll that happens in place is: choosing, tumbling, revealing, or showing its outcome. */
 export type RollPhase = 'options' | 'rolling' | 'revealing' | 'done';

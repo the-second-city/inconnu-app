@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 
-import { animalBloodNote, feedingCost, feedingLimits } from '$lib/rules/feeding';
+import { animalBloodNote, feedingCost, feedingLimits } from '#lib/rules/feeding.ts';
 
 test.each([
 	// [potency, reduction, harmless, beforeDrain, drainFloor]

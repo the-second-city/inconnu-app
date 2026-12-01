@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, test, vi, type Mock } from 'vitest';
 
 import { GET, POST } from './+server';
 
-vi.mock('$env/static/private', () => ({ API_KEY: 'test-key', INCONNU_API_URL: 'http://api' }));
+vi.mock('$app/env/private', () => ({ API_KEY: 'test-key', INCONNU_API_URL: 'http://api' }));
 
 const TOKEN = 'frivolous-giraffe-wench';
 
@@ -98,7 +98,6 @@ test("drops the API's headers", async () => {
 
 	expect(Object.fromEntries(response.headers)).toEqual({
 		'cache-control': 'no-store',
-		'content-length': '2',
 		'content-type': 'application/json'
 	});
 	expect(await response.json()).toEqual({});

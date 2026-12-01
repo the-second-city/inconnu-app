@@ -3,10 +3,10 @@
  * traits the character lacks.
  */
 
-import { andList, plural } from '$lib';
-import { KEY_DELIMITER, type PoolTerm } from '$lib/rules/macros';
-import type { PoolPicker, Repeat } from '$lib/state/poolPicker.svelte';
-import type { Constraints } from '$lib/types';
+import { andList, plural } from '#lib';
+import { KEY_DELIMITER, type PoolTerm } from '#lib/rules/macros.ts';
+import type { PoolPicker, Repeat } from '#lib/state/poolPicker.svelte.ts';
+import type { Constraints } from '#lib/types.ts';
 
 /** What the pool says while it's empty. */
 export const POOL_HINT = 'Click traits on the sheet to build the pool.';

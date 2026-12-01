@@ -3,8 +3,8 @@
 	import { slide, type TransitionConfig } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
 	import { prefersReducedMotion } from 'svelte/motion';
-	import type { CommandOption } from '$lib/types';
-	import { takes, type RunnableCommand } from '$lib/docs/commands';
+	import type { CommandOption } from '#lib/types.ts';
+	import { takes, type RunnableCommand } from '#lib/docs/commands.ts';
 
 	// A command card for the docs: a Discord command's options, required ones first, with the
 	// optional ones folded away until asked for

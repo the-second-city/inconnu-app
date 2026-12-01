@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import Avatar from '$lib/components/ui/Avatar.svelte';
-	import Popover from '$lib/components/ui/Popover.svelte';
+	import Avatar from '#lib/components/ui/Avatar.svelte';
+	import Popover from '#lib/components/ui/Popover.svelte';
 	import { LogOut } from '@lucide/svelte';
-	import DiscordIcon from '$lib/components/layout/DiscordIcon.svelte';
-	import { goto, invalidateAll } from '$app/navigation';
+	import DiscordIcon from '#lib/components/layout/DiscordIcon.svelte';
+	import { goto, refreshAll } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { signInWithDiscord, signOut as endSession } from '$lib/authClient';
-	import { toaster } from '$lib/state/toaster';
-	import { signInReturn } from '$lib/state/signInReturn.svelte';
+	import { signInWithDiscord, signOut as endSession } from '#lib/authClient.ts';
+	import { toaster } from '#lib/state/toaster.ts';
+	import { signInReturn } from '#lib/state/signInReturn.svelte.ts';
 
 	interface ComponentProps {
 		full?: boolean;
@@ -61,7 +61,7 @@
 			toaster.error({ title: 'Sign-out failed', description: error });
 			return;
 		}
-		await invalidateAll();
+		await refreshAll();
 	};
 </script>
 

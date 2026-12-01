@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { INSTALL_URL } from '$lib';
-	import Card from '$lib/components/ui/Card.svelte';
+	import { INSTALL_URL } from '#lib';
+	import Card from '#lib/components/ui/Card.svelte';
 	import { ExternalLink } from '@lucide/svelte';
-	import Meta from '$lib/components/layout/Meta.svelte';
+	import Meta from '#lib/components/layout/Meta.svelte';
 </script>
 
 <Meta

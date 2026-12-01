@@ -2,7 +2,7 @@
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 
-	import ErrorPanel from '$lib/components/ui/ErrorPanel.svelte';
+	import ErrorPanel from '#lib/components/ui/ErrorPanel.svelte';
 
 	const statusCode = $derived(page.status);
 	const message = $derived(
@@ -28,7 +28,7 @@
 	</p>
 	<p class="text-center">
 		<a
-			href={resolve('/post/6370147493bf068e9fa108ec')}
+			href={resolve('post/6370147493bf068e9fa108ec')}
 			title="View an example"
 			class="btn preset-tonal-secondary text-xl hover:brightness-125">Example Changelog</a
 		>

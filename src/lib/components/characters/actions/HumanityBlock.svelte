@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	import type { Character } from '$lib/types';
-	import Humanity from '$lib/components/characters/sheet/Humanity.svelte';
+	import type { Character } from '#lib/types.ts';
+	import Humanity from '#lib/components/characters/sheet/Humanity.svelte';
 
 	interface ComponentProps {
 		character: Character;

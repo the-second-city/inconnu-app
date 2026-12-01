@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, test, vi, type Mock } from 'vitest';
 
 import { POST } from './+server';
 
-vi.mock('$env/static/private', () => ({ API_KEY: 'test-key', INCONNU_API_URL: 'http://api' }));
+vi.mock('$app/env/private', () => ({ API_KEY: 'test-key', INCONNU_API_URL: 'http://api' }));
 
 const ID = '613d3e4bba8a6a8dc0ee2a09';
 

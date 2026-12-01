@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 
 import { diceLabel, macrosUsing, missingLabel, parsePool, resolvePool } from './macros';
-import type { Character, Macro, Splat, Trait } from '$lib/types';
+import type { Character, Macro, Splat, Trait } from '#lib/types.ts';
 
 /** A trait with a rating and any specialties (or powers). */
 const trait = (name: string, rating: number, type = 'skill', subtraits: string[] = []): Trait => ({

@@ -10,7 +10,7 @@
 	 */
 	import { page } from '$app/state';
 
-	import type { CharacterData, Guild } from '$lib/types';
+	import type { CharacterData, Guild } from '#lib/types.ts';
 	import CharCard from './CharCard.svelte';
 	import GuildCard from './GuildCard.svelte';
 	import CharacterGrid from './CharacterGrid.svelte';

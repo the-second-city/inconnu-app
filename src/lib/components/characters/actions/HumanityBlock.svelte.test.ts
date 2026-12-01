@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/svelte';
 import { createRawSnippet } from 'svelte';
 import { expect, test } from 'vitest';
 
-import type { Character } from '$lib/types';
+import type { Character } from '#lib/types.ts';
 import HumanityBlock from './HumanityBlock.svelte';
 
 /** A character with the given Humanity and Stains. */

@@ -3,11 +3,11 @@ import GithubSlugger from 'github-slugger';
 import DOMPurify from 'isomorphic-dompurify';
 import { render } from 'svelte/server';
 
-import { DOCS_CARD_CLASSES } from '$lib/constants/docsStyles';
-import CommandCard from '$lib/components/docs/CommandCard.svelte';
-import type { RunnableCommand } from '$lib/docs/commands';
-import { exampleHtml, parseExample, type CommandExample } from '$lib/docs/examples';
-import type { DocsPage } from '$lib/types';
+import { DOCS_CARD_CLASSES } from '#lib/constants/docsStyles.ts';
+import CommandCard from '#lib/components/docs/CommandCard.svelte';
+import type { RunnableCommand } from '#lib/docs/commands.ts';
+import { exampleHtml, parseExample, type CommandExample } from '#lib/docs/examples.ts';
+import type { DocsPage } from '#lib/types.ts';
 
 /** What a page needs to know about the pages it links to. */
 export interface LinkedPage {

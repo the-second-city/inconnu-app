@@ -1,10 +1,10 @@
 import { expect, test, vi } from 'vitest';
 
-import type { ActionOutcome } from '$lib/api/characterActions';
+import type { ActionOutcome } from '#lib/api/characterActions.ts';
 import { RollInPlace } from './rollInPlace.svelte';
 
 // No busy delay: the work's own promise decides when it's done
-vi.mock('$lib/state/busy', () => ({ atLeast: <T>(work: Promise<T>): Promise<T> => work }));
+vi.mock('#lib/state/busy.ts', () => ({ atLeast: <T>(work: Promise<T>): Promise<T> => work }));
 
 /** A stand-in character: just what changes under a roll. */
 interface Sheet {
